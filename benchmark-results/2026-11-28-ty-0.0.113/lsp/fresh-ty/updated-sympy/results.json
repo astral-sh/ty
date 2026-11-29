@@ -1,0 +1,200 @@
+{
+    "machine_info": {
+        "node": "MacBook-Pro-8.local",
+        "processor": "arm",
+        "machine": "arm64",
+        "python_compiler": "Clang 23.1.3 ",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.15.1",
+        "python_version": "3.15.1",
+        "python_build": [
+            "main",
+            "Oct 21 2026 17:39:16"
+        ],
+        "release": "25.5.0",
+        "system": "Darwin",
+        "cpu": {
+            "python_version": "3.15.1.final.0 (64 bit)",
+            "cpuinfo_version": [
+                10,
+                1,
+                1
+            ],
+            "cpuinfo_version_string": "10.1.1",
+            "arch": "ARM_8",
+            "bits": 64,
+            "count": 16,
+            "arch_string_raw": "arm64"
+        }
+    },
+    "commit_info": {
+        "id": "504457130a2183e9f0c6f4e92ce1c43e970b70ca",
+        "time": "2026-11-04T13:31:31-05:00",
+        "author_time": "2026-11-04T13:31:31-05:00",
+        "dirty": false,
+        "project": "ty_benchmark",
+        "branch": "(detached head)"
+    },
+    "benchmarks": [
+        {
+            "group": "sympy",
+            "name": "test_fetch_diagnostics[updated-sympy-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-sympy-ty]",
+            "params": {
+                "project_setup": [
+                    "sympy",
+                    "https://github.com/sympy/sympy",
+                    "85d3998a4517ffbc8a9709b8efa769bb417c174a",
+                    [
+                        "mpmath>=1.1.0,<1.4",
+                        "typing-extensions"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "sympy"
+                    ],
+                    [
+                        "sympy/**/tests/**",
+                        "sympy/**/benchmarks/**",
+                        "sympy/parsing/autolev/test-examples/**"
+                    ],
+                    [
+                        "sympy/core/sorting.py",
+                        [
+                            "sympy/core/basic.py"
+                        ],
+                        "def ordered(seq, keys=None, default=True, warn=False):",
+                        "def ordered(seq, keys=None, default=True, warn=False) -> int:"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x109184910>]"
+            },
+            "param": "updated-sympy-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.05915341596119106,
+                "max": 0.060698874993249774,
+                "mean": 0.05971202480141073,
+                "stddev": 0.0004940579499445389,
+                "rounds": 10,
+                "median": 0.059532729093916714,
+                "iqr": 0.0005533751100301743,
+                "q1": 0.059351832838729024,
+                "q3": 0.0599052079487592,
+                "iqr_outliers": 0,
+                "stddev_outliers": 3,
+                "outliers": "3;0",
+                "ld15iqr": 0.05915341596119106,
+                "hd15iqr": 0.060698874993249774,
+                "ops": 16.74704556286248,
+                "total": 0.5971202480141073,
+                "data": [
+                    0.059421957936137915,
+                    0.0599052079487592,
+                    0.05988349998369813,
+                    0.06034079217351973,
+                    0.05954416701570153,
+                    0.05915341596119106,
+                    0.059351832838729024,
+                    0.060698874993249774,
+                    0.059521291172131896,
+                    0.05929920799098909
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": "sympy",
+            "name": "test_incremental_edit[updated-sympy-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-sympy-ty]",
+            "params": {
+                "project_setup": [
+                    "sympy",
+                    "https://github.com/sympy/sympy",
+                    "85d3998a4517ffbc8a9709b8efa769bb417c174a",
+                    [
+                        "mpmath>=1.1.0,<1.4",
+                        "typing-extensions"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "sympy"
+                    ],
+                    [
+                        "sympy/**/tests/**",
+                        "sympy/**/benchmarks/**",
+                        "sympy/parsing/autolev/test-examples/**"
+                    ],
+                    [
+                        "sympy/core/sorting.py",
+                        [
+                            "sympy/core/basic.py"
+                        ],
+                        "def ordered(seq, keys=None, default=True, warn=False):",
+                        "def ordered(seq, keys=None, default=True, warn=False) -> int:"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x109184910>]"
+            },
+            "param": "updated-sympy-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.003243665909394622,
+                "max": 0.003652165876701474,
+                "mean": 0.0034878871403634546,
+                "stddev": 0.00011563564315896494,
+                "rounds": 10,
+                "median": 0.0034805829636752605,
+                "iqr": 0.00012500002048909664,
+                "q1": 0.003459207946434617,
+                "q3": 0.0035842079669237137,
+                "iqr_outliers": 1,
+                "stddev_outliers": 3,
+                "outliers": "3;1",
+                "ld15iqr": 0.003402124857529998,
+                "hd15iqr": 0.003652165876701474,
+                "ops": 286.70652453960855,
+                "total": 0.03487887140363455,
+                "data": [
+                    0.0035842079669237137,
+                    0.003652165876701474,
+                    0.003474791068583727,
+                    0.0034976659808307886,
+                    0.003486374858766794,
+                    0.003243665909394622,
+                    0.003402124857529998,
+                    0.003459207946434617,
+                    0.0034662079997360706,
+                    0.0036124589387327433
+                ],
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-11-29T03:44:10.649403+00:00",
+    "version": "5.3.0"
+}
