@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.0.113
+
+Released on 2026-11-29.
+
+### Performance improvements
+
+- Allocate frozen map and set entries at their final size ([#31031](https://github.com/astral-sh/ruff/pull/31031))
+- Avoid a second interner lookup in type relation queries ([#30968](https://github.com/astral-sh/ruff/pull/30968))
+- Avoid allocating solver storage for Boolean constraint operations ([#31023](https://github.com/astral-sh/ruff/pull/31023))
+- Build bound method overloads directly in the callable binding ([#30972](https://github.com/astral-sh/ruff/pull/30972))
+- Check for disjoint tuple elements earlier in union simplification ([#30997](https://github.com/astral-sh/ruff/pull/30997))
+- Defer hash indexes for small constraint sets ([#30980](https://github.com/astral-sh/ruff/pull/30980))
+- Keep the first rank implicit in bit indexes ([#31032](https://github.com/astral-sh/ruff/pull/31032))
+- Mark reachability constraints in reverse ID order ([#30942](https://github.com/astral-sh/ruff/pull/30942))
+- Match positional arguments directly when the remaining parameters have defaults ([#30964](https://github.com/astral-sh/ruff/pull/30964))
+- Omit offset tables for singleton binding and declaration states ([#30971](https://github.com/astral-sh/ruff/pull/30971))
+- Pack definitions alongside uses in the semantic index ([#31005](https://github.com/astral-sh/ruff/pull/31005))
+- Preserve shared place states when reachability is up to date ([#31026](https://github.com/astral-sh/ruff/pull/31026))
+- Record binding kinds to simplify name and attribute lookup ([#30952](https://github.com/astral-sh/ruff/pull/30952))
+- Reduce stack usage during call inference ([#31006](https://github.com/astral-sh/ruff/pull/31006))
+- Resolve assignments once when interpreting a name as a type ([#31018](https://github.com/astral-sh/ruff/pull/31018))
+- Resolve local bindings directly before searching enclosing scopes ([#30949](https://github.com/astral-sh/ruff/pull/30949))
+- Reuse binding and declaration tables before freezing them ([#31035](https://github.com/astral-sh/ruff/pull/31035))
+- Reuse file and scope checks when reporting diagnostics ([#30947](https://github.com/astral-sh/ruff/pull/30947))
+- Reuse file paths when sorting project diagnostics ([#30982](https://github.com/astral-sh/ruff/pull/30982))
+- Reuse the current scope when evaluating reachability constraints ([#30948](https://github.com/astral-sh/ruff/pull/30948))
+- Reuse the specialized Self bound when mapping a method signature ([#30966](https://github.com/astral-sh/ruff/pull/30966))
+- Reuse type aliases that are already unspecialized ([#30977](https://github.com/astral-sh/ruff/pull/30977))
+- Reuse union simplification decisions across built-in literals ([#30994](https://github.com/astral-sh/ruff/pull/30994))
+- Share parameter layouts for stub bodies with docstrings ([#30984](https://github.com/astral-sh/ruff/pull/30984))
+- Share the nominal instance shortcut across guarded type walks ([#30783](https://github.com/astral-sh/ruff/pull/30783))
+- Skip allocating an undefined state when a flow snapshot covers every place ([#31024](https://github.com/astral-sh/ruff/pull/31024))
+- Skip diagnostic-only indexing in unchecked files ([#30146](https://github.com/astral-sh/ruff/pull/30146))
+- Skip implicit-return reachability checks for literal None annotations ([#30987](https://github.com/astral-sh/ruff/pull/30987))
+- Skip repeated promotion of consecutive literals in collection inference ([#30672](https://github.com/astral-sh/ruff/pull/30672))
+- Specialize small lists of live bindings and declarations ([#31009](https://github.com/astral-sh/ruff/pull/31009))
+- Store single definitions directly when building the semantic index ([#30989](https://github.com/astral-sh/ruff/pull/30989))
+- Use SIEVE for parsed modules ([#30951](https://github.com/astral-sh/ruff/pull/30951))
+- Use a bitmap index for small symbol tables ([#31010](https://github.com/astral-sh/ruff/pull/31010))
+
+### Memory usage improvements
+
+- Bind method signatures without interning an unbound callable ([#31017](https://github.com/astral-sh/ruff/pull/31017))
+- Compare function signatures directly in callable relations ([#25948](https://github.com/astral-sh/ruff/pull/25948))
+- Move class and type alias queries off `Definition` ([#30955](https://github.com/astral-sh/ruff/pull/30955))
+- Reduce retained expression memory ([#28952](https://github.com/astral-sh/ruff/pull/28952))
+- Remove the redundant value scope from unpacking assignments ([#30975](https://github.com/astral-sh/ruff/pull/30975))
+
+### Core type checking
+
+- Skip fallthrough checks for generators that can return None ([#30992](https://github.com/astral-sh/ruff/pull/30992))
+- Upgrade to Salsa 0.28.7 ([#30950](https://github.com/astral-sh/ruff/pull/30950))
+
+### Other changes
+
+- Bump version to 0.0.112 ([#5128](https://github.com/astral-sh/ty/pull/5128))
+
+### Contributors
+
+- [@astral-automations-bot](https://github.com/astral-automations-bot)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@MichaReiser](https://github.com/MichaReiser)
+
 ## 0.0.112
 
 Released on 2026-11-26.
