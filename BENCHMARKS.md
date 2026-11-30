@@ -2,11 +2,11 @@
 
 All benchmarks were computed on macOS (Apple M3 Max 16, 128 GB) with the following tool versions:
 
-- [Pyrefly](https://pypi.org/project/pyrefly/) 1.4.0
+- [Pyrefly](https://pypi.org/project/pyrefly/) 1.5.0
 - [Pyright](https://www.npmjs.com/package/pyright) 1.1.414
-- [mypy](https://pypi.org/project/mypy/) 2.4.0
+- [mypy](https://pypi.org/project/mypy/) 2.4.1
 - [ty](https://pypi.org/project/ty/) 0.0.114
-- [Zuban](https://pypi.org/project/zuban/) 0.10.2
+- [Zuban](https://pypi.org/project/zuban/) 0.11.1
 
 Benchmark performance may vary across operating systems, and from project to project. This document
 includes benchmarks from a variety of projects to provide a representative example of real-world
@@ -33,46 +33,46 @@ black
 -----
 
 Benchmark 1: ty
-  Time (mean ± σ):      55.6 ms ±   1.5 ms    [User: 343.8 ms, System: 29.3 ms]
-  Range (min … max):    52.7 ms …  58.5 ms    37 runs
-  Memory (peak RSS):  128.0 MiB
+  Time (mean ± σ):      55.4 ms ±   1.4 ms    [User: 334.1 ms, System: 27.8 ms]
+  Range (min … max):    52.7 ms …  58.9 ms    38 runs
+  Memory (peak RSS):  127.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     127.1 ms ±   1.7 ms    [User: 484.7 ms, System: 43.0 ms]
-  Range (min … max):   123.8 ms … 130.1 ms    19 runs
-  Memory (peak RSS):  159.6 MiB
+  Time (mean ± σ):      87.5 ms ±   3.0 ms    [User: 339.8 ms, System: 38.7 ms]
+  Range (min … max):    81.9 ms …  92.5 ms    27 runs
+  Memory (peak RSS):  156.4 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     921.0 ms ±   6.9 ms    [User: 875.7 ms, System: 124.9 ms]
-  Range (min … max):   906.9 ms … 932.0 ms    10 runs
-  Memory (peak RSS):  198.7 MiB
+  Time (mean ± σ):     935.7 ms ±   4.6 ms    [User: 908.9 ms, System: 107.6 ms]
+  Range (min … max):   928.9 ms … 946.0 ms    10 runs
+  Memory (peak RSS):  198.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      1.663 s ±  0.012 s    [User: 3.257 s, System: 0.118 s]
-  Range (min … max):    1.647 s …  1.689 s    10 runs
-  Memory (peak RSS):  427.1 MiB
+  Time (mean ± σ):      1.707 s ±  0.018 s    [User: 3.302 s, System: 0.124 s]
+  Range (min … max):    1.686 s …  1.737 s    10 runs
+  Memory (peak RSS):  426.0 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     143.8 ms ±   2.0 ms    [User: 470.4 ms, System: 24.5 ms]
-  Range (min … max):   140.0 ms … 146.7 ms    17 runs
-  Memory (peak RSS):   79.4 MiB
+  Time (mean ± σ):     145.4 ms ±   2.7 ms    [User: 477.9 ms, System: 25.6 ms]
+  Range (min … max):   140.8 ms … 150.5 ms    17 runs
+  Memory (peak RSS):   79.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    2.29 ± 0.07 times faster than Pyrefly
-    2.59 ± 0.08 times faster than Zuban
-   16.57 ± 0.45 times faster than mypy
-   29.93 ± 0.81 times faster than Pyright
+    1.58 ± 0.07 times faster than Pyrefly
+    2.62 ± 0.08 times faster than Zuban
+   16.88 ± 0.44 times faster than mypy
+   30.80 ± 0.86 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -80,46 +80,46 @@ discord.py
 ----------
 
 Benchmark 1: ty
-  Time (mean ± σ):      89.3 ms ±   3.0 ms    [User: 932.4 ms, System: 68.3 ms]
-  Range (min … max):    85.5 ms … 100.6 ms    24 runs
-  Memory (peak RSS):  206.4 MiB
+  Time (mean ± σ):      86.8 ms ±   2.3 ms    [User: 912.1 ms, System: 68.0 ms]
+  Range (min … max):    84.0 ms …  95.2 ms    27 runs
+  Memory (peak RSS):  206.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     173.4 ms ±   4.5 ms    [User: 1163.6 ms, System: 56.4 ms]
-  Range (min … max):   168.0 ms … 179.6 ms    15 runs
-  Memory (peak RSS):  217.2 MiB
+  Time (mean ± σ):     108.0 ms ±   4.0 ms    [User: 732.3 ms, System: 56.2 ms]
+  Range (min … max):   101.3 ms … 116.7 ms    23 runs
+  Memory (peak RSS):  196.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      2.086 s ±  0.012 s    [User: 2.054 s, System: 0.131 s]
-  Range (min … max):    2.071 s …  2.113 s    10 runs
-  Memory (peak RSS):  279.5 MiB
+  Time (mean ± σ):      2.071 s ±  0.015 s    [User: 2.055 s, System: 0.115 s]
+  Range (min … max):    2.048 s …  2.094 s    10 runs
+  Memory (peak RSS):  279.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      3.986 s ±  0.014 s    [User: 7.760 s, System: 0.210 s]
-  Range (min … max):    3.976 s …  4.012 s    10 runs
-  Memory (peak RSS):  778.9 MiB
+  Time (mean ± σ):      4.009 s ±  0.014 s    [User: 7.779 s, System: 0.214 s]
+  Range (min … max):    3.983 s …  4.029 s    10 runs
+  Memory (peak RSS):  780.2 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     356.5 ms ±   3.5 ms    [User: 1039.1 ms, System: 37.0 ms]
-  Range (min … max):   349.6 ms … 360.1 ms    10 runs
-  Memory (peak RSS):  103.6 MiB
+  Time (mean ± σ):     356.1 ms ±   3.6 ms    [User: 1083.9 ms, System: 38.1 ms]
+  Range (min … max):   351.1 ms … 361.3 ms    10 runs
+  Memory (peak RSS):  103.4 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    1.94 ± 0.08 times faster than Pyrefly
-    3.99 ± 0.14 times faster than Zuban
-   23.37 ± 0.80 times faster than mypy
-   44.67 ± 1.52 times faster than Pyright
+    1.24 ± 0.06 times faster than Pyrefly
+    4.10 ± 0.12 times faster than Zuban
+   23.86 ± 0.66 times faster than mypy
+   46.18 ± 1.25 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -127,46 +127,46 @@ homeassistant
 -------------
 
 Benchmark 1: ty
-  Time (mean ± σ):      1.683 s ±  0.023 s    [User: 20.282 s, System: 3.593 s]
-  Range (min … max):    1.649 s …  1.714 s    10 runs
-  Memory (peak RSS):  3,301 MiB
+  Time (mean ± σ):      1.624 s ±  0.051 s    [User: 19.589 s, System: 3.786 s]
+  Range (min … max):    1.577 s …  1.738 s    10 runs
+  Memory (peak RSS):  3,300 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):      2.303 s ±  0.031 s    [User: 24.094 s, System: 1.844 s]
-  Range (min … max):    2.253 s …  2.347 s    10 runs
-  Memory (peak RSS):  3,031 MiB
+  Time (mean ± σ):      1.718 s ±  0.026 s    [User: 17.555 s, System: 1.804 s]
+  Range (min … max):    1.680 s …  1.762 s    10 runs
+  Memory (peak RSS):  2,938 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     52.028 s ±  0.457 s    [User: 49.512 s, System: 6.449 s]
-  Range (min … max):   51.702 s … 53.104 s    10 runs
-  Memory (peak RSS):  4,189 MiB
+  Time (mean ± σ):     50.099 s ±  0.160 s    [User: 49.343 s, System: 4.635 s]
+  Range (min … max):   49.881 s … 50.319 s    10 runs
+  Memory (peak RSS):  4,187 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):    126.940 s ±  7.192 s    [User: 233.960 s, System: 4.819 s]
-  Range (min … max):  118.428 s … 143.075 s    10 runs
-  Memory (peak RSS):  4,208 MiB
+  Time (mean ± σ):    123.721 s ±  6.077 s    [User: 224.641 s, System: 4.702 s]
+  Range (min … max):  116.362 s … 136.916 s    10 runs
+  Memory (peak RSS):  4,212 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):      7.454 s ±  0.063 s    [User: 24.984 s, System: 1.305 s]
-  Range (min … max):    7.322 s …  7.534 s    10 runs
-  Memory (peak RSS):  1,943 MiB
+  Time (mean ± σ):      7.403 s ±  0.047 s    [User: 26.342 s, System: 1.272 s]
+  Range (min … max):    7.338 s …  7.482 s    10 runs
+  Memory (peak RSS):  1,938 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    1.37 ± 0.03 times faster than Pyrefly
-    4.43 ± 0.07 times faster than Zuban
-   30.91 ± 0.51 times faster than mypy
-   75.42 ± 4.40 times faster than Pyright
+    1.06 ± 0.04 times faster than Pyrefly
+    4.56 ± 0.15 times faster than Zuban
+   30.84 ± 0.97 times faster than mypy
+   76.17 ± 4.43 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -174,44 +174,44 @@ isort
 -----
 
 Benchmark 1: ty
-  Time (mean ± σ):      52.5 ms ±   1.5 ms    [User: 159.3 ms, System: 15.5 ms]
-  Range (min … max):    50.4 ms …  60.0 ms    39 runs
-  Memory (peak RSS):   83.9 MiB
+  Time (mean ± σ):      51.3 ms ±   1.3 ms    [User: 156.1 ms, System: 14.9 ms]
+  Range (min … max):    49.2 ms …  54.5 ms    40 runs
+  Memory (peak RSS):   83.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     105.5 ms ±   2.0 ms    [User: 267.5 ms, System: 32.4 ms]
-  Range (min … max):   102.6 ms … 109.2 ms    23 runs
-  Memory (peak RSS):  103.7 MiB
+  Time (mean ± σ):      73.5 ms ±   1.2 ms    [User: 179.9 ms, System: 34.2 ms]
+  Range (min … max):    71.3 ms …  76.6 ms    31 runs
+  Memory (peak RSS):  101.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     454.6 ms ±   3.2 ms    [User: 414.4 ms, System: 61.4 ms]
-  Range (min … max):   447.6 ms … 458.5 ms    10 runs
-  Memory (peak RSS):  120.3 MiB
+  Time (mean ± σ):     438.7 ms ±   3.2 ms    [User: 402.8 ms, System: 57.5 ms]
+  Range (min … max):   434.6 ms … 445.2 ms    10 runs
+  Memory (peak RSS):  120.7 MiB
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      1.629 s ±  0.011 s    [User: 2.989 s, System: 0.083 s]
-  Range (min … max):    1.617 s …  1.653 s    10 runs
-  Memory (peak RSS):  293.9 MiB
+  Time (mean ± σ):      1.627 s ±  0.010 s    [User: 2.974 s, System: 0.084 s]
+  Range (min … max):    1.607 s …  1.641 s    10 runs
+  Memory (peak RSS):  294.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):      66.0 ms ±   1.4 ms    [User: 228.0 ms, System: 16.8 ms]
-  Range (min … max):    63.2 ms …  68.5 ms    33 runs
-  Memory (peak RSS):   55.8 MiB
+  Time (mean ± σ):      68.2 ms ±   1.7 ms    [User: 252.6 ms, System: 17.8 ms]
+  Range (min … max):    64.3 ms …  71.3 ms    33 runs
+  Memory (peak RSS):   56.2 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    1.26 ± 0.04 times faster than Zuban
-    2.01 ± 0.07 times faster than Pyrefly
-    8.66 ± 0.26 times faster than mypy
-   31.04 ± 0.93 times faster than Pyright
+    1.33 ± 0.05 times faster than Zuban
+    1.43 ± 0.04 times faster than Pyrefly
+    8.56 ± 0.22 times faster than mypy
+   31.72 ± 0.80 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -219,44 +219,44 @@ jinja
 -----
 
 Benchmark 1: ty
-  Time (mean ± σ):      40.5 ms ±   1.0 ms    [User: 201.1 ms, System: 17.2 ms]
-  Range (min … max):    38.7 ms …  43.7 ms    46 runs
-  Memory (peak RSS):   93.0 MiB
+  Time (mean ± σ):      39.6 ms ±   1.3 ms    [User: 196.0 ms, System: 16.1 ms]
+  Range (min … max):    37.7 ms …  43.1 ms    49 runs
+  Memory (peak RSS):   93.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     104.1 ms ±   1.4 ms    [User: 261.7 ms, System: 34.8 ms]
-  Range (min … max):   101.6 ms … 106.8 ms    23 runs
-  Memory (peak RSS):  115.9 MiB
+  Time (mean ± σ):      59.8 ms ±   1.4 ms    [User: 175.3 ms, System: 30.4 ms]
+  Range (min … max):    57.7 ms …  63.3 ms    35 runs
+  Memory (peak RSS):   99.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     549.0 ms ±   9.1 ms    [User: 515.0 ms, System: 70.7 ms]
-  Range (min … max):   541.9 ms … 573.4 ms    10 runs
-  Memory (peak RSS):  136.7 MiB
+  Time (mean ± σ):     528.0 ms ±   2.8 ms    [User: 503.9 ms, System: 62.8 ms]
+  Range (min … max):   524.0 ms … 532.2 ms    10 runs
+  Memory (peak RSS):  137.5 MiB
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      1.178 s ±  0.007 s    [User: 2.363 s, System: 0.082 s]
-  Range (min … max):    1.166 s …  1.186 s    10 runs
-  Memory (peak RSS):  317.7 MiB
+  Time (mean ± σ):      1.173 s ±  0.008 s    [User: 2.365 s, System: 0.079 s]
+  Range (min … max):    1.157 s …  1.185 s    10 runs
+  Memory (peak RSS):  318.2 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):      84.2 ms ±   1.6 ms    [User: 303.7 ms, System: 17.7 ms]
-  Range (min … max):    81.2 ms …  88.9 ms    27 runs
-  Memory (peak RSS):   60.7 MiB
+  Time (mean ± σ):      84.3 ms ±   2.4 ms    [User: 307.3 ms, System: 18.7 ms]
+  Range (min … max):    80.0 ms …  88.0 ms    28 runs
+  Memory (peak RSS):   60.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    2.08 ± 0.07 times faster than Zuban
-    2.57 ± 0.07 times faster than Pyrefly
-   13.55 ± 0.41 times faster than mypy
-   29.07 ± 0.76 times faster than Pyright
+    1.51 ± 0.06 times faster than Pyrefly
+    2.13 ± 0.09 times faster than Zuban
+   13.35 ± 0.44 times faster than mypy
+   29.65 ± 0.99 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -264,46 +264,46 @@ pandas
 ------
 
 Benchmark 1: ty
-  Time (mean ± σ):     266.9 ms ±   6.5 ms    [User: 3307.4 ms, System: 204.2 ms]
-  Range (min … max):   257.6 ms … 277.3 ms    10 runs
-  Memory (peak RSS):  569.5 MiB
+  Time (mean ± σ):     259.1 ms ±   5.7 ms    [User: 3228.8 ms, System: 202.2 ms]
+  Range (min … max):   251.7 ms … 269.5 ms    10 runs
+  Memory (peak RSS):  572.4 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     888.1 ms ±  27.7 ms    [User: 8567.9 ms, System: 145.8 ms]
-  Range (min … max):   818.8 ms … 905.8 ms    10 runs
-  Memory (peak RSS):  570.3 MiB
+  Time (mean ± σ):     549.5 ms ±  35.5 ms    [User: 4779.1 ms, System: 132.9 ms]
+  Range (min … max):   450.6 ms … 573.6 ms    10 runs
+  Memory (peak RSS):  558.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     10.469 s ±  0.040 s    [User: 10.419 s, System: 0.581 s]
-  Range (min … max):   10.415 s … 10.547 s    10 runs
-  Memory (peak RSS):  923.7 MiB
+  Time (mean ± σ):     10.260 s ±  0.031 s    [User: 10.399 s, System: 0.379 s]
+  Range (min … max):   10.204 s … 10.311 s    10 runs
+  Memory (peak RSS):  927.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):     15.790 s ±  0.102 s    [User: 24.782 s, System: 0.625 s]
-  Range (min … max):   15.624 s … 15.981 s    10 runs
-  Memory (peak RSS):  2,360 MiB
+  Time (mean ± σ):     15.830 s ±  0.048 s    [User: 24.708 s, System: 0.624 s]
+  Range (min … max):   15.785 s … 15.918 s    10 runs
+  Memory (peak RSS):  2,488 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):      1.409 s ±  0.006 s    [User: 3.555 s, System: 0.102 s]
-  Range (min … max):    1.397 s …  1.420 s    10 runs
-  Memory (peak RSS):  306.8 MiB
+  Time (mean ± σ):      1.412 s ±  0.009 s    [User: 3.586 s, System: 0.105 s]
+  Range (min … max):    1.398 s …  1.426 s    10 runs
+  Memory (peak RSS):  306.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    3.33 ± 0.13 times faster than Pyrefly
-    5.28 ± 0.13 times faster than Zuban
-   39.23 ± 0.97 times faster than mypy
-   59.16 ± 1.50 times faster than Pyright
+    2.12 ± 0.14 times faster than Pyrefly
+    5.45 ± 0.12 times faster than Zuban
+   39.60 ± 0.87 times faster than mypy
+   61.10 ± 1.35 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -311,42 +311,42 @@ pandas-stubs
 ------------
 
 Benchmark 1: ty
-  Time (mean ± σ):      60.9 ms ±   1.5 ms    [User: 280.3 ms, System: 41.1 ms]
-  Range (min … max):    57.6 ms …  64.8 ms    35 runs
-  Memory (peak RSS):  150.8 MiB
+  Time (mean ± σ):      58.6 ms ±   1.6 ms    [User: 274.2 ms, System: 37.8 ms]
+  Range (min … max):    56.5 ms …  63.6 ms    37 runs
+  Memory (peak RSS):  150.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     196.0 ms ±   1.5 ms    [User: 696.0 ms, System: 68.7 ms]
-  Range (min … max):   193.7 ms … 199.0 ms    13 runs
-  Memory (peak RSS):  274.3 MiB
+  Time (mean ± σ):     117.4 ms ±   1.3 ms    [User: 416.7 ms, System: 61.5 ms]
+  Range (min … max):   115.0 ms … 119.7 ms    21 runs
+  Memory (peak RSS):  236.4 MiB
 
 Benchmark 3: mypy
-  Time (mean ± σ):      4.762 s ±  0.045 s    [User: 4.623 s, System: 0.425 s]
-  Range (min … max):    4.707 s …  4.832 s    10 runs
-  Memory (peak RSS):  615.6 MiB
+  Time (mean ± σ):      4.577 s ±  0.024 s    [User: 4.586 s, System: 0.269 s]
+  Range (min … max):    4.541 s …  4.628 s    10 runs
+  Memory (peak RSS):  617.4 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      2.170 s ±  0.013 s    [User: 4.167 s, System: 0.147 s]
-  Range (min … max):    2.157 s …  2.191 s    10 runs
-  Memory (peak RSS):  549.1 MiB
+  Time (mean ± σ):      2.166 s ±  0.011 s    [User: 4.173 s, System: 0.134 s]
+  Range (min … max):    2.151 s …  2.182 s    10 runs
+  Memory (peak RSS):  552.6 MiB
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     271.0 ms ±   1.9 ms    [User: 624.2 ms, System: 33.0 ms]
-  Range (min … max):   267.8 ms … 273.5 ms    10 runs
-  Memory (peak RSS):   95.9 MiB
+  Time (mean ± σ):     270.6 ms ±   2.6 ms    [User: 651.0 ms, System: 34.1 ms]
+  Range (min … max):   266.3 ms … 274.4 ms    10 runs
+  Memory (peak RSS):   96.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    3.22 ± 0.08 times faster than Pyrefly
-    4.45 ± 0.11 times faster than Zuban
-   35.60 ± 0.88 times faster than Pyright
-   78.14 ± 2.02 times faster than mypy
+    2.00 ± 0.06 times faster than Pyrefly
+    4.62 ± 0.13 times faster than Zuban
+   36.95 ± 1.03 times faster than Pyright
+   78.10 ± 2.18 times faster than mypy
 
 -------------------------------------------------------------------------------
 
@@ -354,46 +354,46 @@ prefect
 -------
 
 Benchmark 1: ty
-  Time (mean ± σ):      81.2 ms ±   1.8 ms    [User: 535.5 ms, System: 48.6 ms]
-  Range (min … max):    77.2 ms …  85.7 ms    28 runs
-  Memory (peak RSS):  216.8 MiB
+  Time (mean ± σ):      79.4 ms ±   1.5 ms    [User: 516.1 ms, System: 44.6 ms]
+  Range (min … max):    77.0 ms …  82.9 ms    29 runs
+  Memory (peak RSS):  216.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     271.4 ms ±  10.1 ms    [User: 1933.7 ms, System: 87.9 ms]
-  Range (min … max):   258.3 ms … 292.2 ms    10 runs
-  Memory (peak RSS):  294.0 MiB
+  Time (mean ± σ):     163.1 ms ±   4.1 ms    [User: 1102.6 ms, System: 87.1 ms]
+  Range (min … max):   157.3 ms … 169.8 ms    16 runs
+  Memory (peak RSS):  299.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      7.191 s ±  0.092 s    [User: 7.078 s, System: 0.780 s]
-  Range (min … max):    7.116 s …  7.417 s    10 runs
-  Memory (peak RSS):  837.3 MiB
+  Time (mean ± σ):      6.866 s ±  0.021 s    [User: 7.030 s, System: 0.464 s]
+  Range (min … max):    6.815 s …  6.888 s    10 runs
+  Memory (peak RSS):  838.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      2.824 s ±  0.019 s    [User: 5.539 s, System: 0.183 s]
-  Range (min … max):    2.801 s …  2.862 s    10 runs
-  Memory (peak RSS):  749.2 MiB
+  Time (mean ± σ):      2.813 s ±  0.021 s    [User: 5.538 s, System: 0.186 s]
+  Range (min … max):    2.772 s …  2.851 s    10 runs
+  Memory (peak RSS):  761.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     948.1 ms ±   2.5 ms    [User: 1404.3 ms, System: 56.5 ms]
-  Range (min … max):   944.5 ms … 952.8 ms    10 runs
-  Memory (peak RSS):  224.4 MiB
+  Time (mean ± σ):     979.6 ms ±   5.1 ms    [User: 1442.8 ms, System: 55.3 ms]
+  Range (min … max):   971.6 ms … 988.8 ms    10 runs
+  Memory (peak RSS):  223.3 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    3.34 ± 0.14 times faster than Pyrefly
-   11.68 ± 0.26 times faster than Zuban
-   34.79 ± 0.79 times faster than Pyright
-   88.59 ± 2.23 times faster than mypy
+    2.05 ± 0.06 times faster than Pyrefly
+   12.33 ± 0.24 times faster than Zuban
+   35.41 ± 0.71 times faster than Pyright
+   86.43 ± 1.62 times faster than mypy
 
 -------------------------------------------------------------------------------
 
@@ -401,46 +401,46 @@ pytorch
 -------
 
 Benchmark 1: ty
-  Time (mean ± σ):     987.9 ms ± 120.7 ms    [User: 12172.4 ms, System: 1116.9 ms]
-  Range (min … max):   927.4 ms … 1311.2 ms    10 runs
-  Memory (peak RSS):  1,522 MiB
+  Time (mean ± σ):     898.0 ms ±   4.0 ms    [User: 11804.9 ms, System: 1042.6 ms]
+  Range (min … max):   892.8 ms … 905.8 ms    10 runs
+  Memory (peak RSS):  1,523 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):      1.205 s ±  0.015 s    [User: 14.735 s, System: 0.293 s]
-  Range (min … max):    1.189 s …  1.230 s    10 runs
-  Memory (peak RSS):  908.9 MiB
+  Time (mean ± σ):     770.6 ms ±  20.8 ms    [User: 9442.9 ms, System: 273.9 ms]
+  Range (min … max):   742.5 ms … 802.9 ms    10 runs
+  Memory (peak RSS):  820.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     25.373 s ±  0.057 s    [User: 25.604 s, System: 0.708 s]
-  Range (min … max):   25.295 s … 25.455 s    10 runs
-  Memory (peak RSS):  1,845 MiB
+  Time (mean ± σ):     25.290 s ±  0.062 s    [User: 25.573 s, System: 0.650 s]
+  Range (min … max):   25.170 s … 25.369 s    10 runs
+  Memory (peak RSS):  1,859 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):     74.008 s ±  1.512 s    [User: 129.838 s, System: 2.101 s]
-  Range (min … max):   72.061 s … 77.481 s    10 runs
-  Memory (peak RSS):  4,179 MiB
+  Time (mean ± σ):     66.724 s ±  1.037 s    [User: 108.965 s, System: 1.952 s]
+  Range (min … max):   64.403 s … 68.305 s    10 runs
+  Memory (peak RSS):  4,090 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):      3.464 s ±  0.020 s    [User: 14.275 s, System: 0.375 s]
-  Range (min … max):    3.435 s …  3.502 s    10 runs
-  Memory (peak RSS):  752.5 MiB
+  Time (mean ± σ):      3.475 s ±  0.036 s    [User: 14.523 s, System: 0.389 s]
+  Range (min … max):    3.420 s …  3.513 s    10 runs
+  Memory (peak RSS):  754.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
-  ty ran
-    1.22 ± 0.15 times faster than Pyrefly
-    3.51 ± 0.43 times faster than Zuban
-   25.68 ± 3.14 times faster than mypy
-   74.92 ± 9.28 times faster than Pyright
+  Pyrefly ran
+    1.17 ± 0.03 times faster than ty
+    4.51 ± 0.13 times faster than Zuban
+   32.82 ± 0.89 times faster than mypy
+   86.59 ± 2.69 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -448,46 +448,46 @@ httpx
 -----
 
 Benchmark 1: ty
-  Time (mean ± σ):      52.9 ms ±   3.1 ms    [User: 166.6 ms, System: 19.7 ms]
-  Range (min … max):    50.3 ms …  66.5 ms    39 runs
-  Memory (peak RSS):   97.7 MiB
+  Time (mean ± σ):      50.9 ms ±   1.1 ms    [User: 161.7 ms, System: 17.6 ms]
+  Range (min … max):    49.3 ms …  53.4 ms    41 runs
+  Memory (peak RSS):   97.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     117.9 ms ±   2.5 ms    [User: 238.7 ms, System: 37.8 ms]
-  Range (min … max):   115.5 ms … 123.5 ms    20 runs
-  Memory (peak RSS):  129.9 MiB
+  Time (mean ± σ):      89.1 ms ±   2.7 ms    [User: 185.2 ms, System: 36.9 ms]
+  Range (min … max):    86.5 ms …  96.5 ms    26 runs
+  Memory (peak RSS):  126.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     901.8 ms ±  10.3 ms    [User: 840.0 ms, System: 145.8 ms]
-  Range (min … max):   886.7 ms … 919.9 ms    10 runs
-  Memory (peak RSS):  190.2 MiB
+  Time (mean ± σ):     864.9 ms ±   6.7 ms    [User: 827.2 ms, System: 118.4 ms]
+  Range (min … max):   853.7 ms … 871.6 ms    10 runs
+  Memory (peak RSS):  190.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):     950.0 ms ±  12.4 ms    [User: 1849.5 ms, System: 86.2 ms]
-  Range (min … max):   937.0 ms … 982.0 ms    10 runs
-  Memory (peak RSS):  362.1 MiB
+  Time (mean ± σ):     946.7 ms ±   7.7 ms    [User: 1838.7 ms, System: 85.4 ms]
+  Range (min … max):   938.0 ms … 961.1 ms    10 runs
+  Memory (peak RSS):  363.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     104.8 ms ±   1.4 ms    [User: 259.2 ms, System: 18.4 ms]
-  Range (min … max):   101.7 ms … 106.9 ms    23 runs
-  Memory (peak RSS):   66.4 MiB
+  Time (mean ± σ):     104.8 ms ±   2.0 ms    [User: 270.6 ms, System: 19.1 ms]
+  Range (min … max):   101.7 ms … 110.6 ms    24 runs
+  Memory (peak RSS):   66.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    1.98 ± 0.12 times faster than Zuban
-    2.23 ± 0.14 times faster than Pyrefly
-   17.03 ± 1.03 times faster than mypy
-   17.95 ± 1.09 times faster than Pyright
+    1.75 ± 0.06 times faster than Pyrefly
+    2.06 ± 0.06 times faster than Zuban
+   17.00 ± 0.38 times faster than mypy
+   18.61 ± 0.42 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -495,30 +495,30 @@ numpy
 -----
 
 Benchmark 1: ty
-  Time (mean ± σ):     156.1 ms ±   7.0 ms    [User: 884.6 ms, System: 89.0 ms]
-  Range (min … max):   145.8 ms … 169.2 ms    16 runs
-  Memory (peak RSS):  260.0 MiB
+  Time (mean ± σ):     142.7 ms ±   3.8 ms    [User: 852.4 ms, System: 85.9 ms]
+  Range (min … max):   136.7 ms … 151.6 ms    18 runs
+  Memory (peak RSS):  259.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     581.6 ms ±  29.3 ms    [User: 3878.6 ms, System: 100.1 ms]
-  Range (min … max):   557.8 ms … 637.3 ms    10 runs
-  Memory (peak RSS):  518.6 MiB
+  Time (mean ± σ):     318.9 ms ±   3.0 ms    [User: 1458.6 ms, System: 74.8 ms]
+  Range (min … max):   315.2 ms … 324.4 ms    10 runs
+  Memory (peak RSS):  451.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):     80.920 s ±  0.615 s    [User: 80.695 s, System: 0.315 s]
-  Range (min … max):   79.889 s … 81.920 s    10 runs
-  Memory (peak RSS):  642.5 MiB
+  Time (mean ± σ):     81.154 s ±  0.383 s    [User: 80.929 s, System: 0.322 s]
+  Range (min … max):   80.771 s … 81.867 s    10 runs
+  Memory (peak RSS):  643.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):     21.217 s ±  0.079 s    [User: 26.500 s, System: 0.491 s]
-  Range (min … max):   21.132 s … 21.345 s    10 runs
-  Memory (peak RSS):  1,536 MiB
+  Time (mean ± σ):     21.156 s ±  0.086 s    [User: 26.434 s, System: 0.490 s]
+  Range (min … max):   21.052 s … 21.342 s    10 runs
+  Memory (peak RSS):  1,509 MiB
 
   Warning: Ignoring non-zero exit code.
 
@@ -527,9 +527,9 @@ Benchmark 5: Zuban
 
 Summary
   ty ran
-     3.73 ±  0.25 times faster than Pyrefly
-   135.90 ±  6.09 times faster than Pyright
-   518.32 ± 23.47 times faster than mypy
+     2.23 ±  0.06 times faster than Pyrefly
+   148.22 ±  3.95 times faster than Pyright
+   568.56 ± 15.22 times faster than mypy
 
 -------------------------------------------------------------------------------
 
@@ -537,46 +537,46 @@ fastapi
 -------
 
 Benchmark 1: ty
-  Time (mean ± σ):      61.2 ms ±   1.4 ms    [User: 288.6 ms, System: 29.0 ms]
-  Range (min … max):    59.0 ms …  64.7 ms    35 runs
-  Memory (peak RSS):  138.0 MiB
+  Time (mean ± σ):      59.9 ms ±   1.0 ms    [User: 282.8 ms, System: 27.5 ms]
+  Range (min … max):    58.0 ms …  61.9 ms    36 runs
+  Memory (peak RSS):  138.2 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     297.2 ms ±   3.5 ms    [User: 713.6 ms, System: 53.1 ms]
-  Range (min … max):   292.8 ms … 304.7 ms    10 runs
-  Memory (peak RSS):  193.4 MiB
+  Time (mean ± σ):     106.6 ms ±   2.6 ms    [User: 404.1 ms, System: 52.0 ms]
+  Range (min … max):   102.1 ms … 110.0 ms    22 runs
+  Memory (peak RSS):  168.4 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      1.953 s ±  0.018 s    [User: 1.866 s, System: 0.318 s]
-  Range (min … max):    1.936 s …  1.986 s    10 runs
-  Memory (peak RSS):  333.8 MiB
+  Time (mean ± σ):      1.845 s ±  0.014 s    [User: 1.842 s, System: 0.221 s]
+  Range (min … max):    1.831 s …  1.870 s    10 runs
+  Memory (peak RSS):  334.0 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      2.216 s ±  0.012 s    [User: 4.155 s, System: 0.153 s]
-  Range (min … max):    2.196 s …  2.234 s    10 runs
-  Memory (peak RSS):  493.5 MiB
+  Time (mean ± σ):      2.219 s ±  0.010 s    [User: 4.159 s, System: 0.144 s]
+  Range (min … max):    2.203 s …  2.241 s    10 runs
+  Memory (peak RSS):  494.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     191.1 ms ±   2.3 ms    [User: 586.4 ms, System: 32.0 ms]
-  Range (min … max):   188.2 ms … 195.6 ms    14 runs
-  Memory (peak RSS):   89.2 MiB
+  Time (mean ± σ):     191.3 ms ±   2.3 ms    [User: 593.8 ms, System: 31.8 ms]
+  Range (min … max):   186.7 ms … 194.2 ms    14 runs
+  Memory (peak RSS):   88.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    3.12 ± 0.08 times faster than Zuban
-    4.85 ± 0.13 times faster than Pyrefly
-   31.90 ± 0.79 times faster than mypy
-   36.20 ± 0.86 times faster than Pyright
+    1.78 ± 0.05 times faster than Pyrefly
+    3.20 ± 0.07 times faster than Zuban
+   30.82 ± 0.58 times faster than mypy
+   37.07 ± 0.65 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -584,46 +584,46 @@ sqlalchemy
 ----------
 
 Benchmark 1: ty
-  Time (mean ± σ):     202.7 ms ±   3.6 ms    [User: 2528.0 ms, System: 146.0 ms]
-  Range (min … max):   197.6 ms … 209.9 ms    13 runs
-  Memory (peak RSS):  380.2 MiB
+  Time (mean ± σ):     194.9 ms ±   2.5 ms    [User: 2469.7 ms, System: 135.7 ms]
+  Range (min … max):   189.9 ms … 199.5 ms    13 runs
+  Memory (peak RSS):  380.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     304.0 ms ±   7.3 ms    [User: 2506.4 ms, System: 72.4 ms]
-  Range (min … max):   291.3 ms … 318.0 ms    10 runs
-  Memory (peak RSS):  298.7 MiB
+  Time (mean ± σ):     196.1 ms ±   5.8 ms    [User: 1702.9 ms, System: 68.9 ms]
+  Range (min … max):   184.0 ms … 203.8 ms    13 runs
+  Memory (peak RSS):  270.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      3.932 s ±  0.032 s    [User: 3.931 s, System: 0.162 s]
-  Range (min … max):    3.894 s …  4.018 s    10 runs
-  Memory (peak RSS):  422.6 MiB
+  Time (mean ± σ):      3.897 s ±  0.012 s    [User: 3.913 s, System: 0.151 s]
+  Range (min … max):    3.874 s …  3.913 s    10 runs
+  Memory (peak RSS):  422.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      9.799 s ±  0.076 s    [User: 15.914 s, System: 0.436 s]
-  Range (min … max):    9.687 s …  9.903 s    10 runs
-  Memory (peak RSS):  1,429 MiB
+  Time (mean ± σ):      9.760 s ±  0.086 s    [User: 15.875 s, System: 0.409 s]
+  Range (min … max):    9.650 s …  9.902 s    10 runs
+  Memory (peak RSS):  1,445 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     660.8 ms ±   4.1 ms    [User: 2308.5 ms, System: 63.6 ms]
-  Range (min … max):   654.3 ms … 667.3 ms    10 runs
+  Time (mean ± σ):     651.9 ms ±   9.0 ms    [User: 2338.8 ms, System: 66.4 ms]
+  Range (min … max):   633.9 ms … 665.2 ms    10 runs
   Memory (peak RSS):  168.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    1.50 ± 0.04 times faster than Pyrefly
-    3.26 ± 0.06 times faster than Zuban
-   19.40 ± 0.38 times faster than mypy
-   48.35 ± 0.94 times faster than Pyright
+    1.01 ± 0.03 times faster than Pyrefly
+    3.34 ± 0.06 times faster than Zuban
+   19.99 ± 0.26 times faster than mypy
+   50.08 ± 0.78 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -631,46 +631,46 @@ rich
 ----
 
 Benchmark 1: ty
-  Time (mean ± σ):      44.9 ms ±   1.8 ms    [User: 304.3 ms, System: 30.0 ms]
-  Range (min … max):    41.0 ms …  50.4 ms    44 runs
-  Memory (peak RSS):  119.8 MiB
+  Time (mean ± σ):      45.0 ms ±   2.3 ms    [User: 306.0 ms, System: 30.5 ms]
+  Range (min … max):    41.4 ms …  51.1 ms    44 runs
+  Memory (peak RSS):  119.3 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     122.8 ms ±   3.4 ms    [User: 486.1 ms, System: 41.0 ms]
-  Range (min … max):   115.1 ms … 127.8 ms    20 runs
-  Memory (peak RSS):  133.5 MiB
+  Time (mean ± σ):      79.7 ms ±   4.3 ms    [User: 293.6 ms, System: 41.8 ms]
+  Range (min … max):    71.1 ms …  90.2 ms    30 runs
+  Memory (peak RSS):  129.2 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      1.209 s ±  0.014 s    [User: 1.148 s, System: 0.190 s]
-  Range (min … max):    1.198 s …  1.237 s    10 runs
-  Memory (peak RSS):  226.2 MiB
+  Time (mean ± σ):      1.245 s ±  0.017 s    [User: 1.176 s, System: 0.176 s]
+  Range (min … max):    1.228 s …  1.284 s    10 runs
+  Memory (peak RSS):  226.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      2.511 s ±  0.008 s    [User: 4.533 s, System: 0.148 s]
-  Range (min … max):    2.497 s …  2.520 s    10 runs
+  Time (mean ± σ):      2.544 s ±  0.032 s    [User: 4.578 s, System: 0.152 s]
+  Range (min … max):    2.498 s …  2.587 s    10 runs
   Memory (peak RSS):  498.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     130.2 ms ±   2.3 ms    [User: 531.8 ms, System: 26.2 ms]
-  Range (min … max):   125.4 ms … 133.9 ms    19 runs
-  Memory (peak RSS):   79.7 MiB
+  Time (mean ± σ):     134.0 ms ±   2.8 ms    [User: 557.9 ms, System: 29.5 ms]
+  Range (min … max):   127.5 ms … 137.7 ms    18 runs
+  Memory (peak RSS):   80.0 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    2.74 ± 0.14 times faster than Pyrefly
-    2.90 ± 0.13 times faster than Zuban
-   26.94 ± 1.15 times faster than mypy
-   55.95 ± 2.31 times faster than Pyright
+    1.77 ± 0.13 times faster than Pyrefly
+    2.98 ± 0.17 times faster than Zuban
+   27.68 ± 1.47 times faster than mypy
+   56.54 ± 2.99 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -678,46 +678,46 @@ django
 ------
 
 Benchmark 1: ty
-  Time (mean ± σ):     182.0 ms ±   1.6 ms    [User: 1794.4 ms, System: 576.7 ms]
-  Range (min … max):   179.6 ms … 184.7 ms    14 runs
-  Memory (peak RSS):  299.5 MiB
+  Time (mean ± σ):     191.3 ms ±   3.4 ms    [User: 1786.6 ms, System: 659.7 ms]
+  Range (min … max):   185.4 ms … 197.2 ms    14 runs
+  Memory (peak RSS):  299.3 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     259.8 ms ±   3.9 ms    [User: 1621.8 ms, System: 441.3 ms]
-  Range (min … max):   254.3 ms … 266.2 ms    10 runs
-  Memory (peak RSS):  262.9 MiB
+  Time (mean ± σ):     191.9 ms ±   5.5 ms    [User: 1263.6 ms, System: 504.4 ms]
+  Range (min … max):   178.8 ms … 200.1 ms    14 runs
+  Memory (peak RSS):  220.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      2.446 s ±  0.018 s    [User: 2.356 s, System: 0.259 s]
-  Range (min … max):    2.423 s …  2.489 s    10 runs
-  Memory (peak RSS):  324.9 MiB
+  Time (mean ± σ):      2.591 s ±  0.040 s    [User: 2.415 s, System: 0.315 s]
+  Range (min … max):    2.516 s …  2.648 s    10 runs
+  Memory (peak RSS):  325.0 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      6.931 s ±  0.048 s    [User: 11.601 s, System: 0.462 s]
-  Range (min … max):    6.859 s …  6.999 s    10 runs
-  Memory (peak RSS):  1,211 MiB
+  Time (mean ± σ):      6.970 s ±  0.032 s    [User: 11.549 s, System: 0.518 s]
+  Range (min … max):    6.895 s …  7.009 s    10 runs
+  Memory (peak RSS):  1,230 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     510.8 ms ±   6.1 ms    [User: 2330.7 ms, System: 135.1 ms]
-  Range (min … max):   503.6 ms … 522.3 ms    10 runs
-  Memory (peak RSS):  180.1 MiB
+  Time (mean ± σ):     525.9 ms ±   8.3 ms    [User: 2335.8 ms, System: 155.0 ms]
+  Range (min … max):   510.0 ms … 537.4 ms    10 runs
+  Memory (peak RSS):  179.7 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    1.43 ± 0.02 times faster than Pyrefly
-    2.81 ± 0.04 times faster than Zuban
-   13.44 ± 0.15 times faster than mypy
-   38.09 ± 0.43 times faster than Pyright
+    1.00 ± 0.03 times faster than Pyrefly
+    2.75 ± 0.06 times faster than Zuban
+   13.54 ± 0.32 times faster than mypy
+   36.44 ± 0.66 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -725,46 +725,46 @@ sympy
 -----
 
 Benchmark 1: ty
-  Time (mean ± σ):     440.5 ms ±   7.4 ms    [User: 5579.2 ms, System: 591.9 ms]
-  Range (min … max):   432.2 ms … 457.2 ms    10 runs
-  Memory (peak RSS):  683.1 MiB
+  Time (mean ± σ):     422.1 ms ±   3.2 ms    [User: 5445.9 ms, System: 575.5 ms]
+  Range (min … max):   418.6 ms … 427.7 ms    10 runs
+  Memory (peak RSS):  683.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     527.0 ms ±   5.9 ms    [User: 5470.9 ms, System: 124.5 ms]
-  Range (min … max):   518.6 ms … 537.1 ms    10 runs
-  Memory (peak RSS):  509.3 MiB
+  Time (mean ± σ):     332.3 ms ±   5.0 ms    [User: 3686.7 ms, System: 119.0 ms]
+  Range (min … max):   323.3 ms … 338.1 ms    10 runs
+  Memory (peak RSS):  432.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      6.645 s ±  0.028 s    [User: 6.713 s, System: 0.229 s]
-  Range (min … max):    6.604 s …  6.699 s    10 runs
-  Memory (peak RSS):  652.8 MiB
+  Time (mean ± σ):      6.659 s ±  0.030 s    [User: 6.708 s, System: 0.238 s]
+  Range (min … max):    6.617 s …  6.718 s    10 runs
+  Memory (peak RSS):  662.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):     30.048 s ±  0.168 s    [User: 42.705 s, System: 0.973 s]
-  Range (min … max):   29.701 s … 30.307 s    10 runs
-  Memory (peak RSS):  3,323 MiB
+  Time (mean ± σ):     30.003 s ±  0.133 s    [User: 42.777 s, System: 1.024 s]
+  Range (min … max):   29.794 s … 30.179 s    10 runs
+  Memory (peak RSS):  3,369 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):      1.230 s ±  0.008 s    [User: 5.165 s, System: 0.134 s]
-  Range (min … max):    1.221 s …  1.250 s    10 runs
-  Memory (peak RSS):  299.8 MiB
+  Time (mean ± σ):      1.189 s ±  0.019 s    [User: 5.195 s, System: 0.144 s]
+  Range (min … max):    1.147 s …  1.209 s    10 runs
+  Memory (peak RSS):  297.8 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
-  ty ran
-    1.20 ± 0.02 times faster than Pyrefly
-    2.79 ± 0.05 times faster than Zuban
-   15.08 ± 0.26 times faster than mypy
-   68.21 ± 1.21 times faster than Pyright
+  Pyrefly ran
+    1.27 ± 0.02 times faster than ty
+    3.58 ± 0.08 times faster than Zuban
+   20.04 ± 0.31 times faster than mypy
+   90.30 ± 1.42 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -772,46 +772,46 @@ openai
 ------
 
 Benchmark 1: ty
-  Time (mean ± σ):     181.7 ms ±   3.2 ms    [User: 1645.9 ms, System: 448.1 ms]
-  Range (min … max):   176.0 ms … 188.2 ms    14 runs
-  Memory (peak RSS):  307.4 MiB
+  Time (mean ± σ):     182.8 ms ±   2.9 ms    [User: 1622.1 ms, System: 509.8 ms]
+  Range (min … max):   177.3 ms … 187.9 ms    14 runs
+  Memory (peak RSS):  308.3 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     464.0 ms ±  11.7 ms    [User: 3734.1 ms, System: 152.2 ms]
-  Range (min … max):   446.7 ms … 485.9 ms    10 runs
-  Memory (peak RSS):  409.3 MiB
+  Time (mean ± σ):     296.1 ms ±   6.9 ms    [User: 2194.0 ms, System: 158.9 ms]
+  Range (min … max):   285.6 ms … 306.2 ms    10 runs
+  Memory (peak RSS):  370.4 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      6.770 s ±  0.034 s    [User: 6.600 s, System: 0.500 s]
-  Range (min … max):    6.728 s …  6.834 s    10 runs
-  Memory (peak RSS):  651.0 MiB
+  Time (mean ± σ):      6.708 s ±  0.057 s    [User: 6.573 s, System: 0.474 s]
+  Range (min … max):    6.650 s …  6.838 s    10 runs
+  Memory (peak RSS):  651.5 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      8.170 s ±  0.067 s    [User: 12.695 s, System: 0.467 s]
-  Range (min … max):    8.015 s …  8.254 s    10 runs
-  Memory (peak RSS):  1,424 MiB
+  Time (mean ± σ):      8.155 s ±  0.033 s    [User: 12.688 s, System: 0.494 s]
+  Range (min … max):    8.081 s …  8.200 s    10 runs
+  Memory (peak RSS):  1,410 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     861.1 ms ±   8.9 ms    [User: 2429.3 ms, System: 115.1 ms]
-  Range (min … max):   848.4 ms … 874.6 ms    10 runs
-  Memory (peak RSS):  209.5 MiB
+  Time (mean ± σ):     859.9 ms ±   9.3 ms    [User: 2485.7 ms, System: 118.3 ms]
+  Range (min … max):   847.7 ms … 871.1 ms    10 runs
+  Memory (peak RSS):  209.0 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    2.55 ± 0.08 times faster than Pyrefly
-    4.74 ± 0.10 times faster than Zuban
-   37.25 ± 0.67 times faster than mypy
-   44.95 ± 0.86 times faster than Pyright
+    1.62 ± 0.05 times faster than Pyrefly
+    4.71 ± 0.09 times faster than Zuban
+   36.70 ± 0.67 times faster than mypy
+   44.62 ± 0.74 times faster than Pyright
 
 -------------------------------------------------------------------------------
 
@@ -819,46 +819,46 @@ pytest
 ------
 
 Benchmark 1: ty
-  Time (mean ± σ):     102.9 ms ±   2.9 ms    [User: 1044.2 ms, System: 80.8 ms]
-  Range (min … max):    98.0 ms … 108.7 ms    24 runs
-  Memory (peak RSS):  238.8 MiB
+  Time (mean ± σ):     100.7 ms ±   3.9 ms    [User: 1026.4 ms, System: 76.6 ms]
+  Range (min … max):    92.6 ms … 107.6 ms    23 runs
+  Memory (peak RSS):  239.2 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 2: Pyrefly
-  Time (mean ± σ):     227.2 ms ±  21.9 ms    [User: 1422.4 ms, System: 62.1 ms]
-  Range (min … max):   191.5 ms … 252.9 ms    12 runs
-  Memory (peak RSS):  246.0 MiB
+  Time (mean ± σ):     164.0 ms ±  12.4 ms    [User: 884.6 ms, System: 60.6 ms]
+  Range (min … max):   136.9 ms … 180.0 ms    15 runs
+  Memory (peak RSS):  238.1 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 3: mypy
-  Time (mean ± σ):      2.381 s ±  0.025 s    [User: 2.345 s, System: 0.215 s]
-  Range (min … max):    2.361 s …  2.442 s    10 runs
-  Memory (peak RSS):  371.8 MiB
+  Time (mean ± σ):      2.330 s ±  0.015 s    [User: 2.324 s, System: 0.183 s]
+  Range (min … max):    2.307 s …  2.351 s    10 runs
+  Memory (peak RSS):  372.0 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 4: Pyright
-  Time (mean ± σ):      4.574 s ±  0.030 s    [User: 8.547 s, System: 0.250 s]
-  Range (min … max):    4.513 s …  4.610 s    10 runs
-  Memory (peak RSS):  903.3 MiB
+  Time (mean ± σ):      4.570 s ±  0.028 s    [User: 8.523 s, System: 0.262 s]
+  Range (min … max):    4.509 s …  4.615 s    10 runs
+  Memory (peak RSS):  911.6 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Benchmark 5: Zuban
-  Time (mean ± σ):     590.6 ms ±   5.4 ms    [User: 1659.5 ms, System: 59.6 ms]
-  Range (min … max):   582.2 ms … 598.7 ms    10 runs
-  Memory (peak RSS):  166.5 MiB
+  Time (mean ± σ):     588.3 ms ±   6.5 ms    [User: 1712.2 ms, System: 61.5 ms]
+  Range (min … max):   574.4 ms … 598.2 ms    10 runs
+  Memory (peak RSS):  165.9 MiB
 
   Warning: Ignoring non-zero exit code.
 
 Summary
   ty ran
-    2.21 ± 0.22 times faster than Pyrefly
-    5.74 ± 0.17 times faster than Zuban
-   23.13 ± 0.69 times faster than mypy
-   44.44 ± 1.28 times faster than Pyright
+    1.63 ± 0.14 times faster than Pyrefly
+    5.84 ± 0.23 times faster than Zuban
+   23.14 ± 0.90 times faster than mypy
+   45.40 ± 1.77 times faster than Pyright
 ```
 
 ## LSP
@@ -871,151 +871,151 @@ Zuban's server crashed on the incremental edits in discord.py, NumPy, and PyTorc
 ---------------------------------------------------------------------------------------- benchmark 'black': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                             Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[black-ty]           11.7800 (1.0)       13.0022 (1.0)       12.0930 (1.0)      0.3931 (1.0)       11.9202 (1.0)      0.4749 (1.0)           2;1  82.6927 (1.0)          10           1
-test_incremental_edit[black-zuban]        18.8832 (1.60)      20.8855 (1.61)      19.3794 (1.60)     0.6267 (1.59)      19.2328 (1.61)     0.5062 (1.07)          2;1  51.6012 (0.62)         10           1
-test_incremental_edit[black-pyrefly]      86.7763 (7.37)      97.2985 (7.48)      91.4009 (7.56)     3.0032 (7.64)      91.2891 (7.66)     4.0361 (8.50)          2;0  10.9408 (0.13)         10           1
-test_incremental_edit[black-pyright]     540.2310 (45.86)    562.2411 (43.24)    549.4405 (45.43)    6.7233 (17.10)    548.0737 (45.98)    8.5098 (17.92)         4;0   1.8200 (0.02)         10           1
+test_incremental_edit[black-ty]           10.7005 (1.0)       11.1360 (1.0)       10.8573 (1.0)      0.1341 (1.0)       10.8383 (1.0)      0.1607 (1.0)           3;0  92.1040 (1.0)          10           1
+test_incremental_edit[black-zuban]        18.0803 (1.69)      18.5316 (1.66)      18.3040 (1.69)     0.1781 (1.33)      18.3180 (1.69)     0.3700 (2.30)          5;0  54.6329 (0.59)         10           1
+test_incremental_edit[black-pyrefly]      85.5620 (8.00)      86.4404 (7.76)      85.9446 (7.92)     0.3300 (2.46)      85.8722 (7.92)     0.6079 (3.78)          4;0  11.6354 (0.13)         10           1
+test_incremental_edit[black-pyright]     541.4142 (50.60)    558.0431 (50.11)    546.1601 (50.30)    4.9904 (37.20)    545.3965 (50.32)    6.0895 (37.90)         1;1   1.8310 (0.02)         10           1
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'discord.py': 3 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                                  Min                 Max                Mean             StdDev              Median                IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[discord.py-ty]           17.3980 (1.0)       20.1983 (1.0)       18.2678 (1.0)       0.8249 (1.0)       18.0946 (1.0)       0.7763 (1.0)           2;1  54.7412 (1.0)          10           1
-test_incremental_edit[discord.py-pyrefly]      72.6280 (4.17)      82.8766 (4.10)      76.5269 (4.19)      3.7789 (4.58)      74.9435 (4.14)      7.2071 (9.28)          4;0  13.0673 (0.24)         10           1
-test_incremental_edit[discord.py-pyright]     488.6511 (28.09)    541.3492 (26.80)    517.2384 (28.31)    16.5382 (20.05)    512.2913 (28.31)    22.0510 (28.40)         3;0   1.9333 (0.04)         10           1
+test_incremental_edit[discord.py-ty]           16.3611 (1.0)       16.9355 (1.0)       16.5657 (1.0)       0.2002 (1.0)       16.5374 (1.0)       0.2812 (1.0)           3;0  60.3657 (1.0)          10           1
+test_incremental_edit[discord.py-pyrefly]      67.4441 (4.12)      74.1160 (4.38)      70.2068 (4.24)      2.5083 (12.53)     69.2979 (4.19)      4.7725 (16.97)         3;0  14.2436 (0.24)         10           1
+test_incremental_edit[discord.py-pyright]     506.0014 (30.93)    538.5856 (31.80)    517.0574 (31.21)    11.6091 (57.99)    512.6133 (31.00)    16.7203 (59.47)         2;0   1.9340 (0.03)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'homeassistant': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                                     Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[homeassistant-ty]           19.6272 (1.0)       21.4927 (1.0)       20.2283 (1.0)      0.5311 (1.48)      20.0947 (1.0)      0.4807 (1.22)          3;1  49.4356 (1.0)          10           1
-test_incremental_edit[homeassistant-pyrefly]      55.8462 (2.85)      85.5288 (3.98)      75.6855 (3.74)     8.0570 (22.42)     76.3312 (3.80)     4.9400 (12.58)         3;1  13.2126 (0.27)         10           1
-test_incremental_edit[homeassistant-zuban]        56.2561 (2.87)      57.5430 (2.68)      57.0332 (2.82)     0.3593 (1.0)       57.0851 (2.84)     0.3927 (1.0)           2;0  17.5336 (0.35)         10           1
-test_incremental_edit[homeassistant-pyright]     564.8898 (28.78)    580.5012 (27.01)    574.4756 (28.40)    4.9935 (13.90)    573.7045 (28.55)    6.9113 (17.60)         3;0   1.7407 (0.04)         10           1
+test_incremental_edit[homeassistant-ty]           18.2350 (1.0)       20.7145 (1.0)       18.7021 (1.0)      0.7177 (5.51)      18.5019 (1.0)      0.2135 (1.02)          1;1  53.4700 (1.0)          10           1
+test_incremental_edit[homeassistant-zuban]        60.3078 (3.31)      60.6900 (2.93)      60.5242 (3.24)     0.1301 (1.0)       60.5640 (3.27)     0.2102 (1.0)           5;0  16.5223 (0.31)         10           1
+test_incremental_edit[homeassistant-pyrefly]      70.3907 (3.86)      83.3544 (4.02)      76.1492 (4.07)     4.4970 (34.56)     76.4787 (4.13)     6.7773 (32.25)         4;0  13.1321 (0.25)         10           1
+test_incremental_edit[homeassistant-pyright]     567.4342 (31.12)    584.7598 (28.23)    574.9478 (30.74)    4.8805 (37.50)    574.4593 (31.05)    5.7568 (27.39)         2;0   1.7393 (0.03)         10           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'isort': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                             Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[isort-zuban]         5.6747 (1.0)        5.9072 (1.0)        5.7474 (1.0)      0.0701 (1.0)        5.7302 (1.0)      0.0773 (1.0)           2;1  173.9902 (1.0)          10           1
-test_incremental_edit[isort-ty]           14.8182 (2.61)      16.3333 (2.77)      15.2569 (2.65)     0.4354 (6.22)      15.2309 (2.66)     0.3997 (5.17)          2;1   65.5439 (0.38)         10           1
-test_incremental_edit[isort-pyrefly]      42.7818 (7.54)      57.5799 (9.75)      52.8906 (9.20)     4.5220 (64.55)     54.9351 (9.59)     5.5654 (71.97)         2;0   18.9070 (0.11)         10           1
-test_incremental_edit[isort-pyright]     419.7210 (73.96)    429.1457 (72.65)    425.1017 (73.96)    2.9371 (41.93)    424.9466 (74.16)    4.3485 (56.23)         3;0    2.3524 (0.01)         10           1
+test_incremental_edit[isort-zuban]         5.5464 (1.0)        5.7539 (1.0)        5.6598 (1.0)      0.0797 (1.0)        5.6912 (1.0)      0.1330 (1.0)           4;0  176.6861 (1.0)          10           1
+test_incremental_edit[isort-ty]           13.6135 (2.45)      14.0507 (2.44)      13.7694 (2.43)     0.1656 (2.08)      13.7274 (2.41)     0.2171 (1.63)          2;0   72.6250 (0.41)         10           1
+test_incremental_edit[isort-pyrefly]      49.3014 (8.89)      56.6870 (9.85)      52.4801 (9.27)     2.9388 (36.85)     51.2875 (9.01)     5.1864 (39.00)         4;0   19.0548 (0.11)         10           1
+test_incremental_edit[isort-pyright]     417.6673 (75.30)    426.5588 (74.13)    422.6032 (74.67)    2.5661 (32.18)    422.4256 (74.22)    3.0537 (22.96)         3;0    2.3663 (0.01)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------- benchmark 'jinja': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                             Min                 Max                Mean             StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[jinja-ty]            8.2408 (1.0)        8.6240 (1.0)        8.3667 (1.0)       0.1261 (1.0)        8.3150 (1.0)       0.1816 (1.01)          2;0  119.5213 (1.0)          10           1
-test_incremental_edit[jinja-zuban]        19.9754 (2.42)      20.4125 (2.37)      20.1366 (2.41)      0.1340 (1.06)      20.1239 (2.42)      0.1803 (1.0)           3;0   49.6609 (0.42)         10           1
-test_incremental_edit[jinja-pyrefly]      53.2751 (6.46)      67.2008 (7.79)      60.3027 (7.21)      4.5815 (36.34)     59.1167 (7.11)      5.8406 (32.40)         4;0   16.5830 (0.14)         10           1
-test_incremental_edit[jinja-pyright]     476.3300 (57.80)    530.7210 (61.54)    503.8855 (60.23)    14.1706 (112.40)   505.3668 (60.78)    11.4062 (63.28)         2;2    1.9846 (0.02)         10           1
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'jinja': 4 tests -----------------------------------------------------------------------------------------
+Name (time in ms)                             Min                 Max                Mean             StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[jinja-ty]            7.5377 (1.0)        7.8277 (1.0)        7.6646 (1.0)       0.0894 (1.0)        7.6497 (1.0)      0.1130 (1.0)           3;0  130.4696 (1.0)          10           1
+test_incremental_edit[jinja-zuban]        19.4554 (2.58)      19.9673 (2.55)      19.6894 (2.57)      0.1669 (1.87)      19.7160 (2.58)     0.1935 (1.71)          4;0   50.7888 (0.39)         10           1
+test_incremental_edit[jinja-pyrefly]      52.9328 (7.02)      62.2345 (7.95)      57.4712 (7.50)      2.9434 (32.91)     58.4407 (7.64)     4.7145 (41.71)         4;0   17.4000 (0.13)         10           1
+test_incremental_edit[jinja-pyright]     497.8628 (66.05)    527.7461 (67.42)    505.6978 (65.98)    10.1145 (113.09)   502.5391 (65.69)    6.8413 (60.52)         2;2    1.9775 (0.02)         10           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'pandas': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                              Min                 Max                Mean             StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
+Name (time in ms)                              Min                 Max                Mean            StdDev              Median                IQR            Outliers      OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[pandas-ty]           24.7212 (1.0)       27.0270 (1.0)       25.5223 (1.0)       0.6798 (1.0)       25.3888 (1.0)      0.8064 (1.0)           3;0  39.1815 (1.0)          10           1
-test_incremental_edit[pandas-pyrefly]     243.4753 (9.85)     256.9783 (9.51)     248.6074 (9.74)      4.2473 (6.25)     247.6178 (9.75)     6.6526 (8.25)          2;0   4.0224 (0.10)         10           1
-test_incremental_edit[pandas-zuban]       251.8713 (10.19)    259.0576 (9.59)     254.0977 (9.96)      2.2326 (3.28)     253.3567 (9.98)     2.0706 (2.57)          2;1   3.9355 (0.10)         10           1
-test_incremental_edit[pandas-pyright]     662.6549 (26.81)    701.7632 (25.97)    691.2085 (27.08)    11.6618 (17.15)    695.5558 (27.40)    8.8209 (10.94)         1;1   1.4467 (0.04)         10           1
+test_incremental_edit[pandas-ty]           22.5264 (1.0)       25.1724 (1.0)       23.1461 (1.0)      0.7527 (1.0)       22.9739 (1.0)       0.4085 (1.0)           1;1  43.2039 (1.0)          10           1
+test_incremental_edit[pandas-pyrefly]     159.5779 (7.08)     171.7353 (6.82)     164.4765 (7.11)     3.8127 (5.07)     164.0078 (7.14)      5.7012 (13.96)         3;0   6.0799 (0.14)         10           1
+test_incremental_edit[pandas-zuban]       249.0503 (11.06)    252.2897 (10.02)    249.6271 (10.78)    0.9798 (1.30)     249.2763 (10.85)     0.4998 (1.22)          1;1   4.0060 (0.09)         10           1
+test_incremental_edit[pandas-pyright]     676.3189 (30.02)    696.1398 (27.65)    687.7869 (29.72)    6.6976 (8.90)     685.8409 (29.85)    11.0709 (27.10)         3;0   1.4539 (0.03)         10           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------- benchmark 'prefect': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                               Min                 Max                Mean             StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[prefect-ty]            6.6319 (1.0)        8.4613 (1.0)        7.1503 (1.0)       0.6711 (1.66)       6.8413 (1.0)       0.5814 (1.18)          2;2  139.8548 (1.0)          10           1
-test_incremental_edit[prefect-pyrefly]      51.3062 (7.74)      61.9334 (7.32)      56.2614 (7.87)      3.5354 (8.77)      57.8409 (8.45)      5.8660 (11.88)         4;0   17.7742 (0.13)         10           1
-test_incremental_edit[prefect-zuban]       131.5461 (19.84)    132.8311 (15.70)    132.0289 (18.46)     0.4032 (1.0)      131.9307 (19.28)     0.4938 (1.0)           3;0    7.5741 (0.05)         10           1
-test_incremental_edit[prefect-pyright]     660.4608 (99.59)    695.6145 (82.21)    680.8583 (95.22)    10.4803 (25.99)    682.6589 (99.78)    14.5401 (29.44)         3;0    1.4687 (0.01)         10           1
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'prefect': 4 tests ----------------------------------------------------------------------------------------
+Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[prefect-ty]            5.9920 (1.0)        6.3385 (1.0)        6.1601 (1.0)      0.1061 (1.0)        6.1707 (1.0)      0.1129 (1.0)           4;0  162.3339 (1.0)          10           1
+test_incremental_edit[prefect-pyrefly]      50.8644 (8.49)      57.7295 (9.11)      54.1734 (8.79)     2.8670 (27.01)     54.8586 (8.89)     5.5305 (49.00)         5;0   18.4592 (0.11)         10           1
+test_incremental_edit[prefect-zuban]       152.5483 (25.46)    159.2227 (25.12)    154.4048 (25.07)    1.8941 (17.85)    153.9012 (24.94)    0.5419 (4.80)          1;3    6.4765 (0.04)         10           1
+test_incremental_edit[prefect-pyright]     668.6567 (111.59)   680.4841 (107.36)   677.0651 (109.91)   3.5590 (33.54)    678.1174 (109.89)   4.1178 (36.48)         1;1    1.4770 (0.01)         10           1
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'pytorch': 3 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[pytorch-ty]            3.4670 (1.0)        4.6697 (1.0)        3.7362 (1.0)      0.3634 (1.0)        3.5724 (1.0)      0.2712 (1.0)           1;1  267.6510 (1.0)          10           1
-test_incremental_edit[pytorch-pyrefly]      20.1780 (5.82)      25.2127 (5.40)      22.7988 (6.10)     1.8837 (5.18)      23.4518 (6.56)     3.4646 (12.77)         4;0   43.8619 (0.16)         10           1
-test_incremental_edit[pytorch-pyright]     411.6034 (118.72)   420.5795 (90.07)    416.2569 (111.41)   2.2362 (6.15)     416.0866 (116.47)   1.0938 (4.03)          2;2    2.4024 (0.01)         10           1
+test_incremental_edit[pytorch-ty]            2.9336 (1.0)        3.2227 (1.0)        3.0783 (1.0)      0.0970 (1.0)        3.0826 (1.0)      0.1135 (1.0)           4;0  324.8515 (1.0)          10           1
+test_incremental_edit[pytorch-pyrefly]      19.0341 (6.49)      24.9780 (7.75)      21.1336 (6.87)     1.9804 (20.42)     20.5433 (6.66)     2.4651 (21.71)         3;0   47.3181 (0.15)         10           1
+test_incremental_edit[pytorch-pyright]     404.7885 (137.98)   418.9488 (130.00)   413.0485 (134.18)   5.2972 (54.62)    414.4339 (134.44)   9.6625 (85.10)         3;0    2.4210 (0.01)         10           1
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------- benchmark 'httpx': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                             Min                 Max                Mean             StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[httpx-ty]            5.0818 (1.0)        5.4965 (1.0)        5.3101 (1.0)       0.1236 (1.0)        5.3099 (1.0)       0.2043 (1.09)          3;0  188.3219 (1.0)          10           1
-test_incremental_edit[httpx-zuban]         9.5517 (1.88)      11.7660 (2.14)       9.9430 (1.87)      0.6486 (5.25)       9.7386 (1.83)      0.1877 (1.0)           1;1  100.5729 (0.53)         10           1
-test_incremental_edit[httpx-pyrefly]      47.6866 (9.38)      57.0288 (10.38)     51.7039 (9.74)      2.8466 (23.03)     52.0920 (9.81)      3.3798 (18.01)         3;0   19.3409 (0.10)         10           1
-test_incremental_edit[httpx-pyright]     414.3220 (81.53)    441.5353 (80.33)    426.5495 (80.33)    10.4990 (84.96)    426.0099 (80.23)    20.2930 (108.11)        5;0    2.3444 (0.01)         10           1
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'httpx': 4 tests -----------------------------------------------------------------------------------------
+Name (time in ms)                             Min                 Max                Mean            StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[httpx-ty]            4.6831 (1.0)        4.9799 (1.0)        4.8735 (1.0)      0.1017 (1.0)        4.8881 (1.0)       0.1498 (1.15)          3;0  205.1920 (1.0)          10           1
+test_incremental_edit[httpx-zuban]         9.3845 (2.00)       9.7070 (1.95)       9.5512 (1.96)     0.1063 (1.05)       9.5521 (1.95)      0.1308 (1.0)           4;0  104.6987 (0.51)         10           1
+test_incremental_edit[httpx-pyrefly]      41.7158 (8.91)      51.0149 (10.24)     46.6607 (9.57)     3.0003 (29.50)     46.3742 (9.49)      3.1042 (23.73)         3;0   21.4313 (0.10)         10           1
+test_incremental_edit[httpx-pyright]     412.8685 (88.16)    439.5425 (88.26)    425.5408 (87.32)    8.0759 (79.40)    425.5614 (87.06)    13.2260 (101.12)        2;0    2.3500 (0.01)         10           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
---------------------------------------------------------------------------------------------- benchmark 'numpy': 3 tests --------------------------------------------------------------------------------------------
-Name (time in ms)                               Min                   Max                  Mean             StdDev                Median               IQR            Outliers      OPS            Rounds  Iterations
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[numpy-ty]             15.7368 (1.0)         17.4836 (1.0)         16.4431 (1.0)       0.7065 (1.0)         16.0340 (1.0)      1.3782 (1.0)           3;0  60.8158 (1.0)          10           1
-test_incremental_edit[numpy-pyrefly]       330.8268 (21.02)      350.2634 (20.03)      343.7851 (20.91)     6.4024 (9.06)       346.1157 (21.59)    7.2750 (5.28)          3;0   2.9088 (0.05)         10           1
-test_incremental_edit[numpy-pyright]     1,171.7334 (74.46)    1,205.3624 (68.94)    1,188.2385 (72.26)    10.2539 (14.51)    1,189.4224 (74.18)    9.2393 (6.70)          3;0   0.8416 (0.01)         10           1
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------- benchmark 'numpy': 3 tests --------------------------------------------------------------------------------------------
+Name (time in ms)                               Min                   Max                  Mean            StdDev                Median               IQR            Outliers      OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[numpy-ty]             14.6650 (1.0)         15.2433 (1.0)         14.9504 (1.0)      0.1744 (1.0)         14.9187 (1.0)      0.2318 (1.0)           3;0  66.8878 (1.0)          10           1
+test_incremental_edit[numpy-pyrefly]       193.8291 (13.22)      207.6212 (13.62)      201.1836 (13.46)    5.4195 (31.07)      201.4430 (13.50)    9.4695 (40.85)         4;0   4.9706 (0.07)         10           1
+test_incremental_edit[numpy-pyright]     1,183.3141 (80.69)    1,199.9435 (78.72)    1,191.4894 (79.70)    5.1387 (29.46)    1,192.3616 (79.92)    7.7729 (33.53)         2;0   0.8393 (0.01)         10           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'fastapi': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[fastapi-ty]            6.2377 (1.0)        7.0698 (1.0)        6.4678 (1.0)      0.2578 (2.01)       6.4054 (1.0)      0.1424 (1.0)           2;2  154.6111 (1.0)          10           1
-test_incremental_edit[fastapi-zuban]         8.3563 (1.34)       8.7793 (1.24)       8.5171 (1.32)     0.1283 (1.0)        8.4884 (1.33)     0.1784 (1.25)          2;0  117.4108 (0.76)         10           1
-test_incremental_edit[fastapi-pyrefly]      58.2667 (9.34)      69.4830 (9.83)      65.8294 (10.18)    3.4123 (26.60)     67.0105 (10.46)    4.0596 (28.51)         2;0   15.1908 (0.10)         10           1
-test_incremental_edit[fastapi-pyright]     604.3037 (96.88)    621.4753 (87.91)    614.2073 (94.96)    5.5771 (43.48)    614.2024 (95.89)    8.3417 (58.57)         3;0    1.6281 (0.01)         10           1
+test_incremental_edit[fastapi-ty]            5.6013 (1.0)        5.8028 (1.0)        5.7203 (1.0)      0.0657 (1.0)        5.7345 (1.0)      0.1010 (1.0)           4;0  174.8151 (1.0)          10           1
+test_incremental_edit[fastapi-zuban]         8.1610 (1.46)       8.6133 (1.48)       8.4235 (1.47)     0.1329 (2.02)       8.4108 (1.47)     0.1864 (1.84)          2;0  118.7158 (0.68)         10           1
+test_incremental_edit[fastapi-pyrefly]      57.9320 (10.34)     66.7342 (11.50)     61.3424 (10.72)    2.9045 (44.24)     60.2725 (10.51)    4.6835 (46.35)         3;0   16.3019 (0.09)         10           1
+test_incremental_edit[fastapi-pyright]     608.2381 (108.59)   620.9877 (107.02)   616.1883 (107.72)   5.0504 (76.92)    618.2995 (107.82)   7.7767 (76.97)         2;0    1.6229 (0.01)         10           1
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
----------------------------------------------------------------------------------------- benchmark 'sqlalchemy': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                                  Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[sqlalchemy-ty]            9.1299 (1.0)       10.8623 (1.0)        9.5627 (1.0)      0.5385 (1.0)        9.3750 (1.0)      0.6502 (1.0)           1;1  104.5725 (1.0)          10           1
-test_incremental_edit[sqlalchemy-pyrefly]      56.7484 (6.22)      84.5526 (7.78)      76.4313 (7.99)     7.9762 (14.81)     76.2125 (8.13)     7.9097 (12.16)         2;1   13.0836 (0.13)         10           1
-test_incremental_edit[sqlalchemy-zuban]       198.5378 (21.75)    201.8470 (18.58)    199.5849 (20.87)    0.9838 (1.83)     199.1490 (21.24)    1.1792 (1.81)          2;0    5.0104 (0.05)         10           1
-test_incremental_edit[sqlalchemy-pyright]     632.0858 (69.23)    647.3986 (59.60)    639.0595 (66.83)    5.6518 (10.49)    640.6409 (68.34)    9.4287 (14.50)         5;0    1.5648 (0.01)         10           1
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'sqlalchemy': 4 tests -----------------------------------------------------------------------------------------
+Name (time in ms)                                  Min                 Max                Mean            StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[sqlalchemy-ty]            8.1836 (1.0)        8.4360 (1.0)        8.2569 (1.0)      0.0983 (1.0)        8.2126 (1.0)       0.0733 (1.0)           2;2  121.1105 (1.0)          10           1
+test_incremental_edit[sqlalchemy-pyrefly]      70.5493 (8.62)      79.0664 (9.37)      74.9031 (9.07)     3.4825 (35.42)     75.4013 (9.18)      6.7639 (92.34)         4;0   13.3506 (0.11)         10           1
+test_incremental_edit[sqlalchemy-zuban]       187.3019 (22.89)    188.7218 (22.37)    187.9137 (22.76)    0.4184 (4.26)     187.9442 (22.88)     0.6942 (9.48)          4;0    5.3216 (0.04)         10           1
+test_incremental_edit[sqlalchemy-pyright]     625.2622 (76.40)    647.8601 (76.80)    636.0352 (77.03)    8.5256 (86.72)    635.5592 (77.39)    16.1586 (220.59)        5;0    1.5722 (0.01)         10           1
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'rich': 4 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                            Min                 Max                Mean            StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[rich-ty]            4.6188 (1.0)        4.9679 (1.0)        4.7907 (1.0)      0.1189 (1.0)        4.7907 (1.0)       0.1717 (1.0)           4;0  208.7376 (1.0)          10           1
-test_incremental_edit[rich-zuban]        12.7459 (2.76)      14.8288 (2.98)      13.1219 (2.74)     0.6140 (5.17)      12.9070 (2.69)      0.2442 (1.42)          1;1   76.2082 (0.37)         10           1
-test_incremental_edit[rich-pyrefly]      20.0278 (4.34)      41.4377 (8.34)      31.1428 (6.50)     7.2154 (60.71)     34.0170 (7.10)     12.2488 (71.35)         4;0   32.1102 (0.15)         10           1
-test_incremental_edit[rich-pyright]     433.5527 (93.87)    446.9955 (89.98)    440.7714 (92.01)    4.4355 (37.32)    442.3849 (92.34)     6.2345 (36.32)         3;0    2.2687 (0.01)         10           1
+test_incremental_edit[rich-ty]            4.2632 (1.0)        4.6212 (1.0)        4.4022 (1.0)      0.1015 (1.0)        4.3638 (1.0)       0.0993 (1.0)           2;1  227.1596 (1.0)          10           1
+test_incremental_edit[rich-zuban]        12.5847 (2.95)      13.0254 (2.82)      12.7814 (2.90)     0.1291 (1.27)      12.7678 (2.93)      0.1107 (1.12)          3;1   78.2387 (0.34)         10           1
+test_incremental_edit[rich-pyrefly]      20.9264 (4.91)      36.9239 (7.99)      32.0167 (7.27)     4.5589 (44.93)     31.5035 (7.22)      4.2845 (43.15)         2;1   31.2337 (0.14)         10           1
+test_incremental_edit[rich-pyright]     428.8295 (100.59)   446.8016 (96.69)    437.9478 (99.48)    6.7171 (66.20)    436.4934 (100.03)   10.5278 (106.03)        4;0    2.2834 (0.01)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'django': 4 tests ------------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean             StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[django-zuban]         1.7699 (1.0)        1.9427 (1.0)        1.8348 (1.0)       0.0613 (1.0)        1.8271 (1.0)       0.1039 (1.0)           4;0  545.0284 (1.0)          10           1
-test_incremental_edit[django-ty]            3.3015 (1.87)       3.7816 (1.95)       3.5165 (1.92)      0.1275 (2.08)       3.5194 (1.93)      0.1163 (1.12)          2;1  284.3764 (0.52)         10           1
-test_incremental_edit[django-pyrefly]      21.2110 (11.98)     29.9794 (15.43)     25.4880 (13.89)     3.1539 (51.45)     26.3823 (14.44)     5.5899 (53.81)         4;0   39.2342 (0.07)         10           1
-test_incremental_edit[django-pyright]     330.7418 (186.87)   381.0605 (196.15)   354.0818 (192.98)   21.3677 (348.54)   341.3754 (186.84)   39.9063 (384.17)        5;0    2.8242 (0.01)         10           1
+test_incremental_edit[django-zuban]         1.7172 (1.0)        1.9415 (1.0)        1.8410 (1.0)       0.0667 (1.0)        1.8504 (1.0)       0.1039 (1.0)           2;0  543.1720 (1.0)          10           1
+test_incremental_edit[django-ty]            3.0009 (1.75)       3.2190 (1.66)       3.1328 (1.70)      0.0833 (1.25)       3.1748 (1.72)      0.1460 (1.40)          4;0  319.1999 (0.59)         10           1
+test_incremental_edit[django-pyrefly]      19.8939 (11.59)     24.3271 (12.53)     22.4331 (12.19)     1.8040 (27.03)     23.0950 (12.48)     3.4262 (32.97)         4;0   44.5770 (0.08)         10           1
+test_incremental_edit[django-pyright]     335.8365 (195.57)   380.8666 (196.17)   354.8436 (192.74)   19.6052 (293.77)   345.0954 (186.50)   38.2102 (367.70)        3;0    2.8181 (0.01)         10           1
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------ benchmark 'sympy': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                             Min                 Max                Mean            StdDev              Median                IQR            Outliers       OPS            Rounds  Iterations
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[sympy-ty]            3.3006 (1.0)        4.1840 (1.0)        3.5511 (1.0)      0.2782 (1.0)        3.4514 (1.0)       0.3839 (1.0)           1;0  281.6062 (1.0)          10           1
-test_incremental_edit[sympy-pyrefly]      28.2025 (8.54)      38.2077 (9.13)      33.0703 (9.31)     3.0461 (10.95)     32.1000 (9.30)      4.1055 (10.69)         3;0   30.2386 (0.11)         10           1
-test_incremental_edit[sympy-zuban]        62.8081 (19.03)     67.0972 (16.04)     63.7676 (17.96)    1.3140 (4.72)      63.3715 (18.36)     0.7175 (1.87)          1;2   15.6819 (0.06)         10           1
-test_incremental_edit[sympy-pyright]     465.8610 (141.14)   487.8697 (116.60)   479.7846 (135.11)   7.3209 (26.31)    478.8293 (138.73)   10.6199 (27.66)         3;0    2.0843 (0.01)         10           1
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'sympy': 4 tests ----------------------------------------------------------------------------------------
+Name (time in ms)                             Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[sympy-ty]            2.9103 (1.0)        3.1108 (1.0)        2.9972 (1.0)      0.0764 (1.0)        2.9704 (1.0)      0.1282 (1.0)           3;0  333.6396 (1.0)          10           1
+test_incremental_edit[sympy-pyrefly]      29.0864 (9.99)      37.6885 (12.12)     34.3305 (11.45)    2.7554 (36.07)     35.2490 (11.87)    4.6363 (36.16)         2;0   29.1286 (0.09)         10           1
+test_incremental_edit[sympy-zuban]        57.7040 (19.83)     58.6123 (18.84)     57.9056 (19.32)    0.2665 (3.49)      57.8552 (19.48)    0.1801 (1.40)          1;1   17.2695 (0.05)         10           1
+test_incremental_edit[sympy-pyright]     475.3195 (163.32)   489.6995 (157.42)   485.2316 (161.89)   4.6482 (60.85)    486.8438 (163.90)   5.6808 (44.31)         2;0    2.0609 (0.01)         10           1
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'openai': 4 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[openai-zuban]         3.4460 (1.0)        3.6128 (1.0)        3.5186 (1.0)      0.0547 (1.0)        3.5069 (1.0)      0.0987 (1.0)           4;0  284.2066 (1.0)          10           1
-test_incremental_edit[openai-ty]            4.0372 (1.17)       4.6081 (1.28)       4.2205 (1.20)     0.1608 (2.94)       4.1701 (1.19)     0.1545 (1.57)          2;1  236.9413 (0.83)         10           1
-test_incremental_edit[openai-pyrefly]      70.9413 (20.59)     87.7718 (24.30)     82.7103 (23.51)    5.0859 (93.06)     83.1189 (23.70)    5.0480 (51.16)         1;1   12.0904 (0.04)         10           1
-test_incremental_edit[openai-pyright]     457.0089 (132.62)   489.3018 (135.44)   478.7871 (136.07)   8.6623 (158.50)   481.2125 (137.22)   7.4462 (75.47)         2;1    2.0886 (0.01)         10           1
+test_incremental_edit[openai-zuban]         3.3481 (1.0)        3.6775 (1.0)        3.4651 (1.0)      0.0947 (1.03)       3.4455 (1.0)      0.1065 (1.0)           2;1  288.5951 (1.0)          10           1
+test_incremental_edit[openai-ty]            3.5423 (1.06)       3.8020 (1.03)       3.6776 (1.06)     0.0920 (1.0)        3.6912 (1.07)     0.1723 (1.62)          5;0  271.9171 (0.94)         10           1
+test_incremental_edit[openai-pyrefly]      35.9081 (10.72)     46.2016 (12.56)     42.8976 (12.38)    3.4955 (38.01)     43.5985 (12.65)    4.6943 (44.08)         2;0   23.3114 (0.08)         10           1
+test_incremental_edit[openai-pyright]     479.8721 (143.33)   485.1784 (131.93)   482.5011 (139.25)   2.1284 (23.14)    482.2121 (139.96)   3.8080 (35.76)         4;0    2.0725 (0.01)         10           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'pytest': 4 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean            StdDev              Median               IQR            Outliers       OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_incremental_edit[pytest-ty]            6.8428 (1.0)        8.1702 (1.0)        7.1629 (1.0)      0.3906 (2.22)       7.0255 (1.0)      0.2071 (1.03)          1;1  139.6083 (1.0)          10           1
-test_incremental_edit[pytest-zuban]        26.0735 (3.81)      26.7175 (3.27)      26.3351 (3.68)     0.1758 (1.0)       26.3459 (3.75)     0.2007 (1.0)           2;1   37.9721 (0.27)         10           1
-test_incremental_edit[pytest-pyrefly]      55.3168 (8.08)      62.2285 (7.62)      58.5314 (8.17)     2.2135 (12.59)     58.4364 (8.32)     2.6986 (13.45)         3;0   17.0848 (0.12)         10           1
-test_incremental_edit[pytest-pyright]     458.6860 (67.03)    490.4299 (60.03)    481.3327 (67.20)    8.7184 (49.58)    483.3412 (68.80)    6.7729 (33.74)         2;1    2.0776 (0.01)         10           1
+test_incremental_edit[pytest-ty]            6.1759 (1.0)        6.5407 (1.0)        6.3590 (1.0)      0.1089 (1.0)        6.3489 (1.0)      0.1481 (1.0)           2;0  157.2562 (1.0)          10           1
+test_incremental_edit[pytest-zuban]        25.6445 (4.15)      28.1585 (4.31)      26.0946 (4.10)     0.7413 (6.81)      25.8554 (4.07)     0.2171 (1.47)          1;1   38.3221 (0.24)         10           1
+test_incremental_edit[pytest-pyrefly]      43.7380 (7.08)      60.2539 (9.21)      55.0867 (8.66)     5.0871 (46.71)     54.7249 (8.62)     6.6209 (44.71)         2;0   18.1532 (0.12)         10           1
+test_incremental_edit[pytest-pyright]     481.6823 (77.99)    496.4127 (75.90)    487.6087 (76.68)    4.4475 (40.84)    487.1871 (76.74)    6.8380 (46.18)         2;0    2.0508 (0.01)         10           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ```
 
@@ -1025,153 +1025,153 @@ test_incremental_edit[pytest-pyright]     458.6860 (67.03)    490.4299 (60.03)  
 ----------------------------------------------------------------------------------------- benchmark 'black': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[black-ty]           49.7725 (1.0)       53.6120 (1.0)       50.8020 (1.0)      1.1426 (2.78)      50.2677 (1.0)      1.0933 (1.74)          1;1  19.6843 (1.0)          10           1
-test_fetch_diagnostics[black-zuban]        68.9572 (1.39)      73.7763 (1.38)      71.2262 (1.40)     1.4690 (3.57)      71.0236 (1.41)     2.1367 (3.40)          2;0  14.0398 (0.71)         10           1
-test_fetch_diagnostics[black-pyrefly]     179.8352 (3.61)     181.0037 (3.38)     180.5095 (3.55)     0.4111 (1.0)      180.5079 (3.59)     0.6513 (1.03)          4;0   5.5399 (0.28)         10           1
-test_fetch_diagnostics[black-pyright]     299.9607 (6.03)     302.2230 (5.64)     300.9091 (5.92)     0.6684 (1.63)     300.8832 (5.99)     0.6293 (1.0)           3;0   3.3233 (0.17)         10           1
+test_fetch_diagnostics[black-ty]           45.5714 (1.0)       48.4110 (1.0)       46.2253 (1.0)      0.9030 (1.0)       45.7863 (1.0)      0.6442 (1.0)           1;1  21.6332 (1.0)          10           1
+test_fetch_diagnostics[black-zuban]        68.0210 (1.49)      72.2958 (1.49)      70.2885 (1.52)     1.3871 (1.54)      70.0759 (1.53)     1.4979 (2.33)          4;0  14.2271 (0.66)         10           1
+test_fetch_diagnostics[black-pyrefly]     136.6977 (3.00)     140.0400 (2.89)     137.9579 (2.98)     1.0214 (1.13)     137.8436 (3.01)     1.4433 (2.24)          3;0   7.2486 (0.34)         10           1
+test_fetch_diagnostics[black-pyright]     288.8455 (6.34)     295.9460 (6.11)     292.3596 (6.32)     2.1676 (2.40)     291.8834 (6.37)     1.4192 (2.20)          3;3   3.4204 (0.16)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------ benchmark 'discord.py': 4 tests ------------------------------------------------------------------------------------------
-Name (time in ms)                                   Min                 Max                Mean             StdDev              Median                IQR            Outliers      OPS            Rounds  Iterations
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[discord.py-ty]           68.9368 (1.0)       71.0936 (1.0)       69.7636 (1.0)       0.6222 (2.47)      69.6162 (1.0)       0.8166 (4.21)          2;0  14.3341 (1.0)          10           1
-test_fetch_diagnostics[discord.py-zuban]       177.4120 (2.57)     184.2058 (2.59)     180.0302 (2.58)      2.0807 (8.26)     179.8533 (2.58)      1.9461 (10.03)         3;1   5.5546 (0.39)         10           1
-test_fetch_diagnostics[discord.py-pyrefly]     187.9900 (2.73)     188.8244 (2.66)     188.3708 (2.70)      0.2520 (1.0)      188.3499 (2.71)      0.1941 (1.0)           4;2   5.3087 (0.37)         10           1
-test_fetch_diagnostics[discord.py-pyright]     621.1201 (9.01)     663.5259 (9.33)     630.2578 (9.03)     12.6775 (50.30)    626.5515 (9.00)     11.5769 (59.64)         1;1   1.5867 (0.11)         10           1
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------- benchmark 'discord.py': 4 tests -----------------------------------------------------------------------------------------
+Name (time in ms)                                   Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_fetch_diagnostics[discord.py-ty]           65.7647 (1.0)       69.4193 (1.0)       67.1087 (1.0)      0.9856 (1.40)      67.1592 (1.0)      0.9663 (2.04)          2;1  14.9012 (1.0)          10           1
+test_fetch_diagnostics[discord.py-pyrefly]     146.9131 (2.23)     149.1056 (2.15)     147.7958 (2.20)     0.7045 (1.0)      147.5712 (2.20)     0.4742 (1.0)           3;2   6.7661 (0.45)         10           1
+test_fetch_diagnostics[discord.py-zuban]       173.2836 (2.63)     184.4270 (2.66)     178.6940 (2.66)     3.2670 (4.64)     177.8675 (2.65)     4.4270 (9.34)          2;0   5.5962 (0.38)         10           1
+test_fetch_diagnostics[discord.py-pyright]     617.0123 (9.38)     633.8816 (9.13)     623.2469 (9.29)     6.0438 (8.58)     621.3358 (9.25)     8.8170 (18.59)         3;0   1.6045 (0.11)         10           1
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------------- benchmark 'homeassistant': 4 tests ---------------------------------------------------------------------------------------------
 Name (time in ms)                                        Min                   Max                  Mean             StdDev                Median                IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[homeassistant-ty]             76.4777 (1.0)         79.5436 (1.0)         77.5563 (1.0)       1.0143 (1.0)         77.3730 (1.0)       1.1542 (1.12)          3;0  12.8939 (1.0)          10           1
-test_fetch_diagnostics[homeassistant-zuban]         214.2382 (2.80)       219.2897 (2.76)       217.0925 (2.80)      1.7237 (1.70)       217.0206 (2.80)      2.0827 (2.02)          4;0   4.6063 (0.36)         10           1
-test_fetch_diagnostics[homeassistant-pyrefly]       236.2060 (3.09)       239.4906 (3.01)       237.6687 (3.06)      1.0456 (1.03)       237.4407 (3.07)      1.0302 (1.0)           3;0   4.2075 (0.33)         10           1
-test_fetch_diagnostics[homeassistant-pyright]     1,890.3885 (24.72)    1,924.0052 (24.19)    1,905.1369 (24.56)    10.7615 (10.61)    1,903.1950 (24.60)    14.3797 (13.96)         4;0   0.5249 (0.04)         10           1
+test_fetch_diagnostics[homeassistant-ty]             73.8848 (1.0)         74.6370 (1.0)         74.2410 (1.0)       0.2154 (1.0)         74.2652 (1.0)       0.3024 (1.0)           2;0  13.4697 (1.0)          10           1
+test_fetch_diagnostics[homeassistant-pyrefly]       173.3197 (2.35)       175.0010 (2.34)       174.2619 (2.35)      0.4483 (2.08)       174.3054 (2.35)      0.5055 (1.67)          2;0   5.7385 (0.43)         10           1
+test_fetch_diagnostics[homeassistant-zuban]         219.7945 (2.97)       223.1805 (2.99)       221.2369 (2.98)      1.1624 (5.40)       221.2443 (2.98)      1.7266 (5.71)          3;0   4.5200 (0.34)         10           1
+test_fetch_diagnostics[homeassistant-pyright]     1,879.6273 (25.44)    1,926.8920 (25.82)    1,901.1551 (25.61)    14.5201 (67.40)    1,900.4183 (25.59)    20.9785 (69.37)         3;0   0.5260 (0.04)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------ benchmark 'isort': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                              Min                 Max                Mean            StdDev              Median                IQR            Outliers      OPS            Rounds  Iterations
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[isort-ty]           38.2180 (1.0)       39.0173 (1.0)       38.6539 (1.0)      0.3043 (1.0)       38.5778 (1.0)       0.6178 (1.0)           4;0  25.8706 (1.0)          10           1
-test_fetch_diagnostics[isort-zuban]        39.6183 (1.04)      44.7363 (1.15)      41.2833 (1.07)     1.4294 (4.70)      40.9556 (1.06)      1.3667 (2.21)          2;1  24.2229 (0.94)         10           1
-test_fetch_diagnostics[isort-pyrefly]     126.7168 (3.32)     140.7936 (3.61)     134.1324 (3.47)     5.9800 (19.65)    134.6929 (3.49)     11.4701 (18.57)         4;0   7.4553 (0.29)         10           1
-test_fetch_diagnostics[isort-pyright]     355.6153 (9.30)     360.0408 (9.23)     358.0638 (9.26)     1.4327 (4.71)     358.1251 (9.28)      2.5620 (4.15)          4;0   2.7928 (0.11)         10           1
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
------------------------------------------------------------------------------------------ benchmark 'jinja': 4 tests ----------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'isort': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[jinja-ty]           32.9362 (1.0)       33.8312 (1.0)       33.3603 (1.0)      0.2775 (1.0)       33.3035 (1.0)      0.2491 (1.0)           3;1  29.9758 (1.0)          10           1
-test_fetch_diagnostics[jinja-zuban]        85.7727 (2.60)      88.3310 (2.61)      86.9519 (2.61)     0.7278 (2.62)      87.0239 (2.61)     0.7648 (3.07)          2;0  11.5006 (0.38)         10           1
-test_fetch_diagnostics[jinja-pyrefly]     125.6743 (3.82)     126.7780 (3.75)     126.3703 (3.79)     0.3741 (1.35)     126.4106 (3.80)     0.6636 (2.66)          4;0   7.9133 (0.26)         10           1
-test_fetch_diagnostics[jinja-pyright]     353.2582 (10.73)    361.2105 (10.68)    356.3589 (10.68)    2.3240 (8.38)     355.8286 (10.68)    3.4593 (13.89)         2;0   2.8062 (0.09)         10           1
+test_fetch_diagnostics[isort-ty]           36.5770 (1.0)       37.2818 (1.0)       36.8039 (1.0)      0.2092 (1.0)       36.7756 (1.0)      0.2680 (1.0)           3;0  27.1710 (1.0)          10           1
+test_fetch_diagnostics[isort-zuban]        39.7502 (1.09)      42.1237 (1.13)      40.8914 (1.11)     0.7143 (3.41)      40.8948 (1.11)     0.9715 (3.62)          3;0  24.4550 (0.90)         10           1
+test_fetch_diagnostics[isort-pyrefly]      96.4530 (2.64)     111.1118 (2.98)     100.0523 (2.72)     5.4908 (26.25)     97.4178 (2.65)     2.5950 (9.68)          2;2   9.9948 (0.37)         10           1
+test_fetch_diagnostics[isort-pyright]     356.7641 (9.75)     359.7698 (9.65)     358.8424 (9.75)     0.9731 (4.65)     359.2523 (9.77)     1.0834 (4.04)          2;1   2.7867 (0.10)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------- benchmark 'jinja': 4 tests -----------------------------------------------------------------------------------------
+Name (time in ms)                              Min                 Max                Mean             StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_fetch_diagnostics[jinja-ty]           31.9200 (1.0)       32.3031 (1.0)       32.1454 (1.0)       0.1075 (1.0)       32.1330 (1.0)      0.1225 (1.0)           3;0  31.1087 (1.0)          10           1
+test_fetch_diagnostics[jinja-zuban]        82.4432 (2.58)     130.4726 (4.04)      88.7472 (2.76)     14.6912 (136.70)    84.1794 (2.62)     1.2713 (10.38)         1;1  11.2680 (0.36)         10           1
+test_fetch_diagnostics[jinja-pyrefly]      90.3372 (2.83)      92.6520 (2.87)      91.4027 (2.84)      0.6617 (6.16)      91.3637 (2.84)     0.8661 (7.07)          3;0  10.9406 (0.35)         10           1
+test_fetch_diagnostics[jinja-pyright]     353.1066 (11.06)    357.2978 (11.06)    355.5732 (11.06)     1.6601 (15.45)    355.9968 (11.08)    2.8117 (22.95)         4;0   2.8124 (0.09)         10           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'pandas': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers     OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[pandas-ty]          279.2997 (1.0)      287.5801 (1.0)      282.1658 (1.0)      2.8001 (1.0)      281.3782 (1.0)      4.2798 (1.74)          3;0  3.5440 (1.0)          10           1
-test_fetch_diagnostics[pandas-pyrefly]     539.1561 (1.93)     562.5021 (1.96)     543.9112 (1.93)     6.9893 (2.50)     541.4131 (1.92)     2.4565 (1.0)           1;2  1.8385 (0.52)         10           1
-test_fetch_diagnostics[pandas-pyright]     629.9906 (2.26)     647.6225 (2.25)     639.1170 (2.27)     5.6742 (2.03)     640.4880 (2.28)     9.5839 (3.90)          4;0  1.5647 (0.44)         10           1
-test_fetch_diagnostics[pandas-zuban]       666.4379 (2.39)     680.6972 (2.37)     673.7827 (2.39)     4.4995 (1.61)     673.4846 (2.39)     6.0168 (2.45)          3;0  1.4842 (0.42)         10           1
+test_fetch_diagnostics[pandas-ty]          268.9993 (1.0)      270.6188 (1.0)      269.7005 (1.0)      0.4539 (1.0)      269.7233 (1.0)      0.5182 (1.0)           2;0  3.7078 (1.0)          10           1
+test_fetch_diagnostics[pandas-pyrefly]     475.3845 (1.77)     481.1376 (1.78)     477.8105 (1.77)     1.7127 (3.77)     477.8802 (1.77)     1.9433 (3.75)          3;0  2.0929 (0.56)         10           1
+test_fetch_diagnostics[pandas-pyright]     625.7219 (2.33)     636.8032 (2.35)     630.0429 (2.34)     3.4907 (7.69)     630.0733 (2.34)     5.5673 (10.74)         3;0  1.5872 (0.43)         10           1
+test_fetch_diagnostics[pandas-zuban]       655.5762 (2.44)     661.5492 (2.44)     658.2095 (2.44)     2.1585 (4.76)     657.8449 (2.44)     4.4389 (8.57)          4;0  1.5193 (0.41)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
---------------------------------------------------------------------------------------------- benchmark 'prefect': 4 tests ---------------------------------------------------------------------------------------------
-Name (time in ms)                                  Min                   Max                  Mean             StdDev                Median                IQR            Outliers     OPS            Rounds  Iterations
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[prefect-ty]            126.2773 (1.0)        127.4442 (1.0)        126.7459 (1.0)       0.3508 (1.0)        126.8246 (1.0)       0.5181 (1.0)           3;0  7.8898 (1.0)          10           1
-test_fetch_diagnostics[prefect-pyrefly]       332.9010 (2.64)       467.9147 (3.67)       452.5213 (3.57)     42.0522 (119.87)     465.0061 (3.67)      2.8783 (5.56)          1;1  2.2098 (0.28)         10           1
-test_fetch_diagnostics[prefect-zuban]         859.7134 (6.81)       865.6050 (6.79)       863.4421 (6.81)      2.2602 (6.44)       864.5682 (6.82)      3.9808 (7.68)          3;0  1.1582 (0.15)         10           1
-test_fetch_diagnostics[prefect-pyright]     1,102.1569 (8.73)     1,130.7971 (8.87)     1,113.3106 (8.78)     10.0063 (28.52)    1,112.3842 (8.77)     16.5983 (32.04)         5;0  0.8982 (0.11)         10           1
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------- benchmark 'prefect': 4 tests --------------------------------------------------------------------------------------------
+Name (time in ms)                                  Min                   Max                  Mean            StdDev                Median               IQR            Outliers     OPS            Rounds  Iterations
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_fetch_diagnostics[prefect-ty]            123.1759 (1.0)        123.9402 (1.0)        123.5068 (1.0)      0.2111 (1.0)        123.4664 (1.0)      0.2596 (1.0)           2;0  8.0967 (1.0)          10           1
+test_fetch_diagnostics[prefect-pyrefly]       419.3184 (3.40)       424.0008 (3.42)       421.5992 (3.41)     1.4931 (7.07)       421.6583 (3.42)     2.2721 (8.75)          5;0  2.3719 (0.29)         10           1
+test_fetch_diagnostics[prefect-zuban]         852.0166 (6.92)       865.9340 (6.99)       859.2672 (6.96)     4.1876 (19.83)      859.9102 (6.96)     6.3500 (24.46)         3;0  1.1638 (0.14)         10           1
+test_fetch_diagnostics[prefect-pyright]     1,105.0814 (8.97)     1,112.9684 (8.98)     1,108.4856 (8.98)     2.4801 (11.75)    1,108.7286 (8.98)     3.2812 (12.64)         3;0  0.9021 (0.11)         10           1
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------------- benchmark 'pytorch': 4 tests ---------------------------------------------------------------------------------------------
 Name (time in ms)                                  Min                   Max                  Mean             StdDev                Median                IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[pytorch-ty]             54.2860 (1.0)         55.4414 (1.0)         54.6924 (1.0)       0.3505 (1.0)         54.6453 (1.0)       0.4649 (1.0)           2;0  18.2841 (1.0)          10           1
-test_fetch_diagnostics[pytorch-pyrefly]       116.7863 (2.15)       145.4521 (2.62)       128.6864 (2.35)     14.0053 (39.96)      118.9156 (2.18)     27.4318 (59.00)         4;0   7.7708 (0.43)         10           1
-test_fetch_diagnostics[pytorch-pyright]       702.6213 (12.94)      709.5476 (12.80)      705.4807 (12.90)     2.5295 (7.22)       704.5238 (12.89)     4.3440 (9.34)          3;0   1.4175 (0.08)         10           1
-test_fetch_diagnostics[pytorch-zuban]       1,825.0715 (33.62)    1,860.6000 (33.56)    1,835.6793 (33.56)     9.9072 (28.27)    1,835.3201 (33.59)     8.8780 (19.10)         2;1   0.5448 (0.03)         10           1
+test_fetch_diagnostics[pytorch-ty]             51.9748 (1.0)         52.6733 (1.0)         52.4564 (1.0)       0.1975 (1.0)         52.5078 (1.0)       0.1465 (1.0)           2;1  19.0635 (1.0)          10           1
+test_fetch_diagnostics[pytorch-pyrefly]        82.1603 (1.58)       108.9912 (2.07)        90.2938 (1.72)     11.7192 (59.35)       83.3074 (1.59)     23.5518 (160.76)        3;0  11.0750 (0.58)         10           1
+test_fetch_diagnostics[pytorch-pyright]       698.3108 (13.44)      709.9218 (13.48)      701.5171 (13.37)     3.4598 (17.52)      700.3765 (13.34)     3.3173 (22.64)         1;1   1.4255 (0.07)         10           1
+test_fetch_diagnostics[pytorch-zuban]       1,852.4960 (35.64)    1,930.4937 (36.65)    1,866.1738 (35.58)    23.2961 (117.98)   1,857.4753 (35.38)     8.3564 (57.04)         1;1   0.5359 (0.03)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'httpx': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[httpx-ty]           35.2834 (1.0)       35.4907 (1.0)       35.4264 (1.0)      0.0626 (1.0)       35.4466 (1.0)      0.0485 (1.0)           3;1  28.2275 (1.0)          10           1
-test_fetch_diagnostics[httpx-zuban]        69.2425 (1.96)      71.2874 (2.01)      70.2522 (1.98)     0.6870 (10.98)     70.2971 (1.98)     0.9758 (20.12)         3;0  14.2344 (0.50)         10           1
-test_fetch_diagnostics[httpx-pyrefly]     114.3010 (3.24)     118.0325 (3.33)     115.3196 (3.26)     1.1948 (19.09)    114.8530 (3.24)     1.1663 (24.05)         2;1   8.6716 (0.31)         10           1
-test_fetch_diagnostics[httpx-pyright]     224.9341 (6.38)     228.4704 (6.44)     226.4147 (6.39)     1.0548 (16.86)    226.3045 (6.38)     1.0174 (20.98)         3;1   4.4167 (0.16)         10           1
+test_fetch_diagnostics[httpx-ty]           33.7670 (1.0)       34.0814 (1.0)       33.9357 (1.0)      0.0879 (1.0)       33.9305 (1.0)      0.0672 (1.0)           3;1  29.4675 (1.0)          10           1
+test_fetch_diagnostics[httpx-zuban]        66.4662 (1.97)      70.1549 (2.06)      68.5574 (2.02)     1.2404 (14.11)     68.6791 (2.02)     2.1746 (32.38)         4;0  14.5863 (0.49)         10           1
+test_fetch_diagnostics[httpx-pyrefly]      78.8973 (2.34)      79.9715 (2.35)      79.4048 (2.34)     0.3425 (3.90)      79.3542 (2.34)     0.5790 (8.62)          4;0  12.5937 (0.43)         10           1
+test_fetch_diagnostics[httpx-pyright]     223.6190 (6.62)     227.1040 (6.66)     224.7162 (6.62)     1.0720 (12.20)    224.3835 (6.61)     1.2620 (18.79)         2;0   4.4501 (0.15)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
------------------------------------------------------------------------------------------------- benchmark 'numpy': 4 tests -----------------------------------------------------------------------------------------------
-Name (time in ms)                                 Min                    Max                   Mean             StdDev                 Median                 IQR            Outliers     OPS            Rounds  Iterations
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[numpy-ty]             131.2776 (1.0)         135.9070 (1.0)         133.3796 (1.0)       1.7791 (1.24)        133.3071 (1.0)        3.2879 (3.54)          3;0  7.4974 (1.0)          10           1
-test_fetch_diagnostics[numpy-pyrefly]        562.9346 (4.29)        568.0607 (4.18)        564.3641 (4.23)      1.4365 (1.0)         564.1055 (4.23)       0.9281 (1.0)           1;1  1.7719 (0.24)         10           1
-test_fetch_diagnostics[numpy-pyright]      1,182.4547 (9.01)      1,212.2849 (8.92)      1,199.6223 (8.99)      9.0291 (6.29)      1,198.6239 (8.99)      12.4973 (13.47)         3;0  0.8336 (0.11)         10           1
-test_fetch_diagnostics[numpy-zuban]       36,078.9349 (274.83)   36,423.6785 (268.00)   36,193.5729 (271.36)   98.8916 (68.84)    36,198.7695 (271.54)   119.7505 (129.02)        2;1  0.0276 (0.00)         10           1
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------- benchmark 'numpy': 4 tests -----------------------------------------------------------------------------------------------
+Name (time in ms)                                 Min                    Max                   Mean             StdDev                 Median                IQR            Outliers     OPS            Rounds  Iterations
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_fetch_diagnostics[numpy-ty]             126.6198 (1.0)         127.2075 (1.0)         126.9486 (1.0)       0.1944 (1.0)         126.9577 (1.0)       0.3279 (1.0)           4;0  7.8772 (1.0)          10           1
+test_fetch_diagnostics[numpy-pyrefly]        307.1317 (2.43)        308.5084 (2.43)        307.8966 (2.43)      0.3710 (1.91)        307.9331 (2.43)      0.4114 (1.25)          2;0  3.2478 (0.41)         10           1
+test_fetch_diagnostics[numpy-pyright]      1,188.5540 (9.39)      1,213.2345 (9.54)      1,202.5223 (9.47)      7.1608 (36.84)     1,204.4090 (9.49)      8.1112 (24.74)         3;0  0.8316 (0.11)         10           1
+test_fetch_diagnostics[numpy-zuban]       35,993.1815 (284.26)   36,202.8959 (284.60)   36,106.0746 (284.41)   68.0461 (350.09)   36,111.4820 (284.44)   94.9169 (289.45)        4;0  0.0277 (0.00)         10           1
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'fastapi': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                                Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[fastapi-ty]           77.1735 (1.0)       80.8112 (1.0)       78.1685 (1.0)      1.0066 (1.72)      78.0631 (1.0)      0.6446 (1.06)          1;1  12.7929 (1.0)          10           1
-test_fetch_diagnostics[fastapi-zuban]       171.4969 (2.22)     177.0828 (2.19)     173.4509 (2.22)     1.8097 (3.10)     173.0481 (2.22)     2.5310 (4.14)          3;0   5.7653 (0.45)         10           1
-test_fetch_diagnostics[fastapi-pyrefly]     199.6927 (2.59)     201.7180 (2.50)     200.3882 (2.56)     0.5838 (1.0)      200.3402 (2.57)     0.6110 (1.0)           2;1   4.9903 (0.39)         10           1
-test_fetch_diagnostics[fastapi-pyright]     457.2369 (5.92)     470.3823 (5.82)     465.9305 (5.96)     3.9981 (6.85)     466.0065 (5.97)     4.5289 (7.41)          3;1   2.1462 (0.17)         10           1
+test_fetch_diagnostics[fastapi-ty]           74.7487 (1.0)       75.2993 (1.0)       75.0829 (1.0)      0.1740 (1.0)       75.0938 (1.0)      0.1861 (1.0)           4;0  13.3186 (1.0)          10           1
+test_fetch_diagnostics[fastapi-pyrefly]     158.9100 (2.13)     159.7424 (2.12)     159.4056 (2.12)     0.3029 (1.74)     159.4718 (2.12)     0.5504 (2.96)          3;0   6.2733 (0.47)         10           1
+test_fetch_diagnostics[fastapi-zuban]       163.8802 (2.19)     168.1009 (2.23)     166.3159 (2.22)     1.3287 (7.64)     166.4949 (2.22)     1.7725 (9.53)          4;0   6.0127 (0.45)         10           1
+test_fetch_diagnostics[fastapi-pyright]     458.6532 (6.14)     467.4350 (6.21)     462.5065 (6.16)     2.4407 (14.03)    462.4732 (6.16)     2.4978 (13.42)         3;0   2.1621 (0.16)         10           1
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'sqlalchemy': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                                   Min                 Max                Mean            StdDev              Median               IQR            Outliers     OPS            Rounds  Iterations
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[sqlalchemy-ty]          152.1410 (1.0)      156.5023 (1.0)      153.5642 (1.0)      1.2746 (1.0)      153.1719 (1.0)      1.3159 (1.0)           2;1  6.5119 (1.0)          10           1
-test_fetch_diagnostics[sqlalchemy-pyrefly]     250.0255 (1.64)     256.0001 (1.64)     251.9413 (1.64)     1.6665 (1.31)     251.7372 (1.64)     1.6916 (1.29)          2;1  3.9692 (0.61)         10           1
-test_fetch_diagnostics[sqlalchemy-pyright]     270.1789 (1.78)     276.0185 (1.76)     272.7359 (1.78)     1.6008 (1.26)     272.7561 (1.78)     1.5684 (1.19)          2;1  3.6666 (0.56)         10           1
-test_fetch_diagnostics[sqlalchemy-zuban]       383.2057 (2.52)     399.6241 (2.55)     386.9370 (2.52)     4.6166 (3.62)     385.5155 (2.52)     2.3762 (1.81)          1;1  2.5844 (0.40)         10           1
+test_fetch_diagnostics[sqlalchemy-ty]          146.8340 (1.0)      148.3844 (1.0)      147.3727 (1.0)      0.4388 (1.09)     147.3562 (1.0)      0.4533 (1.0)           2;1  6.7855 (1.0)          10           1
+test_fetch_diagnostics[sqlalchemy-pyrefly]     207.7005 (1.41)     209.1221 (1.41)     208.4348 (1.41)     0.4029 (1.0)      208.3744 (1.41)     0.4603 (1.02)          3;0  4.7977 (0.71)         10           1
+test_fetch_diagnostics[sqlalchemy-pyright]     270.6306 (1.84)     280.5271 (1.89)     273.8540 (1.86)     2.9292 (7.27)     272.9726 (1.85)     2.4118 (5.32)          3;1  3.6516 (0.54)         10           1
+test_fetch_diagnostics[sqlalchemy-zuban]       371.3512 (2.53)     376.1529 (2.53)     373.6423 (2.54)     1.5850 (3.93)     374.2392 (2.54)     2.3353 (5.15)          3;0  2.6764 (0.39)         10           1
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'rich': 4 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                             Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[rich-ty]           32.5466 (1.0)       35.0840 (1.0)       33.4349 (1.0)      0.8179 (1.02)      33.1656 (1.0)      0.7745 (1.45)          4;1  29.9089 (1.0)          10           1
-test_fetch_diagnostics[rich-zuban]        79.5685 (2.44)      82.3503 (2.35)      80.7725 (2.42)     0.8009 (1.0)       80.6681 (2.43)     0.5338 (1.0)           3;2  12.3804 (0.41)         10           1
-test_fetch_diagnostics[rich-pyrefly]      99.5237 (3.06)     115.1077 (3.28)     110.9954 (3.32)     5.6315 (7.03)     113.2185 (3.41)     1.7742 (3.32)          2;2   9.0094 (0.30)         10           1
-test_fetch_diagnostics[rich-pyright]     309.8927 (9.52)     314.1458 (8.95)     311.3170 (9.31)     1.3331 (1.66)     310.9984 (9.38)     1.9001 (3.56)          3;0   3.2122 (0.11)         10           1
+test_fetch_diagnostics[rich-ty]           31.5155 (1.0)       33.0322 (1.0)       31.8266 (1.0)      0.4528 (1.0)       31.6756 (1.0)      0.1172 (1.0)           1;2  31.4202 (1.0)          10           1
+test_fetch_diagnostics[rich-pyrefly]      68.0907 (2.16)      79.5571 (2.41)      77.7447 (2.44)     3.4161 (7.54)      78.6515 (2.48)     0.7359 (6.28)          1;1  12.8626 (0.41)         10           1
+test_fetch_diagnostics[rich-zuban]        80.0474 (2.54)      82.2218 (2.49)      81.0461 (2.55)     0.7444 (1.64)      80.9664 (2.56)     1.3041 (11.13)         5;0  12.3387 (0.39)         10           1
+test_fetch_diagnostics[rich-pyright]     309.1311 (9.81)     317.4539 (9.61)     311.5068 (9.79)     2.9620 (6.54)     309.9449 (9.78)     2.4120 (20.59)         2;2   3.2102 (0.10)         10           1
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'django': 4 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[django-ty]           20.0283 (1.0)       20.3741 (1.0)       20.2544 (1.0)      0.1078 (1.0)       20.2993 (1.0)      0.1558 (1.0)           2;0  49.3719 (1.0)          10           1
-test_fetch_diagnostics[django-zuban]        45.0162 (2.25)      47.3812 (2.33)      46.3298 (2.29)     0.7499 (6.96)      46.4050 (2.29)     0.7135 (4.58)          4;1  21.5844 (0.44)         10           1
-test_fetch_diagnostics[django-pyrefly]      90.8160 (4.53)      96.1161 (4.72)      94.1640 (4.65)     2.2035 (20.44)     95.3465 (4.70)     4.3802 (28.11)         3;0  10.6198 (0.22)         10           1
-test_fetch_diagnostics[django-pyright]     587.8771 (29.35)    610.7550 (29.98)    593.6576 (29.31)    8.6595 (80.33)    589.8123 (29.06)    2.7981 (17.96)         2;2   1.6845 (0.03)         10           1
+test_fetch_diagnostics[django-ty]           18.4864 (1.0)       19.6935 (1.0)       18.8871 (1.0)      0.4017 (1.0)       18.6932 (1.0)      0.2876 (1.0)           2;2  52.9461 (1.0)          10           1
+test_fetch_diagnostics[django-zuban]        44.9221 (2.43)      48.5612 (2.47)      46.7636 (2.48)     1.1963 (2.98)      46.8000 (2.50)     2.0443 (7.11)          3;0  21.3842 (0.40)         10           1
+test_fetch_diagnostics[django-pyrefly]      55.0694 (2.98)      61.2971 (3.11)      57.7769 (3.06)     2.3423 (5.83)      56.5926 (3.03)     4.0705 (14.15)         3;0  17.3080 (0.33)         10           1
+test_fetch_diagnostics[django-pyright]     585.8623 (31.69)    598.7590 (30.40)    590.0158 (31.24)    3.7390 (9.31)     589.1459 (31.52)    3.0687 (10.67)         2;1   1.6949 (0.03)         10           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ----------------------------------------------------------------------------------------- benchmark 'sympy': 4 tests ----------------------------------------------------------------------------------------
 Name (time in ms)                              Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[sympy-ty]           58.6616 (1.0)       59.7642 (1.0)       58.9308 (1.0)      0.3456 (1.0)       58.8147 (1.0)      0.2125 (1.0)           2;2  16.9690 (1.0)          10           1
-test_fetch_diagnostics[sympy-pyrefly]     179.4386 (3.06)     183.1834 (3.07)     180.5083 (3.06)     1.0781 (3.12)     180.2387 (3.06)     0.5938 (2.79)          1;1   5.5399 (0.33)         10           1
-test_fetch_diagnostics[sympy-zuban]       260.1722 (4.44)     274.6859 (4.60)     265.9684 (4.51)     4.4955 (13.01)    264.4641 (4.50)     7.1645 (33.72)         2;0   3.7598 (0.22)         10           1
-test_fetch_diagnostics[sympy-pyright]     392.3544 (6.69)     400.7913 (6.71)     396.7093 (6.73)     2.7972 (8.09)     396.7134 (6.75)     5.3469 (25.16)         4;0   2.5207 (0.15)         10           1
+test_fetch_diagnostics[sympy-ty]           56.4135 (1.0)       57.0546 (1.0)       56.7397 (1.0)      0.2044 (1.0)       56.7220 (1.0)      0.2029 (1.0)           4;0  17.6243 (1.0)          10           1
+test_fetch_diagnostics[sympy-pyrefly]     143.7908 (2.55)     146.6585 (2.57)     145.5058 (2.56)     0.8063 (3.94)     145.4624 (2.56)     0.8567 (4.22)          3;1   6.8726 (0.39)         10           1
+test_fetch_diagnostics[sympy-zuban]       253.8607 (4.50)     260.1072 (4.56)     256.3991 (4.52)     1.8660 (9.13)     256.3253 (4.52)     2.6212 (12.92)         3;0   3.9002 (0.22)         10           1
+test_fetch_diagnostics[sympy-pyright]     390.7347 (6.93)     395.7479 (6.94)     393.7545 (6.94)     1.8546 (9.07)     393.9574 (6.95)     3.0748 (15.15)         3;0   2.5397 (0.14)         10           1
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
----------------------------------------------------------------------------------------- benchmark 'openai': 4 tests -----------------------------------------------------------------------------------------
-Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[openai-ty]           53.9095 (1.0)       55.5418 (1.0)       54.4562 (1.0)      0.5090 (1.0)       54.2648 (1.0)      0.6371 (1.0)           2;0  18.3634 (1.0)          10           1
-test_fetch_diagnostics[openai-zuban]       139.0193 (2.58)     143.9898 (2.59)     141.1401 (2.59)     1.4470 (2.84)     140.7476 (2.59)     1.9043 (2.99)          2;0   7.0852 (0.39)         10           1
-test_fetch_diagnostics[openai-pyrefly]     188.4392 (3.50)     202.4323 (3.64)     199.4188 (3.66)     5.1057 (10.03)    201.7685 (3.72)     1.2412 (1.95)          2;2   5.0146 (0.27)         10           1
-test_fetch_diagnostics[openai-pyright]     513.3347 (9.52)     518.7722 (9.34)     515.7981 (9.47)     2.2311 (4.38)     515.5012 (9.50)     4.6511 (7.30)          5;0   1.9387 (0.11)         10           1
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------- benchmark 'openai': 4 tests -----------------------------------------------------------------------------------------
+Name (time in ms)                               Min                 Max                Mean            StdDev              Median                IQR            Outliers      OPS            Rounds  Iterations
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_fetch_diagnostics[openai-ty]           52.1178 (1.0)       53.0530 (1.0)       52.6207 (1.0)      0.2374 (1.0)       52.6451 (1.0)       0.1857 (1.0)           2;2  19.0039 (1.0)          10           1
+test_fetch_diagnostics[openai-pyrefly]     105.3658 (2.02)     127.1120 (2.40)     113.0158 (2.15)     9.3118 (39.22)    106.3613 (2.02)     16.9484 (91.24)         3;0   8.8483 (0.47)         10           1
+test_fetch_diagnostics[openai-zuban]       135.6065 (2.60)     138.5743 (2.61)     136.9398 (2.60)     0.9952 (4.19)     137.1053 (2.60)      1.6694 (8.99)          5;0   7.3025 (0.38)         10           1
+test_fetch_diagnostics[openai-pyright]     513.0305 (9.84)     531.0344 (10.01)    521.1435 (9.90)     5.4671 (23.03)    519.6677 (9.87)      8.6628 (46.64)         3;0   1.9189 (0.10)         10           1
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------------------- benchmark 'pytest': 4 tests -----------------------------------------------------------------------------------------
 Name (time in ms)                               Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_fetch_diagnostics[pytest-ty]           58.8774 (1.0)       60.7671 (1.0)       60.0104 (1.0)      0.7348 (1.0)       60.3098 (1.0)      1.2683 (1.04)          4;0  16.6638 (1.0)          10           1
-test_fetch_diagnostics[pytest-zuban]       132.7784 (2.26)     135.7364 (2.23)     134.2270 (2.24)     1.0887 (1.48)     134.4337 (2.23)     1.9573 (1.60)          5;0   7.4501 (0.45)         10           1
-test_fetch_diagnostics[pytest-pyrefly]     183.1395 (3.11)     186.5047 (3.07)     185.1065 (3.08)     1.0400 (1.42)     185.1994 (3.07)     1.2209 (1.0)           4;0   5.4023 (0.32)         10           1
-test_fetch_diagnostics[pytest-pyright]     289.3343 (4.91)     291.7467 (4.80)     290.7208 (4.84)     0.7864 (1.07)     290.6446 (4.82)     1.2309 (1.01)          3;0   3.4397 (0.21)         10           1
+test_fetch_diagnostics[pytest-ty]           56.8538 (1.0)       57.4518 (1.0)       57.1791 (1.0)      0.1845 (1.0)       57.1667 (1.0)      0.2357 (1.0)           3;0  17.4889 (1.0)          10           1
+test_fetch_diagnostics[pytest-zuban]       131.2900 (2.31)     135.2962 (2.35)     133.2494 (2.33)     1.3924 (7.55)     133.1713 (2.33)     2.5184 (10.69)         4;0   7.5047 (0.43)         10           1
+test_fetch_diagnostics[pytest-pyrefly]     153.8045 (2.71)     166.3967 (2.90)     156.2515 (2.73)     3.7126 (20.12)    155.3930 (2.72)     2.6080 (11.07)         1;1   6.3999 (0.37)         10           1
+test_fetch_diagnostics[pytest-pyright]     288.4644 (5.07)     292.3827 (5.09)     290.3036 (5.08)     1.2204 (6.61)     290.1996 (5.08)     1.7481 (7.42)          3;0   3.4447 (0.20)         10           1
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ```
