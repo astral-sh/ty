@@ -118,21 +118,20 @@ uv run --only-group=docs mkdocs serve -f mkdocs.yml
 The documentation should then be available locally at
 [http://127.0.0.1:8000/ty/](http://127.0.0.1:8000/ty/).
 
-To update the documentation dependencies, edit `docs/requirements.in`, then run:
+The documentation dependencies are in the `docs` group in `pyproject.toml`. See the
+[uv documentation](https://docs.astral.sh/uv/concepts/projects/sync/#upgrading-locked-package-versions)
+for how to upgrade them.
+
+After editing Markdown files, run the repository's formatting and validation hooks with prek.
+Pass the paths you edited after `--files`, as in this example for the documentation homepage.
 
 ```shell
-uv pip compile docs/requirements.in -o docs/requirements.txt --universal -p 3.12
+uv run --only-group dev --locked prek run --files docs/index.md
 ```
 
 Documentation is deployed automatically on release by publishing to the
 [Astral documentation](https://github.com/astral-sh/docs) repository, which itself deploys via
 Cloudflare Pages.
-
-After making changes to the documentation, format the markdown files with:
-
-```shell
-npx prettier --prose-wrap always --write "**/*.md"
-```
 
 ## Releasing ty
 
@@ -142,7 +141,7 @@ Preparation for the release is automated.
 
 1. Run the [Prepare release workflow](https://github.com/astral-sh/ty/actions/workflows/release-prepare.yml)
 
-    Leave `version` blank to autoincrement the minor version, or provide an explicit version.
+    Leave `version` blank to autoincrement the patch version, or provide an explicit version.
 
     The release script will:
 
@@ -196,10 +195,10 @@ To update ty's conformance results upstream after a release:
 
 1. Clone <https://github.com/python/typing> and checkout a new branch
 1. Run `cd conformance`
-1. Run `uv sync --update-package=ty`
+1. Run `uv sync --upgrade-package=ty`
 1. Run `uv run python src/main.py`. This step may update generated fields in TOML files (see below) and/or the `results.html` file.
 1. Check to see if any manual changes are required and apply them as necessary (see below for details).
-1. If you had to make any manual changes as part of the previous step, run `uv run python src/main.py` again. This second run should not update any further TOML files, but is necessary for regenerating `results.html`.
+1. If you had to make any manual changes as part of the previous step, run `uv run python src/main.py` again so the generated TOML fields and `results.html` reflect your edits.
 1. Make a PR to the upstream repo.
 
 ### Manual changes that may be required to `.toml` files
@@ -217,6 +216,6 @@ The other fields are manually entered and may need to be updated if any of the g
 - `conformant`: This should be one of three values:
     - "Unsupported": none of the major features in the Python file are supported by ty
     - "Partial": some, but not all, of the features and assertions in the Python file are supported by ty. If this is given as the current status, a non-empty `notes` field should be provided that describes which features are currently supported and which are not.
-    - "Pass": this should generally only be used if ty passes all assertions in the Python file and the generated `errors_diff` field is an empty string. In some rare occasions, it *may* be appropriate to label ty as conformant even if there is a non-empty `errors_diff` field, but you will generally need to provide a non-empty `ignore_errors` field if so.
+    - "Pass": this should generally only be used if ty passes all assertions in the Python file. In rare cases, a file may still merit a "Pass" if the only failures are due to diagnostics unrelated to the feature under test. Use `ignore_errors` (see below) to exclude those diagnostics from the score.
 - `notes`: if the score is given as "Partial" in the `conformant` field, this field should describe which assertions fail and which features are currently unsupported.
-- `ignore_errors`: this is only required if the generated `errors_diff` field is nonempty but the score is nonetheless given as "Conformant". It should be a list of strings. Each string should be an error message that appears in the `errors_diff` field but should nonetheless be ignored when considering whether ty is conformant or not. If ty's score is given as "Conformant" with a non-empty `errors_diff` field, a verification check in CI in the `python/typing` repository will fail unless each error message listed in `errors_diff` is listed in that TOML file's `ignore_errors` field.
+- `ignore_errors`: this is only required if the generated `errors_diff` field would otherwise be nonempty but the score is nonetheless given as "Pass". It should be a list of strings. Each string should be an error message that would otherwise appear in the `errors_diff` field but should nonetheless be ignored when considering whether ty is conformant or not. If ty's score is given as "Pass" with a non-empty `errors_diff` field after rerunning the suite, a verification check in CI in the `python/typing` repository will fail.
