@@ -1,8 +1,0 @@
-[src]
-include = ["discord"]
-exclude = []
-
-[environment]
-python-version = "3.11"
-python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/discord.py/venv"
-extra-paths = []

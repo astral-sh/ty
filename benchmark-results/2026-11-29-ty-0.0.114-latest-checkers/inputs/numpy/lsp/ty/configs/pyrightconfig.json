@@ -1,1 +1,0 @@
-{"exclude": ["numpy/tests/**", "numpy/**/tests/**"], "venv": "venv", "venvPath": "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/numpy", "pythonVersion": "3.12", "extraPaths": []}

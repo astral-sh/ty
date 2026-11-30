@@ -1,8 +1,0 @@
-[src]
-include = ["pandas"]
-exclude = ["pandas/tests"]
-
-[environment]
-python-version = "3.11"
-python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/pandas/venv"
-extra-paths = []

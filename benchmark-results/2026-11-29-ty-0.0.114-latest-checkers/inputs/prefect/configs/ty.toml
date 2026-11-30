@@ -1,8 +1,0 @@
-[src]
-include = ["src/prefect/server/models", "src/prefect/concurrency", "src/prefect/events", "src/prefect/input"]
-exclude = []
-
-[environment]
-python-version = "3.11"
-python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/cli/prefect/venv"
-extra-paths = ["src"]
