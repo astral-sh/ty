@@ -4,33 +4,34 @@
 
 Released on 2026-11-30.
 
+### Bug fixes
+
+- Fix a false positive that depended on which file ty checked first when a property involved in a circular import read an attribute through an alias for `self`. ([#31065](https://github.com/astral-sh/ruff/pull/31065))
+
 ### Performance improvements
 
-- Build fixed tuples directly from inferred element types ([#31082](https://github.com/astral-sh/ruff/pull/31082))
-- Cache rich comparison method dispatch ([#31086](https://github.com/astral-sh/ruff/pull/31086))
-- Cache the type inferred under combined narrowing constraints ([#31022](https://github.com/astral-sh/ruff/pull/31022))
-- Check for protocol methods before binding descriptors ([#31062](https://github.com/astral-sh/ruff/pull/31062))
-- Check the last definition before scanning overload decorators ([#31097](https://github.com/astral-sh/ruff/pull/31097))
-- Defer subtype checks for enum diagnostics until they can apply ([#31074](https://github.com/astral-sh/ruff/pull/31074))
-- Filter TypedDict.get overloads by key and arity ([#30868](https://github.com/astral-sh/ruff/pull/30868))
-- Infer ordinary arguments to dynamic calls without binding a signature ([#31080](https://github.com/astral-sh/ruff/pull/31080))
-- Inline small lists of argument contexts and overloads ([#31038](https://github.com/astral-sh/ruff/pull/31038))
-- Only probe dictionary fallbacks for a single TypedDict candidate ([#31045](https://github.com/astral-sh/ruff/pull/31045))
-- Reserve keyword parameters only for variable-length positional unpacking ([#31072](https://github.com/astral-sh/ruff/pull/31072))
-- Reuse base lookup inputs across override checks ([#31079](https://github.com/astral-sh/ruff/pull/31079))
-- Share metaclass instance member lookups across classes ([#31087](https://github.com/astral-sh/ruff/pull/31087))
-- Skip overload prefix checks for literal parameters ([#31043](https://github.com/astral-sh/ruff/pull/31043))
-- Start the largest files first in all parallel one-shot checks ([#31114](https://github.com/astral-sh/ruff/pull/31114))
+- Speed up parallel, one-shot `ty check` runs with fixes disabled by starting the largest Python files first, so workers spend less time idle at the end of the check. ([#31114](https://github.com/astral-sh/ruff/pull/31114))
+- Narrow types faster when the same variable is read repeatedly under the same conditions, especially when narrowing a union. ([#31022](https://github.com/astral-sh/ruff/pull/31022))
+- Resolve overloaded calls with `Any` arguments faster when earlier overloads accept only literal values at the same parameter, as with service names in `boto3`’s `Session.client` overloads. ([#31043](https://github.com/astral-sh/ruff/pull/31043))
+- Check `TypedDict.get` calls with string literal keys faster by skipping overloads that take a different number of arguments. For calls without a default, ty can also skip overloads for other keys when it does not need them for editor completions. ([#30868](https://github.com/astral-sh/ruff/pull/30868))
+- Infer repeated comparisons faster when the operator and operand types match by reusing the result of resolving methods such as `__lt__` and `__gt__`. ([#31086](https://github.com/astral-sh/ruff/pull/31086))
+- Infer fixed-length tuples faster, including indexing expressions such as `tensor[i, :]`, when each expression supplies one element and its inferred type can be used directly. ([#31082](https://github.com/astral-sh/ruff/pull/31082))
+- Check calls to values typed `Any` or `Unknown` faster when they pass arguments without unpacking and require no collection inference or `TypedDict` key checks. ([#31080](https://github.com/astral-sh/ruff/pull/31080))
+- Check subclass overrides faster by reusing information about base classes across member declarations. ([#31079](https://github.com/astral-sh/ruff/pull/31079))
+- Rule out protocol matches faster when a class lacks a required ordinary method, even if `__getattr__` can supply a callable with that name. ([#31062](https://github.com/astral-sh/ruff/pull/31062))
+- Look up instance attributes faster across classes that share a metaclass, including ordinary classes that use `type`. ([#31087](https://github.com/astral-sh/ruff/pull/31087))
+- Check dictionary literals against unions faster by testing other alternatives separately only when the union contains exactly one `TypedDict` and a compatible alternative could suppress field diagnostics. ([#31045](https://github.com/astral-sh/ruff/pull/31045))
+- Match call arguments to parameters with less overhead by looking ahead for keyword arguments only when unpacking a variable-length iterable into positional arguments. ([#31072](https://github.com/astral-sh/ruff/pull/31072))
+- Reduce allocations when inferring argument types for calls with few arguments or a single candidate signature. ([#31038](https://github.com/astral-sh/ruff/pull/31038))
+- Resolve overloaded methods faster when the final definition rules out `classmethod` or `staticmethod` behavior without checking the other definitions. ([#31097](https://github.com/astral-sh/ruff/pull/31097))
+- Reduce the cost of checking annotated assignments by testing whether the value is callable only for possible enum members, where `invalid-enum-member-annotation` can apply. ([#31074](https://github.com/astral-sh/ruff/pull/31074))
+- Reduce the cost of checking class definitions by checking for enum inheritance for `invalid-generic-enum` only on generic classes. ([#31074](https://github.com/astral-sh/ruff/pull/31074))
 
 ### Memory usage improvements
 
-- Avoid inferring the enclosing scope for parameter lookups ([#31065](https://github.com/astral-sh/ruff/pull/31065))
-- Avoid interning the parent module for `from` imports ([#31071](https://github.com/astral-sh/ruff/pull/31071))
-- Skip wrapper overloads for built-in property reads ([#31095](https://github.com/astral-sh/ruff/pull/31095))
-
-### Other changes
-
-- Bump version to 0.0.113 ([#5137](https://github.com/astral-sh/ty/pull/5137))
+- Use less memory when resolving parameter types inside functions by reusing the signature’s annotations and defaults instead of analyzing unrelated definitions in the surrounding class or module. ([#31065](https://github.com/astral-sh/ruff/pull/31065))
+- Use less memory for imports such as `from package import name` by looking up the name directly on the package, especially when many files import from the same package. ([#31071](https://github.com/astral-sh/ruff/pull/31071))
+- Use less memory when checking reads of attributes defined with the built-in `property`, including `@property` getters, by resolving common reads directly. ([#31095](https://github.com/astral-sh/ruff/pull/31095))
 
 ### Contributors
 
