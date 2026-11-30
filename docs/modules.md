@@ -66,6 +66,11 @@ For a project with no explicitly configured environment, ty searches for one in 
     containing Python.
 1. A `python3` or `python` interpreter on `PATH`.
 
+For [scripts with inline metadata](./scripts.md), ty skips the project-local `.venv` during
+automatic discovery. To use that environment, activate it or pass `--python .venv` from the
+project root. To check each script in a separate environment containing its declared dependencies,
+enable the [uv integration for scripts](./scripts.md#on-the-command-line).
+
 !!! note
 
     When using project management tools such as uv or Poetry, the `run` command usually activates

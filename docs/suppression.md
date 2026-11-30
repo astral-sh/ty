@@ -88,10 +88,10 @@ add the `# ty: ignore` comment to the same line.
 For example, to suppress a type error and disable formatting for a specific line:
 
 ```python
-result = calculate()  # ty: ignore[invalid-argument-type]  # fmt: skip
+result = sum_three_numbers('1', '2', '3')  # ty: ignore[invalid-argument-type]  # fmt: skip
 
 # or
-result = calculate()  # fmt: off  # ty: ignore[invalid-argument-type]
+result = sum_three_numbers('1', '2', '3')  # fmt: skip  # ty: ignore[invalid-argument-type]
 ```
 
 ## Unused suppression comments

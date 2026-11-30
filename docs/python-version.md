@@ -35,10 +35,10 @@ inline metadata has neither setting and contains no `[tool.ty]` table, the scrip
 project's Python version.
 
 For either scripts or larger projects, if the `requires-python` field is not available but a
-virtual environment *has* been configured or detected, ty will try to infer the Python version
-being used from the virtual environment's metadata.
+virtual or system environment *has* been configured or detected, ty will try to infer the Python version
+being used from that environment's metadata or layout.
 
-If no virtual environment is present or inferring the Python version from the metadata fails,
+If no environment can be detected, or inferring the Python version from the environment fails,
 ty will fall back to the default [`python-version`](./reference/configuration.md#python-version).
 
 The Python version may also be explicitly specified using the

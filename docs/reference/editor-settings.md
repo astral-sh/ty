@@ -581,8 +581,12 @@ The following settings are specific to [ty's VS Code extension][ty-vscode].
 
 Strategy for loading the `ty` executable.
 
-- `fromEnvironment` finds ty in the environment, falling back to the bundled version
-- `useBundled` uses the version bundled with the extension
+- `fromEnvironment` looks for ty using [`ty.interpreter`](#interpreter) if set. Otherwise, it uses
+    the Python environment selected in VS Code, or the project's [configured or automatically
+    discovered Python environment](../modules.md#python-environment) if none is selected. If the
+    extension can't find ty in that environment, it checks `PATH` before falling back to the
+    bundled version.
+- `useBundled` uses the version bundled with the extension.
 
 **Default value**: `"fromEnvironment"`
 
@@ -600,21 +604,19 @@ ______________________________________________________________________
 
 ### `interpreter`
 
-A list of paths to Python interpreters. Even though this is a list, only the first interpreter is
-used.
+Path to the Python executable or environment directory the extension uses to find ty when
+[`ty.importStrategy`](#importstrategy) is set to `fromEnvironment`. This lookup requires Python
+3.8 or later.
 
-The interpreter path is used to find the `ty` executable when
-[`ty.importStrategy`](#importstrategy) is set to `fromEnvironment`.
+**Default value**: `null`
 
-**Default value**: `[]`
-
-**Type**: `string[]`
+**Type**: `string`
 
 **Example usage**:
 
 ```json
 {
-  "ty.interpreter": ["/home/user/.local/bin/python"]
+  "ty.interpreter": "/home/user/.local/bin/python"
 }
 ```
 

@@ -40,7 +40,7 @@ By default, ty excludes a [variety of commonly ignored directories](./reference/
     exclude = ["!**/dist/"]
     ```
 
-By default, ty ignores files listed in an `.ignore` or `.gitignore` file. To disable this functionality, set [`respect-ignore-files`](./reference/configuration.md#respect-ignore-files) to `false`.
+By default, ty ignores files listed in an `.ignore` file or, if the project is inside a git repository, a `.gitignore` file. To disable this functionality, set [`respect-ignore-files`](./reference/configuration.md#respect-ignore-files) to `false`.
 
 ## Explicit targets
 
@@ -55,23 +55,26 @@ By default, paths that are passed as positional arguments to `ty check` are incl
 
 ## Include and exclude syntax
 
-Both `include` and `exclude` support gitignore-style glob patterns:
+Both `include` and `exclude` support glob patterns. In a configuration file, ty resolves relative patterns from the project root. On the command line, it resolves them from the current working directory, even when you pass `--project`.
+
+For example, `exclude = ["generated/"]` in `ty.toml` excludes the `generated` directory at the project root. If you run `ty check --exclude generated/` from the `tests` directory, the command-line pattern excludes `tests/generated/`. To exclude directories named `generated` at any depth in the project, use `exclude = ["**/generated/"]` in `ty.toml`.
+
+The following syntax applies to both settings.
 
 - `src/` matches a directory (including its contents) named `src`.
 - `src` matches a file or directory (including its contents) named `src`.
 - `*` matches any (possibly empty) sequence of characters (except `/`).
-- `**` matches zero or more path components.
-    This sequence **must** form a single path component, so both `./**a` and `./b**/` are invalid and will result in an error.
-    A sequence of more than two consecutive `*` characters is also invalid.
+- `**` matches zero or more path components when it forms a whole component. For example,
+    `src/**/test.py` matches both `src/test.py` and `src/unit/test.py`. Within a longer
+    component, `**` is valid only at the end and behaves like `*`, so `b**` matches the same
+    names as `b*` and `**a` is invalid. More than two consecutive stars are also invalid.
 - `?` matches any single character except `/`
 - `[abc]` matches any character inside the brackets. Character sequences can also specify ranges of characters, as ordered by Unicode,
     so e.g. `[0-9]` specifies any character between `0` and `9` inclusive. An unclosed bracket is invalid.
 
-All patterns are anchored: The pattern `src` only includes `<project_root>/src` but not something like `<project_root>/test/src`. To include any directory named `src`, use the prefix match `**/src`. The same applies for exclude patterns where `src` only excludes `<project_root>/src` but not something like `<project_root>/test/src`.
-
 !!! warning
 
-    A prefix include pattern like `**/src` can notably slow down the Python file discovery.
+    An `include` pattern like `**/src` can slow down file discovery because ty has to search for matching directories at every depth.
 
 All fields accepting patterns use the reduced portable glob syntax from [PEP 639](https://peps.python.org/pep-0639/#add-license-FILES-key), with the addition that characters can be escaped with a backslash.
 
