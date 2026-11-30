@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.0.115
+
+Released on 2026-11-30.
+
+### Bug fixes
+
+- Fix a panic on recursive enum value annotations ([#30765](https://github.com/astral-sh/ruff/pull/30765))
+- Fix stack overflow when checking generic return types with recursive aliases ([#30934](https://github.com/astral-sh/ruff/pull/30934))
+- Preserve attrs field converters when a validator is present ([#31131](https://github.com/astral-sh/ruff/pull/31131))
+
+### Performance improvements
+
+- Avoid cloning the cache handle when loading a parsed module ([#31008](https://github.com/astral-sh/ruff/pull/31008))
+- Freeze Salsa inputs when updating a baseline ([#31059](https://github.com/astral-sh/ruff/pull/31059))
+- Reuse the semantic index when resolving global names ([#31125](https://github.com/astral-sh/ruff/pull/31125))
+- Speed up exit when a pipe closes during `ty check` ([#31141](https://github.com/astral-sh/ruff/pull/31141))
+
+### Core type checking
+
+- Allow factory_boy subclasses to redeclare `Meta` and `Params` ([#30939](https://github.com/astral-sh/ruff/pull/30939))
+- Preserve `Never` field types in generated dataclass methods ([#31135](https://github.com/astral-sh/ruff/pull/31135))
+
+### Other changes
+
+- Clarify constructor and converter examples in the attrs guide ([#5149](https://github.com/astral-sh/ty/pull/5149))
+- Update benchmarks for ty 0.0.114 ([#5144](https://github.com/astral-sh/ty/pull/5144))
+- Update type checker benchmarks ([#5145](https://github.com/astral-sh/ty/pull/5145))
+
+### Contributors
+
+- [@AlexWaygood](https://github.com/AlexWaygood)
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@MichaReiser](https://github.com/MichaReiser)
+- [@sharkdp](https://github.com/sharkdp)
+
 ## 0.0.114
 
 Released on 2026-11-30.
