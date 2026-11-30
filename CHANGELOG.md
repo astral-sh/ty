@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.0.114
+
+Released on 2026-11-30.
+
+### Performance improvements
+
+- Build fixed tuples directly from inferred element types ([#31082](https://github.com/astral-sh/ruff/pull/31082))
+- Cache rich comparison method dispatch ([#31086](https://github.com/astral-sh/ruff/pull/31086))
+- Cache the type inferred under combined narrowing constraints ([#31022](https://github.com/astral-sh/ruff/pull/31022))
+- Check for protocol methods before binding descriptors ([#31062](https://github.com/astral-sh/ruff/pull/31062))
+- Check the last definition before scanning overload decorators ([#31097](https://github.com/astral-sh/ruff/pull/31097))
+- Defer subtype checks for enum diagnostics until they can apply ([#31074](https://github.com/astral-sh/ruff/pull/31074))
+- Filter TypedDict.get overloads by key and arity ([#30868](https://github.com/astral-sh/ruff/pull/30868))
+- Infer ordinary arguments to dynamic calls without binding a signature ([#31080](https://github.com/astral-sh/ruff/pull/31080))
+- Inline small lists of argument contexts and overloads ([#31038](https://github.com/astral-sh/ruff/pull/31038))
+- Only probe dictionary fallbacks for a single TypedDict candidate ([#31045](https://github.com/astral-sh/ruff/pull/31045))
+- Reserve keyword parameters only for variable-length positional unpacking ([#31072](https://github.com/astral-sh/ruff/pull/31072))
+- Reuse base lookup inputs across override checks ([#31079](https://github.com/astral-sh/ruff/pull/31079))
+- Share metaclass instance member lookups across classes ([#31087](https://github.com/astral-sh/ruff/pull/31087))
+- Skip overload prefix checks for literal parameters ([#31043](https://github.com/astral-sh/ruff/pull/31043))
+- Start the largest files first in all parallel one-shot checks ([#31114](https://github.com/astral-sh/ruff/pull/31114))
+
+### Memory usage improvements
+
+- Avoid inferring the enclosing scope for parameter lookups ([#31065](https://github.com/astral-sh/ruff/pull/31065))
+- Avoid interning the parent module for `from` imports ([#31071](https://github.com/astral-sh/ruff/pull/31071))
+- Skip wrapper overloads for built-in property reads ([#31095](https://github.com/astral-sh/ruff/pull/31095))
+
+### Other changes
+
+- Bump version to 0.0.113 ([#5137](https://github.com/astral-sh/ty/pull/5137))
+
+### Contributors
+
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@astral-automations-bot](https://github.com/astral-automations-bot)
+
 ## 0.0.113
 
 Released on 2026-11-29.
