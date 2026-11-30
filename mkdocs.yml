@@ -97,6 +97,7 @@ plugins:
           - features/third-party/index.md
           - features/third-party/pydantic.md
           - features/third-party/django.md
+          - features/third-party/attrs.md
           - features/third-party/pytest.md
         Reference:
           - reference/configuration.md
@@ -146,6 +147,7 @@ nav:
           - features/third-party/index.md
           - Pydantic: features/third-party/pydantic.md
           - Django: features/third-party/django.md
+          - attrs: features/third-party/attrs.md
           - pytest: features/third-party/pytest.md
   - Reference:
       - Configuration: reference/configuration.md
