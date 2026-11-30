@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.1, pytest-9.1.1, pluggy-1.7.0 -- /tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark/.venv/bin/python
+cachedir: .pytest_cache
+benchmark: 5.3.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /private/tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark
+configfile: pyproject.toml
+plugins: benchmark-5.3.0
+collecting ... collected 2 items
+
+src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-numpy-ty] PASSED [ 50%]
+src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-numpy-ty] PASSED [100%]
+Wrote benchmark data in: /private/tmp/ty-release-0.0.114-refresh/lsp/updated-numpy/results.json
+
+
+=============================== warnings summary ===============================
+src/benchmark/test_lsp_diagnostics.py: 48 warnings
+  /tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark/.venv/lib/python3.15/site-packages/pygls/feature_manager.py:86: DeprecationWarning: 'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /private/tmp/ty-release-0.0.114-refresh/lsp/updated-numpy/results.xml -
+
+------------------------------------------------------------------------------------------ benchmark 'numpy': 2 tests ------------------------------------------------------------------------------------------
+Name (time in ms)                                 Min                 Max                Mean            StdDev              Median               IQR            Outliers      OPS            Rounds  Iterations
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_incremental_edit[updated-numpy-ty]       15.7368 (1.0)       17.4836 (1.0)       16.4431 (1.0)      0.7065 (1.0)       16.0340 (1.0)      1.3782 (1.0)           3;0  60.8158 (1.0)          10           1
+test_fetch_diagnostics[updated-numpy-ty]     131.2776 (8.34)     135.9070 (7.77)     133.3796 (8.11)     1.7791 (2.52)     133.3071 (8.31)     3.2879 (2.39)          3;0   7.4974 (0.12)         10           1
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+======================== 2 passed, 48 warnings in 4.82s ========================

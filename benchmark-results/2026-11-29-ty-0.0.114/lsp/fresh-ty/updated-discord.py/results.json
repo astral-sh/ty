@@ -1,0 +1,194 @@
+{
+    "machine_info": {
+        "node": "MacBook-Pro-8.local",
+        "processor": "arm",
+        "machine": "arm64",
+        "python_compiler": "Clang 23.1.3 ",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.15.1",
+        "python_version": "3.15.1",
+        "python_build": [
+            "main",
+            "Oct 21 2026 17:39:16"
+        ],
+        "release": "25.5.0",
+        "system": "Darwin",
+        "cpu": {
+            "python_version": "3.15.1.final.0 (64 bit)",
+            "cpuinfo_version": [
+                10,
+                1,
+                1
+            ],
+            "cpuinfo_version_string": "10.1.1",
+            "arch": "ARM_8",
+            "bits": 64,
+            "count": 16,
+            "arch_string_raw": "arm64"
+        }
+    },
+    "commit_info": {
+        "id": "504457130a2183e9f0c6f4e92ce1c43e970b70ca",
+        "time": "2026-11-04T13:31:31-05:00",
+        "author_time": "2026-11-04T13:31:31-05:00",
+        "dirty": false,
+        "project": "ty_benchmark",
+        "branch": "(detached head)"
+    },
+    "benchmarks": [
+        {
+            "group": "discord.py",
+            "name": "test_fetch_diagnostics[updated-discord.py-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-discord.py-ty]",
+            "params": {
+                "project_setup": [
+                    "discord.py",
+                    "https://github.com/Rapptz/discord.py.git",
+                    "65232c38702be5844cf2ce865a4777eb1928b5d0",
+                    [
+                        "-r",
+                        "pyproject.toml",
+                        "typing_extensions>=4.3,<5"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "discord"
+                    ],
+                    [],
+                    [
+                        "discord/abc.py",
+                        [
+                            "discord/channel.py"
+                        ],
+                        "id: int",
+                        "id: str"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b624910>]"
+            },
+            "param": "updated-discord.py-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.06893683294765651,
+                "max": 0.07109358301386237,
+                "mean": 0.06976360408589244,
+                "stddev": 0.0006222353718342621,
+                "rounds": 10,
+                "median": 0.06961618748027831,
+                "iqr": 0.0008165840990841389,
+                "q1": 0.06935220793820918,
+                "q3": 0.07016879203729331,
+                "iqr_outliers": 0,
+                "stddev_outliers": 2,
+                "outliers": "2;0",
+                "ld15iqr": 0.06893683294765651,
+                "hd15iqr": 0.07109358301386237,
+                "ops": 14.334121826171815,
+                "total": 0.6976360408589244,
+                "data": [
+                    0.06930950004607439,
+                    0.06953325006179512,
+                    0.06935220793820918,
+                    0.06969912489876151,
+                    0.06936708395369351,
+                    0.06990362494252622,
+                    0.06893683294765651,
+                    0.07027204101905227,
+                    0.07016879203729331,
+                    0.07109358301386237
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": "discord.py",
+            "name": "test_incremental_edit[updated-discord.py-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-discord.py-ty]",
+            "params": {
+                "project_setup": [
+                    "discord.py",
+                    "https://github.com/Rapptz/discord.py.git",
+                    "65232c38702be5844cf2ce865a4777eb1928b5d0",
+                    [
+                        "-r",
+                        "pyproject.toml",
+                        "typing_extensions>=4.3,<5"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "discord"
+                    ],
+                    [],
+                    [
+                        "discord/abc.py",
+                        [
+                            "discord/channel.py"
+                        ],
+                        "id: int",
+                        "id: str"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b624910>]"
+            },
+            "param": "updated-discord.py-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.017398042138665915,
+                "max": 0.020198333077132702,
+                "mean": 0.018267791718244553,
+                "stddev": 0.000824921670650087,
+                "rounds": 10,
+                "median": 0.018094583530910313,
+                "iqr": 0.0007763328030705452,
+                "q1": 0.0176744582131505,
+                "q3": 0.018450791016221046,
+                "iqr_outliers": 1,
+                "stddev_outliers": 2,
+                "outliers": "2;1",
+                "ld15iqr": 0.017398042138665915,
+                "hd15iqr": 0.020198333077132702,
+                "ops": 54.7411540170601,
+                "total": 0.18267791718244553,
+                "data": [
+                    0.020198333077132702,
+                    0.01832254184409976,
+                    0.018088167067617178,
+                    0.017398042138665915,
+                    0.019020874984562397,
+                    0.01765216700732708,
+                    0.0177715418394655,
+                    0.01810099999420345,
+                    0.0176744582131505,
+                    0.018450791016221046
+                ],
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-11-30T02:53:09.839410+00:00",
+    "version": "5.3.0"
+}

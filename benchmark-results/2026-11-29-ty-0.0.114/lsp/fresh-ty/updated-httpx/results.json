@@ -1,0 +1,194 @@
+{
+    "machine_info": {
+        "node": "MacBook-Pro-8.local",
+        "processor": "arm",
+        "machine": "arm64",
+        "python_compiler": "Clang 23.1.3 ",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.15.1",
+        "python_version": "3.15.1",
+        "python_build": [
+            "main",
+            "Oct 21 2026 17:39:16"
+        ],
+        "release": "25.5.0",
+        "system": "Darwin",
+        "cpu": {
+            "python_version": "3.15.1.final.0 (64 bit)",
+            "cpuinfo_version": [
+                10,
+                1,
+                1
+            ],
+            "cpuinfo_version_string": "10.1.1",
+            "arch": "ARM_8",
+            "bits": 64,
+            "count": 16,
+            "arch_string_raw": "arm64"
+        }
+    },
+    "commit_info": {
+        "id": "504457130a2183e9f0c6f4e92ce1c43e970b70ca",
+        "time": "2026-11-04T13:31:31-05:00",
+        "author_time": "2026-11-04T13:31:31-05:00",
+        "dirty": false,
+        "project": "ty_benchmark",
+        "branch": "(detached head)"
+    },
+    "benchmarks": [
+        {
+            "group": "httpx",
+            "name": "test_fetch_diagnostics[updated-httpx-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-httpx-ty]",
+            "params": {
+                "project_setup": [
+                    "httpx",
+                    "https://github.com/encode/httpx",
+                    "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+                    [
+                        "-r",
+                        "pyproject.toml",
+                        "--all-extras"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "httpx"
+                    ],
+                    [],
+                    [
+                        "httpx/_urls.py",
+                        [
+                            "httpx/_client.py"
+                        ],
+                        "def raw_path(self) -> bytes:",
+                        "def raw_path(self) -> str:"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b340910>]"
+            },
+            "param": "updated-httpx-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.03528341697528958,
+                "max": 0.03549070795997977,
+                "mean": 0.035426408308558165,
+                "stddev": 6.257211659667036e-05,
+                "rounds": 10,
+                "median": 0.035446583526209,
+                "iqr": 4.849908873438835e-05,
+                "q1": 0.03541441704146564,
+                "q3": 0.03546291613020003,
+                "iqr_outliers": 1,
+                "stddev_outliers": 3,
+                "outliers": "3;1",
+                "ld15iqr": 0.03535704081878066,
+                "hd15iqr": 0.03549070795997977,
+                "ops": 28.22752990622603,
+                "total": 0.35426408308558166,
+                "data": [
+                    0.03543225000612438,
+                    0.03535704081878066,
+                    0.035481167025864124,
+                    0.03549070795997977,
+                    0.03528341697528958,
+                    0.03541441704146564,
+                    0.03544900007545948,
+                    0.035444249864667654,
+                    0.03546291613020003,
+                    0.03544891718775034
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": "httpx",
+            "name": "test_incremental_edit[updated-httpx-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-httpx-ty]",
+            "params": {
+                "project_setup": [
+                    "httpx",
+                    "https://github.com/encode/httpx",
+                    "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+                    [
+                        "-r",
+                        "pyproject.toml",
+                        "--all-extras"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "httpx"
+                    ],
+                    [],
+                    [
+                        "httpx/_urls.py",
+                        [
+                            "httpx/_client.py"
+                        ],
+                        "def raw_path(self) -> bytes:",
+                        "def raw_path(self) -> str:"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b340910>]"
+            },
+            "param": "updated-httpx-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.00508183310739696,
+                "max": 0.005496457917615771,
+                "mean": 0.005310058128088713,
+                "stddev": 0.00012358313574018585,
+                "rounds": 10,
+                "median": 0.0053099375218153,
+                "iqr": 0.00020425091497600079,
+                "q1": 0.005216916091740131,
+                "q3": 0.005421167006716132,
+                "iqr_outliers": 0,
+                "stddev_outliers": 3,
+                "outliers": "3;0",
+                "ld15iqr": 0.00508183310739696,
+                "hd15iqr": 0.005496457917615771,
+                "ops": 188.32185559519235,
+                "total": 0.05310058128088713,
+                "data": [
+                    0.005300500197336078,
+                    0.005326125072315335,
+                    0.00508183310739696,
+                    0.005421167006716132,
+                    0.005446708062663674,
+                    0.005212415941059589,
+                    0.005279083037748933,
+                    0.005319374846294522,
+                    0.005216916091740131,
+                    0.005496457917615771
+                ],
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-11-30T02:53:39.046617+00:00",
+    "version": "5.3.0"
+}

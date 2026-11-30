@@ -1,0 +1,200 @@
+{
+    "machine_info": {
+        "node": "MacBook-Pro-8.local",
+        "processor": "arm",
+        "machine": "arm64",
+        "python_compiler": "Clang 23.1.3 ",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.15.1",
+        "python_version": "3.15.1",
+        "python_build": [
+            "main",
+            "Oct 21 2026 17:39:16"
+        ],
+        "release": "25.5.0",
+        "system": "Darwin",
+        "cpu": {
+            "python_version": "3.15.1.final.0 (64 bit)",
+            "cpuinfo_version": [
+                10,
+                1,
+                1
+            ],
+            "cpuinfo_version_string": "10.1.1",
+            "arch": "ARM_8",
+            "bits": 64,
+            "count": 16,
+            "arch_string_raw": "arm64"
+        }
+    },
+    "commit_info": {
+        "id": "504457130a2183e9f0c6f4e92ce1c43e970b70ca",
+        "time": "2026-11-04T13:31:31-05:00",
+        "author_time": "2026-11-04T13:31:31-05:00",
+        "dirty": false,
+        "project": "ty_benchmark",
+        "branch": "(detached head)"
+    },
+    "benchmarks": [
+        {
+            "group": "homeassistant",
+            "name": "test_fetch_diagnostics[updated-homeassistant-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-homeassistant-ty]",
+            "params": {
+                "project_setup": [
+                    "homeassistant",
+                    "https://github.com/home-assistant/core.git",
+                    "c19ae285ede74cd64c3045a3a4aa43290c224f1b",
+                    [
+                        "-r",
+                        "requirements_all.txt",
+                        "-r",
+                        "requirements_test.txt",
+                        "--excludes",
+                        "/tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark/src/benchmark/homeassistant-excludes.txt"
+                    ],
+                    "3.14",
+                    null,
+                    [
+                        "homeassistant"
+                    ],
+                    [],
+                    [
+                        "homeassistant/core.py",
+                        [
+                            "homeassistant/helpers/event.py"
+                        ],
+                        "type CALLBACK_TYPE = Callable[[], None]",
+                        "type CALLBACK_TYPE = Callable[[str], None]"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b8f0910>]"
+            },
+            "param": "updated-homeassistant-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.07647766708396375,
+                "max": 0.07954358402639627,
+                "mean": 0.07755627923179417,
+                "stddev": 0.0010143072541323424,
+                "rounds": 10,
+                "median": 0.0773730204673484,
+                "iqr": 0.0011541659478098154,
+                "q1": 0.07672766712494195,
+                "q3": 0.07788183307275176,
+                "iqr_outliers": 0,
+                "stddev_outliers": 3,
+                "outliers": "3;0",
+                "ld15iqr": 0.07647766708396375,
+                "hd15iqr": 0.07954358402639627,
+                "ops": 12.893862494502576,
+                "total": 0.7755627923179418,
+                "data": [
+                    0.0765829998999834,
+                    0.07647766708396375,
+                    0.07697220798581839,
+                    0.07954358402639627,
+                    0.07672766712494195,
+                    0.07788183307275176,
+                    0.07715120795182884,
+                    0.07892674999311566,
+                    0.07759483298286796,
+                    0.0777040421962738
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": "homeassistant",
+            "name": "test_incremental_edit[updated-homeassistant-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-homeassistant-ty]",
+            "params": {
+                "project_setup": [
+                    "homeassistant",
+                    "https://github.com/home-assistant/core.git",
+                    "c19ae285ede74cd64c3045a3a4aa43290c224f1b",
+                    [
+                        "-r",
+                        "requirements_all.txt",
+                        "-r",
+                        "requirements_test.txt",
+                        "--excludes",
+                        "/tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark/src/benchmark/homeassistant-excludes.txt"
+                    ],
+                    "3.14",
+                    null,
+                    [
+                        "homeassistant"
+                    ],
+                    [],
+                    [
+                        "homeassistant/core.py",
+                        [
+                            "homeassistant/helpers/event.py"
+                        ],
+                        "type CALLBACK_TYPE = Callable[[], None]",
+                        "type CALLBACK_TYPE = Callable[[str], None]"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b8f0910>]"
+            },
+            "param": "updated-homeassistant-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.019627208122983575,
+                "max": 0.02149274991825223,
+                "mean": 0.020228320709429683,
+                "stddev": 0.0005311470875522581,
+                "rounds": 10,
+                "median": 0.020094667095690966,
+                "iqr": 0.0004807079676538706,
+                "q1": 0.019945000065490603,
+                "q3": 0.020425708033144474,
+                "iqr_outliers": 1,
+                "stddev_outliers": 3,
+                "outliers": "3;1",
+                "ld15iqr": 0.019627208122983575,
+                "hd15iqr": 0.02149274991825223,
+                "ops": 49.435640969140735,
+                "total": 0.2022832070942968,
+                "data": [
+                    0.02004820783622563,
+                    0.020503666950389743,
+                    0.020113125210627913,
+                    0.020076208980754018,
+                    0.019627208122983575,
+                    0.019684416009113193,
+                    0.019945000065490603,
+                    0.020425708033144474,
+                    0.020366915967315435,
+                    0.02149274991825223
+                ],
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-11-30T02:53:14.116532+00:00",
+    "version": "5.3.0"
+}

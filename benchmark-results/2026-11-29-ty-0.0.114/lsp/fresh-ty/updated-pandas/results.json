@@ -1,0 +1,196 @@
+{
+    "machine_info": {
+        "node": "MacBook-Pro-8.local",
+        "processor": "arm",
+        "machine": "arm64",
+        "python_compiler": "Clang 23.1.3 ",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.15.1",
+        "python_version": "3.15.1",
+        "python_build": [
+            "main",
+            "Oct 21 2026 17:39:16"
+        ],
+        "release": "25.5.0",
+        "system": "Darwin",
+        "cpu": {
+            "python_version": "3.15.1.final.0 (64 bit)",
+            "cpuinfo_version": [
+                10,
+                1,
+                1
+            ],
+            "cpuinfo_version_string": "10.1.1",
+            "arch": "ARM_8",
+            "bits": 64,
+            "count": 16,
+            "arch_string_raw": "arm64"
+        }
+    },
+    "commit_info": {
+        "id": "504457130a2183e9f0c6f4e92ce1c43e970b70ca",
+        "time": "2026-11-04T13:31:31-05:00",
+        "author_time": "2026-11-04T13:31:31-05:00",
+        "dirty": false,
+        "project": "ty_benchmark",
+        "branch": "(detached head)"
+    },
+    "benchmarks": [
+        {
+            "group": "pandas",
+            "name": "test_fetch_diagnostics[updated-pandas-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-pandas-ty]",
+            "params": {
+                "project_setup": [
+                    "pandas",
+                    "https://github.com/pandas-dev/pandas",
+                    "a0225b65720018f4654390bb16d254daa6ee5e54",
+                    [
+                        "-r",
+                        "requirements-dev.txt"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "pandas"
+                    ],
+                    [
+                        "pandas/tests"
+                    ],
+                    [
+                        "pandas/_typing.py",
+                        [
+                            "pandas/core/frame.py"
+                        ],
+                        "Axis: TypeAlias = AxisInt | Literal[\"index\", \"columns\", \"rows\"]",
+                        "Axis: TypeAlias = Literal[\"index\", \"columns\", \"rows\"]"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b9fc910>]"
+            },
+            "param": "updated-pandas-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.27929974999278784,
+                "max": 0.28758008289150894,
+                "mean": 0.28216578750871124,
+                "stddev": 0.0028001216968072903,
+                "rounds": 10,
+                "median": 0.2813781669829041,
+                "iqr": 0.004279833985492587,
+                "q1": 0.28023958299309015,
+                "q3": 0.28451941697858274,
+                "iqr_outliers": 0,
+                "stddev_outliers": 3,
+                "outliers": "3;0",
+                "ld15iqr": 0.27929974999278784,
+                "hd15iqr": 0.28758008289150894,
+                "ops": 3.5440157675711386,
+                "total": 2.821657875087112,
+                "data": [
+                    0.28758008289150894,
+                    0.2814919170923531,
+                    0.27940445905551314,
+                    0.28126441687345505,
+                    0.2803701248485595,
+                    0.2855729581788182,
+                    0.27929974999278784,
+                    0.28023958299309015,
+                    0.2819151661824435,
+                    0.28451941697858274
+                ],
+                "iterations": 1
+            }
+        },
+        {
+            "group": "pandas",
+            "name": "test_incremental_edit[updated-pandas-ty]",
+            "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-pandas-ty]",
+            "params": {
+                "project_setup": [
+                    "pandas",
+                    "https://github.com/pandas-dev/pandas",
+                    "a0225b65720018f4654390bb16d254daa6ee5e54",
+                    [
+                        "-r",
+                        "requirements-dev.txt"
+                    ],
+                    "3.11",
+                    null,
+                    [
+                        "pandas"
+                    ],
+                    [
+                        "pandas/tests"
+                    ],
+                    [
+                        "pandas/_typing.py",
+                        [
+                            "pandas/core/frame.py"
+                        ],
+                        "Axis: TypeAlias = AxisInt | Literal[\"index\", \"columns\", \"rows\"]",
+                        "Axis: TypeAlias = Literal[\"index\", \"columns\", \"rows\"]"
+                    ],
+                    []
+                ],
+                "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b9fc910>]"
+            },
+            "param": "updated-pandas-ty",
+            "extra_info": {},
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": false
+            },
+            "stats": {
+                "min": 0.024721208959817886,
+                "max": 0.02702695899643004,
+                "mean": 0.02552225850522518,
+                "stddev": 0.0006798011548843936,
+                "rounds": 10,
+                "median": 0.025388812529854476,
+                "iqr": 0.000806374941021204,
+                "q1": 0.02506837504915893,
+                "q3": 0.025874749990180135,
+                "iqr_outliers": 0,
+                "stddev_outliers": 3,
+                "outliers": "3;0",
+                "ld15iqr": 0.024721208959817886,
+                "hd15iqr": 0.02702695899643004,
+                "ops": 39.18148543927919,
+                "total": 0.2552225850522518,
+                "data": [
+                    0.025510250125080347,
+                    0.025815374916419387,
+                    0.024840292055159807,
+                    0.02506837504915893,
+                    0.025267374934628606,
+                    0.02702695899643004,
+                    0.02515812497586012,
+                    0.024721208959817886,
+                    0.025874749990180135,
+                    0.02593987504951656
+                ],
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-11-30T02:53:28.720170+00:00",
+    "version": "5.3.0"
+}
