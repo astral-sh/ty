@@ -1,0 +1,94 @@
+{
+  "benchmarks": [
+    {
+      "group": "discord.py",
+      "name": "test_fetch_diagnostics[updated-discord.py-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-discord.py-zuban]",
+      "params": {
+        "project_setup": [
+          "discord.py",
+          "https://github.com/Rapptz/discord.py.git",
+          "65232c38702be5844cf2ce865a4777eb1928b5d0",
+          [
+            "-r",
+            "pyproject.toml",
+            "typing_extensions>=4.3,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "discord"
+          ],
+          [],
+          [
+            "discord/abc.py",
+            [
+              "discord/channel.py"
+            ],
+            "id: int",
+            "id: str"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x1070bc1a0>]"
+      },
+      "param": "updated-discord.py-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.17328362492844462,
+        "max": 0.18442704086191952,
+        "mean": 0.17869396661408246,
+        "stddev": 0.003267033455064847,
+        "rounds": 10,
+        "median": 0.1778675209498033,
+        "iqr": 0.004427042091265321,
+        "q1": 0.1769683330785483,
+        "q3": 0.18139537516981363,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.17328362492844462,
+        "hd15iqr": 0.18442704086191952,
+        "ops": 5.596159842148763,
+        "total": 1.7869396661408246,
+        "data": [
+          0.17328362492844462,
+          0.18442704086191952,
+          0.17586716590449214,
+          0.18139537516981363,
+          0.1816160420421511,
+          0.17756345798261464,
+          0.1804867081809789,
+          0.1769683330785483,
+          0.17817158391699195,
+          0.17716033407486975
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-discord.py-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-discord.py-zuban]",
+      "failure": true,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

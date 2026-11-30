@@ -1,0 +1,174 @@
+{
+  "benchmarks": [
+    {
+      "group": "numpy",
+      "name": "test_fetch_diagnostics[updated-numpy-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-numpy-pyrefly]",
+      "params": {
+        "project_setup": [
+          "numpy",
+          "https://github.com/numpy/numpy",
+          "f9f1772ce010001208475f751d19253469788410",
+          [
+            "typing-extensions",
+            "packaging"
+          ],
+          "3.12",
+          null,
+          [
+            "numpy"
+          ],
+          [
+            "numpy/tests/**",
+            "numpy/**/tests/**"
+          ],
+          [
+            "numpy/_core/multiarray.pyi",
+            [
+              "numpy/_core/numeric.py"
+            ],
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> int: ...",
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> str: ..."
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x107a041a0>]"
+      },
+      "param": "updated-numpy-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.3071316669229418,
+        "max": 0.308508416172117,
+        "mean": 0.3078966082306579,
+        "stddev": 0.00037099510814512,
+        "rounds": 10,
+        "median": 0.30793308303691447,
+        "iqr": 0.0004113749600946903,
+        "q1": 0.30769220809452236,
+        "q3": 0.30810358305461705,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.3071316669229418,
+        "hd15iqr": 0.308508416172117,
+        "ops": 3.247843507424607,
+        "total": 3.0789660823065788,
+        "data": [
+          0.3079863330349326,
+          0.3080094170290977,
+          0.30769220809452236,
+          0.30765083292499185,
+          0.3071316669229418,
+          0.3082152500282973,
+          0.3078798330388963,
+          0.308508416172117,
+          0.30810358305461705,
+          0.3077885420061648
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "numpy",
+      "name": "test_incremental_edit[updated-numpy-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-numpy-pyrefly]",
+      "params": {
+        "project_setup": [
+          "numpy",
+          "https://github.com/numpy/numpy",
+          "f9f1772ce010001208475f751d19253469788410",
+          [
+            "typing-extensions",
+            "packaging"
+          ],
+          "3.12",
+          null,
+          [
+            "numpy"
+          ],
+          [
+            "numpy/tests/**",
+            "numpy/**/tests/**"
+          ],
+          [
+            "numpy/_core/multiarray.pyi",
+            [
+              "numpy/_core/numeric.py"
+            ],
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> int: ...",
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> str: ..."
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x107a041a0>]"
+      },
+      "param": "updated-numpy-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.19382908404804766,
+        "max": 0.20762124983593822,
+        "mean": 0.20118362931534647,
+        "stddev": 0.005419473091955338,
+        "rounds": 10,
+        "median": 0.20144304155837744,
+        "iqr": 0.009469500044360757,
+        "q1": 0.1965619169641286,
+        "q3": 0.20603141700848937,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.19382908404804766,
+        "hd15iqr": 0.20762124983593822,
+        "ops": 4.970583359108926,
+        "total": 2.011836293153465,
+        "data": [
+          0.20750758307985961,
+          0.19859337504021823,
+          0.19453491712920368,
+          0.20762124983593822,
+          0.19802279211580753,
+          0.20603141700848937,
+          0.19382908404804766,
+          0.20429270807653666,
+          0.1965619169641286,
+          0.20484124985523522
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-numpy-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-numpy-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

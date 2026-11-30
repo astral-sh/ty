@@ -1,0 +1,170 @@
+{
+  "benchmarks": [
+    {
+      "group": "httpx",
+      "name": "test_fetch_diagnostics[updated-httpx-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-httpx-zuban]",
+      "params": {
+        "project_setup": [
+          "httpx",
+          "https://github.com/encode/httpx",
+          "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "httpx"
+          ],
+          [],
+          [
+            "httpx/_urls.py",
+            [
+              "httpx/_client.py"
+            ],
+            "def raw_path(self) -> bytes:",
+            "def raw_path(self) -> str:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10750c1a0>]"
+      },
+      "param": "updated-httpx-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.06646616593934596,
+        "max": 0.07015491696074605,
+        "mean": 0.06855735837016255,
+        "stddev": 0.0012403504069152947,
+        "rounds": 10,
+        "median": 0.06867908360436559,
+        "iqr": 0.002174624940380454,
+        "q1": 0.06733549991622567,
+        "q3": 0.06951012485660613,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.06646616593934596,
+        "hd15iqr": 0.07015491696074605,
+        "ops": 14.586326307975408,
+        "total": 0.6855735837016255,
+        "data": [
+          0.06829533400014043,
+          0.06988112512044609,
+          0.06719299987889826,
+          0.06733549991622567,
+          0.06646616593934596,
+          0.0684215840883553,
+          0.06937924982048571,
+          0.07015491696074605,
+          0.06951012485660613,
+          0.06893658312037587
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "httpx",
+      "name": "test_incremental_edit[updated-httpx-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-httpx-zuban]",
+      "params": {
+        "project_setup": [
+          "httpx",
+          "https://github.com/encode/httpx",
+          "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "httpx"
+          ],
+          [],
+          [
+            "httpx/_urls.py",
+            [
+              "httpx/_client.py"
+            ],
+            "def raw_path(self) -> bytes:",
+            "def raw_path(self) -> str:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10750c1a0>]"
+      },
+      "param": "updated-httpx-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.009384499862790108,
+        "max": 0.009706957964226604,
+        "mean": 0.009551220759749412,
+        "stddev": 0.0001063322615484516,
+        "rounds": 10,
+        "median": 0.00955214537680149,
+        "iqr": 0.00013079121708869934,
+        "q1": 0.00947887497022748,
+        "q3": 0.00960966618731618,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.009384499862790108,
+        "hd15iqr": 0.009706957964226604,
+        "ops": 104.69865843894871,
+        "total": 0.09551220759749413,
+        "data": [
+          0.009558457881212234,
+          0.009686916833743453,
+          0.009597167139872909,
+          0.009545832872390747,
+          0.009534667013213038,
+          0.009706957964226604,
+          0.009384499862790108,
+          0.00947887497022748,
+          0.009409166872501373,
+          0.00960966618731618
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-httpx-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-httpx-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

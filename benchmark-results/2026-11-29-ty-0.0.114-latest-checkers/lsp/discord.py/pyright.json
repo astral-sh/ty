@@ -1,0 +1,170 @@
+{
+  "benchmarks": [
+    {
+      "group": "discord.py",
+      "name": "test_fetch_diagnostics[updated-discord.py-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-discord.py-pyright]",
+      "params": {
+        "project_setup": [
+          "discord.py",
+          "https://github.com/Rapptz/discord.py.git",
+          "65232c38702be5844cf2ce865a4777eb1928b5d0",
+          [
+            "-r",
+            "pyproject.toml",
+            "typing_extensions>=4.3,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "discord"
+          ],
+          [],
+          [
+            "discord/abc.py",
+            [
+              "discord/channel.py"
+            ],
+            "id: int",
+            "id: str"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x10ad881a0>]"
+      },
+      "param": "updated-discord.py-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.6170122909825295,
+        "max": 0.6338816250208765,
+        "mean": 0.6232468583388254,
+        "stddev": 0.006043769289540588,
+        "rounds": 10,
+        "median": 0.6213357710512355,
+        "iqr": 0.008817001013085246,
+        "q1": 0.6191655830480158,
+        "q3": 0.6279825840611011,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.6170122909825295,
+        "hd15iqr": 0.6338816250208765,
+        "ops": 1.604500667143924,
+        "total": 6.232468583388254,
+        "data": [
+          0.6279825840611011,
+          0.6338816250208765,
+          0.6209695830475539,
+          0.6217019590549171,
+          0.6227694160770625,
+          0.6174929579719901,
+          0.6170122909825295,
+          0.6191655830480158,
+          0.619254375109449,
+          0.6322382090147585
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "discord.py",
+      "name": "test_incremental_edit[updated-discord.py-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-discord.py-pyright]",
+      "params": {
+        "project_setup": [
+          "discord.py",
+          "https://github.com/Rapptz/discord.py.git",
+          "65232c38702be5844cf2ce865a4777eb1928b5d0",
+          [
+            "-r",
+            "pyproject.toml",
+            "typing_extensions>=4.3,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "discord"
+          ],
+          [],
+          [
+            "discord/abc.py",
+            [
+              "discord/channel.py"
+            ],
+            "id: int",
+            "id: str"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x10ad881a0>]"
+      },
+      "param": "updated-discord.py-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.5060014170594513,
+        "max": 0.5385855829808861,
+        "mean": 0.5170574000570923,
+        "stddev": 0.011609086235194743,
+        "rounds": 10,
+        "median": 0.5126133125741035,
+        "iqr": 0.01672033383511007,
+        "q1": 0.5087673331145197,
+        "q3": 0.5254876669496298,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.5060014170594513,
+        "hd15iqr": 0.5385855829808861,
+        "ops": 1.934021251585573,
+        "total": 5.170574000570923,
+        "data": [
+          0.5254876669496298,
+          0.510707083158195,
+          0.5117352921515703,
+          0.5385855829808861,
+          0.5343573749996722,
+          0.5087673331145197,
+          0.507082125172019,
+          0.514358791988343,
+          0.5134913329966366,
+          0.5060014170594513
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-discord.py-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-discord.py-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

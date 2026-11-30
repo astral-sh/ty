@@ -1,0 +1,172 @@
+{
+  "benchmarks": [
+    {
+      "group": "fastapi",
+      "name": "test_fetch_diagnostics[updated-fastapi-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-fastapi-zuban]",
+      "params": {
+        "project_setup": [
+          "fastapi",
+          "https://github.com/fastapi/fastapi",
+          "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "standard"
+          ],
+          "3.11",
+          null,
+          [
+            "fastapi"
+          ],
+          [],
+          [
+            "fastapi/utils.py",
+            [
+              "fastapi/routing.py"
+            ],
+            "def generate_unique_id(route: \"APIRoute\") -> str:",
+            "def generate_unique_id(route: \"APIRoute\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b0ac1a0>]"
+      },
+      "param": "updated-fastapi-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.1638802089728415,
+        "max": 0.16810091608203948,
+        "mean": 0.16631590421311557,
+        "stddev": 0.0013286970230591546,
+        "rounds": 10,
+        "median": 0.16649489605333656,
+        "iqr": 0.0017725410871207714,
+        "q1": 0.16524004191160202,
+        "q3": 0.1670125829987228,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.1638802089728415,
+        "hd15iqr": 0.16810091608203948,
+        "ops": 6.012654079784275,
+        "total": 1.6631590421311557,
+        "data": [
+          0.16627087513916194,
+          0.16675787488929927,
+          0.16490837512537837,
+          0.16810091608203948,
+          0.1670125829987228,
+          0.1638802089728415,
+          0.1666590829845518,
+          0.16799837490543723,
+          0.16633070912212133,
+          0.16524004191160202
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "fastapi",
+      "name": "test_incremental_edit[updated-fastapi-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-fastapi-zuban]",
+      "params": {
+        "project_setup": [
+          "fastapi",
+          "https://github.com/fastapi/fastapi",
+          "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "standard"
+          ],
+          "3.11",
+          null,
+          [
+            "fastapi"
+          ],
+          [],
+          [
+            "fastapi/utils.py",
+            [
+              "fastapi/routing.py"
+            ],
+            "def generate_unique_id(route: \"APIRoute\") -> str:",
+            "def generate_unique_id(route: \"APIRoute\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b0ac1a0>]"
+      },
+      "param": "updated-fastapi-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.008160999976098537,
+        "max": 0.008613332873210311,
+        "mean": 0.008423479087650777,
+        "stddev": 0.0001329222192558865,
+        "rounds": 10,
+        "median": 0.008410791517235339,
+        "iqr": 0.00018637394532561302,
+        "q1": 0.00833866698667407,
+        "q3": 0.008525040931999683,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.008160999976098537,
+        "hd15iqr": 0.008613332873210311,
+        "ops": 118.71579303450137,
+        "total": 0.08423479087650776,
+        "data": [
+          0.008525040931999683,
+          0.008338167099282146,
+          0.008550665806978941,
+          0.00833866698667407,
+          0.008394957985728979,
+          0.008160999976098537,
+          0.008519042050465941,
+          0.008613332873210311,
+          0.008367292117327452,
+          0.008426625048741698
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-fastapi-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-fastapi-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

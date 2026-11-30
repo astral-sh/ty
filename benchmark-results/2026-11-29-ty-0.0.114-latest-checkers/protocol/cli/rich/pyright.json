@@ -1,0 +1,18 @@
+{
+  "actual_roots": 100,
+  "expected_roots": 100,
+  "paths_verified": false,
+  "command": [
+    "/private/tmp/ty-whole-suite-0.0.113/npm/node_modules/.bin/pyright",
+    "--level=warning",
+    "--project",
+    "pyrightconfig.benchmark.json"
+  ],
+  "preflight_command": [
+    "/private/tmp/ty-whole-suite-0.0.113/npm/node_modules/.bin/pyright",
+    "--level=warning",
+    "--project",
+    "pyrightconfig.benchmark.json",
+    "--verbose"
+  ]
+}

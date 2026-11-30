@@ -1,0 +1,168 @@
+{
+  "benchmarks": [
+    {
+      "group": "isort",
+      "name": "test_fetch_diagnostics[updated-isort-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-isort-zuban]",
+      "params": {
+        "project_setup": [
+          "isort",
+          "https://github.com/pycqa/isort",
+          "a514c71ed86c2216d0040c7d60e302ed76a4f7ab",
+          [
+            "types-colorama",
+            "colorama"
+          ],
+          "3.11",
+          null,
+          [
+            "isort"
+          ],
+          [],
+          [
+            "isort/settings.py",
+            [
+              "isort/files.py"
+            ],
+            "def is_skipped(self, file_path: Path) -> bool:",
+            "def is_skipped(self, file_path: str) -> bool:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b0241a0>]"
+      },
+      "param": "updated-isort-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.03975016693584621,
+        "max": 0.04212366696447134,
+        "mean": 0.04089136249385774,
+        "stddev": 0.0007142580362473129,
+        "rounds": 10,
+        "median": 0.04089481243863702,
+        "iqr": 0.0009714579209685326,
+        "q1": 0.040335125057026744,
+        "q3": 0.041306582977995276,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.03975016693584621,
+        "hd15iqr": 0.04212366696447134,
+        "ops": 24.455042312425007,
+        "total": 0.4089136249385774,
+        "data": [
+          0.041306582977995276,
+          0.04018979100510478,
+          0.041627374943345785,
+          0.03975016693584621,
+          0.04212366696447134,
+          0.040872500045225024,
+          0.040335125057026744,
+          0.04125187499448657,
+          0.04091712483204901,
+          0.04053941718302667
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "isort",
+      "name": "test_incremental_edit[updated-isort-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-isort-zuban]",
+      "params": {
+        "project_setup": [
+          "isort",
+          "https://github.com/pycqa/isort",
+          "a514c71ed86c2216d0040c7d60e302ed76a4f7ab",
+          [
+            "types-colorama",
+            "colorama"
+          ],
+          "3.11",
+          null,
+          [
+            "isort"
+          ],
+          [],
+          [
+            "isort/settings.py",
+            [
+              "isort/files.py"
+            ],
+            "def is_skipped(self, file_path: Path) -> bool:",
+            "def is_skipped(self, file_path: str) -> bool:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b0241a0>]"
+      },
+      "param": "updated-isort-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.0055464161559939384,
+        "max": 0.00575391692109406,
+        "mean": 0.005659754085354507,
+        "stddev": 7.974256007976095e-05,
+        "rounds": 10,
+        "median": 0.005691249971278012,
+        "iqr": 0.0001330000814050436,
+        "q1": 0.005589624866843224,
+        "q3": 0.005722624948248267,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.0055464161559939384,
+        "hd15iqr": 0.00575391692109406,
+        "ops": 176.68612185601054,
+        "total": 0.05659754085354507,
+        "data": [
+          0.005707042058929801,
+          0.005559833021834493,
+          0.005679249996319413,
+          0.005589624866843224,
+          0.00570324994623661,
+          0.005722624948248267,
+          0.00575391692109406,
+          0.0055464161559939384,
+          0.005590250017121434,
+          0.005745332920923829
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-isort-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-isort-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

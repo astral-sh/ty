@@ -1,0 +1,176 @@
+{
+  "benchmarks": [
+    {
+      "group": "rich",
+      "name": "test_fetch_diagnostics[updated-rich-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-rich-ty]",
+      "params": {
+        "project_setup": [
+          "rich",
+          "https://github.com/Textualize/rich",
+          "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+          [
+            "pygments>=2.13,<3",
+            "markdown-it-py>=2.2",
+            "ipywidgets>=7.5.1,<9",
+            "ipython",
+            "attrs>=21.4",
+            "typing-extensions>=4,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "rich"
+          ],
+          [],
+          [
+            "rich/color.py",
+            [
+              "rich/style.py"
+            ],
+            "def get_ansi_codes(self, foreground: bool = True) -> Tuple[str, ...]:",
+            "def get_ansi_codes(self, foreground: bool = True) -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b4b41a0>]"
+      },
+      "param": "updated-rich-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.03151550004258752,
+        "max": 0.033032207982614636,
+        "mean": 0.031826641573570666,
+        "stddev": 0.0004527756784959662,
+        "rounds": 10,
+        "median": 0.03167562489397824,
+        "iqr": 0.0001171668991446495,
+        "q1": 0.03162074997089803,
+        "q3": 0.03173791687004268,
+        "iqr_outliers": 2,
+        "stddev_outliers": 1,
+        "outliers": "1;2",
+        "ld15iqr": 0.03151550004258752,
+        "hd15iqr": 0.03210295899771154,
+        "ops": 31.420217483154595,
+        "total": 0.3182664157357067,
+        "data": [
+          0.031669249990954995,
+          0.033032207982614636,
+          0.03210295899771154,
+          0.03173791687004268,
+          0.03154404112137854,
+          0.03151550004258752,
+          0.031692540971562266,
+          0.031677624909207225,
+          0.03162074997089803,
+          0.03167362487874925
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "rich",
+      "name": "test_incremental_edit[updated-rich-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-rich-ty]",
+      "params": {
+        "project_setup": [
+          "rich",
+          "https://github.com/Textualize/rich",
+          "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+          [
+            "pygments>=2.13,<3",
+            "markdown-it-py>=2.2",
+            "ipywidgets>=7.5.1,<9",
+            "ipython",
+            "attrs>=21.4",
+            "typing-extensions>=4,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "rich"
+          ],
+          [],
+          [
+            "rich/color.py",
+            [
+              "rich/style.py"
+            ],
+            "def get_ansi_codes(self, foreground: bool = True) -> Tuple[str, ...]:",
+            "def get_ansi_codes(self, foreground: bool = True) -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b4b41a0>]"
+      },
+      "param": "updated-rich-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.004263249924406409,
+        "max": 0.0046212091110646725,
+        "mean": 0.004402191797271371,
+        "stddev": 0.00010146515516508409,
+        "rounds": 10,
+        "median": 0.00436379190068692,
+        "iqr": 9.929202497005463e-05,
+        "q1": 0.004347708076238632,
+        "q3": 0.004447000101208687,
+        "iqr_outliers": 1,
+        "stddev_outliers": 2,
+        "outliers": "2;1",
+        "ld15iqr": 0.004263249924406409,
+        "hd15iqr": 0.0046212091110646725,
+        "ops": 227.15957097095003,
+        "total": 0.04402191797271371,
+        "data": [
+          0.0046212091110646725,
+          0.004330333089455962,
+          0.004447000101208687,
+          0.0043650418519973755,
+          0.004430459113791585,
+          0.004355624783784151,
+          0.004347708076238632,
+          0.004362541949376464,
+          0.0044987499713897705,
+          0.004263249924406409
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-rich-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-rich-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

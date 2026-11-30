@@ -1,0 +1,178 @@
+{
+  "benchmarks": [
+    {
+      "group": "openai",
+      "name": "test_fetch_diagnostics[updated-openai-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-openai-ty]",
+      "params": {
+        "project_setup": [
+          "openai",
+          "https://github.com/openai/openai-python",
+          "f6e8480f9a5b2a4d02b17a1da54a1e57964bc312",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "src/openai"
+          ],
+          [
+            "src/openai/_vendor/**"
+          ],
+          [
+            "src/openai/_compat.py",
+            [
+              "src/openai/_models.py"
+            ],
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> dict[str, FieldInfo]:",
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x107b141a0>]"
+      },
+      "param": "updated-openai-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.05211783293634653,
+        "max": 0.053052958101034164,
+        "mean": 0.0526206832844764,
+        "stddev": 0.0002374360600597279,
+        "rounds": 10,
+        "median": 0.052645062445662916,
+        "iqr": 0.00018574995920062065,
+        "q1": 0.05252250004559755,
+        "q3": 0.052708250004798174,
+        "iqr_outliers": 2,
+        "stddev_outliers": 2,
+        "outliers": "2;2",
+        "ld15iqr": 0.05249658296816051,
+        "hd15iqr": 0.053052958101034164,
+        "ops": 19.00393414874203,
+        "total": 0.526206832844764,
+        "data": [
+          0.05254891701042652,
+          0.052708250004798174,
+          0.052650957833975554,
+          0.05249658296816051,
+          0.053052958101034164,
+          0.05269958381541073,
+          0.052770083071663976,
+          0.05211783293634653,
+          0.05252250004559755,
+          0.05263916705735028
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "openai",
+      "name": "test_incremental_edit[updated-openai-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-openai-ty]",
+      "params": {
+        "project_setup": [
+          "openai",
+          "https://github.com/openai/openai-python",
+          "f6e8480f9a5b2a4d02b17a1da54a1e57964bc312",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "src/openai"
+          ],
+          [
+            "src/openai/_vendor/**"
+          ],
+          [
+            "src/openai/_compat.py",
+            [
+              "src/openai/_models.py"
+            ],
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> dict[str, FieldInfo]:",
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x107b141a0>]"
+      },
+      "param": "updated-openai-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.003542250022292137,
+        "max": 0.0038020408246666193,
+        "mean": 0.0036775914719328283,
+        "stddev": 9.197130583547456e-05,
+        "rounds": 10,
+        "median": 0.003691229037940502,
+        "iqr": 0.0001722509041428566,
+        "q1": 0.0035998329985886812,
+        "q3": 0.003772083902731538,
+        "iqr_outliers": 0,
+        "stddev_outliers": 5,
+        "outliers": "5;0",
+        "ld15iqr": 0.003542250022292137,
+        "hd15iqr": 0.0038020408246666193,
+        "ops": 271.91709781576986,
+        "total": 0.036775914719328284,
+        "data": [
+          0.003542250022292137,
+          0.0035998329985886812,
+          0.003705916926264763,
+          0.0037827908527106047,
+          0.003705499926581979,
+          0.003772083902731538,
+          0.0038020408246666193,
+          0.0036144580226391554,
+          0.0035740830935537815,
+          0.0036769581492990255
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-openai-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-openai-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

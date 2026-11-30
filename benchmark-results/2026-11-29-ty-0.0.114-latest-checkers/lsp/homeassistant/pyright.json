@@ -1,0 +1,176 @@
+{
+  "benchmarks": [
+    {
+      "group": "homeassistant",
+      "name": "test_fetch_diagnostics[updated-homeassistant-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-homeassistant-pyright]",
+      "params": {
+        "project_setup": [
+          "homeassistant",
+          "https://github.com/home-assistant/core.git",
+          "c19ae285ede74cd64c3045a3a4aa43290c224f1b",
+          [
+            "-r",
+            "requirements_all.txt",
+            "-r",
+            "requirements_test.txt",
+            "--excludes",
+            "/private/tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark/src/benchmark/homeassistant-excludes.txt"
+          ],
+          "3.14",
+          null,
+          [
+            "homeassistant"
+          ],
+          [],
+          [
+            "homeassistant/core.py",
+            [
+              "homeassistant/helpers/event.py"
+            ],
+            "type CALLBACK_TYPE = Callable[[], None]",
+            "type CALLBACK_TYPE = Callable[[str], None]"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x10b6901a0>]"
+      },
+      "param": "updated-homeassistant-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 1.879627333022654,
+        "max": 1.926892040995881,
+        "mean": 1.9011551082832738,
+        "stddev": 0.014520126674540945,
+        "rounds": 10,
+        "median": 1.9004182710777968,
+        "iqr": 0.020978458924219012,
+        "q1": 1.8902578330598772,
+        "q3": 1.9112362919840962,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 1.879627333022654,
+        "hd15iqr": 1.926892040995881,
+        "ops": 0.5259960092908943,
+        "total": 19.01155108283274,
+        "data": [
+          1.8991642920300364,
+          1.9112362919840962,
+          1.8902578330598772,
+          1.8908214999828488,
+          1.9067944998387247,
+          1.926892040995881,
+          1.9016722501255572,
+          1.9167661669198424,
+          1.888318874873221,
+          1.879627333022654
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "homeassistant",
+      "name": "test_incremental_edit[updated-homeassistant-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-homeassistant-pyright]",
+      "params": {
+        "project_setup": [
+          "homeassistant",
+          "https://github.com/home-assistant/core.git",
+          "c19ae285ede74cd64c3045a3a4aa43290c224f1b",
+          [
+            "-r",
+            "requirements_all.txt",
+            "-r",
+            "requirements_test.txt",
+            "--excludes",
+            "/private/tmp/ty-benchmark-0.0.113-replay-ruff/scripts/ty_benchmark/src/benchmark/homeassistant-excludes.txt"
+          ],
+          "3.14",
+          null,
+          [
+            "homeassistant"
+          ],
+          [],
+          [
+            "homeassistant/core.py",
+            [
+              "homeassistant/helpers/event.py"
+            ],
+            "type CALLBACK_TYPE = Callable[[], None]",
+            "type CALLBACK_TYPE = Callable[[str], None]"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x10b6901a0>]"
+      },
+      "param": "updated-homeassistant-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.5674341670237482,
+        "max": 0.584759792080149,
+        "mean": 0.5749478334095329,
+        "stddev": 0.004880462704613465,
+        "rounds": 10,
+        "median": 0.5744593126000836,
+        "iqr": 0.005756832892075181,
+        "q1": 0.5718573329504579,
+        "q3": 0.5776141658425331,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.5674341670237482,
+        "hd15iqr": 0.584759792080149,
+        "ops": 1.7392882308466833,
+        "total": 5.749478334095329,
+        "data": [
+          0.5760188330896199,
+          0.5768153748940676,
+          0.5786817080806941,
+          0.5728997921105474,
+          0.5674341670237482,
+          0.5724380840547383,
+          0.584759792080149,
+          0.5718573329504579,
+          0.5776141658425331,
+          0.5709590839687735
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-homeassistant-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-homeassistant-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

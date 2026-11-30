@@ -1,0 +1,8 @@
+[src]
+include = ["sympy"]
+exclude = ["sympy/**/tests/**", "sympy/**/benchmarks/**", "sympy/parsing/autolev/test-examples/**"]
+
+[environment]
+python-version = "3.11"
+python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/sympy/venv"
+extra-paths = []

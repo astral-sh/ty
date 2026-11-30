@@ -1,0 +1,176 @@
+{
+  "benchmarks": [
+    {
+      "group": "rich",
+      "name": "test_fetch_diagnostics[updated-rich-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-rich-pyright]",
+      "params": {
+        "project_setup": [
+          "rich",
+          "https://github.com/Textualize/rich",
+          "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+          [
+            "pygments>=2.13,<3",
+            "markdown-it-py>=2.2",
+            "ipywidgets>=7.5.1,<9",
+            "ipython",
+            "attrs>=21.4",
+            "typing-extensions>=4,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "rich"
+          ],
+          [],
+          [
+            "rich/color.py",
+            [
+              "rich/style.py"
+            ],
+            "def get_ansi_codes(self, foreground: bool = True) -> Tuple[str, ...]:",
+            "def get_ansi_codes(self, foreground: bool = True) -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x1078681a0>]"
+      },
+      "param": "updated-rich-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.309131084010005,
+        "max": 0.3174539159517735,
+        "mean": 0.3115068291546777,
+        "stddev": 0.0029619622195785457,
+        "rounds": 10,
+        "median": 0.30994487495627254,
+        "iqr": 0.0024119578301906586,
+        "q1": 0.30986812501214445,
+        "q3": 0.3122800828423351,
+        "iqr_outliers": 2,
+        "stddev_outliers": 2,
+        "outliers": "2;2",
+        "ld15iqr": 0.309131084010005,
+        "hd15iqr": 0.31627687509171665,
+        "ops": 3.210202494480316,
+        "total": 3.115068291546777,
+        "data": [
+          0.3095713339280337,
+          0.30986812501214445,
+          0.31627687509171665,
+          0.309131084010005,
+          0.3122800828423351,
+          0.3174539159517735,
+          0.3107253748457879,
+          0.3098717499524355,
+          0.3099266248755157,
+          0.3099631250370294
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "rich",
+      "name": "test_incremental_edit[updated-rich-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-rich-pyright]",
+      "params": {
+        "project_setup": [
+          "rich",
+          "https://github.com/Textualize/rich",
+          "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+          [
+            "pygments>=2.13,<3",
+            "markdown-it-py>=2.2",
+            "ipywidgets>=7.5.1,<9",
+            "ipython",
+            "attrs>=21.4",
+            "typing-extensions>=4,<5"
+          ],
+          "3.11",
+          null,
+          [
+            "rich"
+          ],
+          [],
+          [
+            "rich/color.py",
+            [
+              "rich/style.py"
+            ],
+            "def get_ansi_codes(self, foreground: bool = True) -> Tuple[str, ...]:",
+            "def get_ansi_codes(self, foreground: bool = True) -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x1078681a0>]"
+      },
+      "param": "updated-rich-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.42882945807650685,
+        "max": 0.44680162495933473,
+        "mean": 0.4379478417802602,
+        "stddev": 0.006717110448998878,
+        "rounds": 10,
+        "median": 0.4364934168988839,
+        "iqr": 0.010527833132073283,
+        "q1": 0.4337058749515563,
+        "q3": 0.4442337080836296,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.42882945807650685,
+        "hd15iqr": 0.44680162495933473,
+        "ops": 2.2833769335064993,
+        "total": 4.379478417802602,
+        "data": [
+          0.4366378749255091,
+          0.4465689167845994,
+          0.4346231250092387,
+          0.42882945807650685,
+          0.44252420915290713,
+          0.4337058749515563,
+          0.43634895887225866,
+          0.4442337080836296,
+          0.4292046669870615,
+          0.44680162495933473
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-rich-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-rich-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

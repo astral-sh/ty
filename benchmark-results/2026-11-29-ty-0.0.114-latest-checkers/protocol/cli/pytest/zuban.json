@@ -1,0 +1,19 @@
+{
+  "actual_roots": 172,
+  "expected_roots": 172,
+  "paths_verified": false,
+  "command": [
+    "/private/tmp/ty-whole-suite-0.0.114-latest/tools/zuban-0.11.1/bin/zuban",
+    "check",
+    "--config-file",
+    "zuban-canonical-benchmark.toml",
+    "--no-pretty"
+  ],
+  "preflight_command": [
+    "/private/tmp/ty-whole-suite-0.0.114-latest/tools/zuban-0.11.1/bin/zuban",
+    "check",
+    "--config-file",
+    "zuban-canonical-benchmark.toml",
+    "--no-pretty"
+  ]
+}

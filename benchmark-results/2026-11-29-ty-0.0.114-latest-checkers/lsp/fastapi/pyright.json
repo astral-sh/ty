@@ -1,0 +1,172 @@
+{
+  "benchmarks": [
+    {
+      "group": "fastapi",
+      "name": "test_fetch_diagnostics[updated-fastapi-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-fastapi-pyright]",
+      "params": {
+        "project_setup": [
+          "fastapi",
+          "https://github.com/fastapi/fastapi",
+          "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "standard"
+          ],
+          "3.11",
+          null,
+          [
+            "fastapi"
+          ],
+          [],
+          [
+            "fastapi/utils.py",
+            [
+              "fastapi/routing.py"
+            ],
+            "def generate_unique_id(route: \"APIRoute\") -> str:",
+            "def generate_unique_id(route: \"APIRoute\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x1070641a0>]"
+      },
+      "param": "updated-fastapi-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.45865320786833763,
+        "max": 0.46743504190817475,
+        "mean": 0.46250645429827275,
+        "stddev": 0.002440683572579929,
+        "rounds": 10,
+        "median": 0.4624731669900939,
+        "iqr": 0.002497832989320159,
+        "q1": 0.4612651669885963,
+        "q3": 0.4637629999779165,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.45865320786833763,
+        "hd15iqr": 0.46743504190817475,
+        "ops": 2.1621319890924053,
+        "total": 4.625064542982727,
+        "data": [
+          0.46743504190817475,
+          0.4625244168564677,
+          0.46353225014172494,
+          0.45865320786833763,
+          0.4612651669885963,
+          0.4637629999779165,
+          0.46160920802503824,
+          0.459829542087391,
+          0.46242191712372005,
+          0.4640307920053601
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "fastapi",
+      "name": "test_incremental_edit[updated-fastapi-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-fastapi-pyright]",
+      "params": {
+        "project_setup": [
+          "fastapi",
+          "https://github.com/fastapi/fastapi",
+          "7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "standard"
+          ],
+          "3.11",
+          null,
+          [
+            "fastapi"
+          ],
+          [],
+          [
+            "fastapi/utils.py",
+            [
+              "fastapi/routing.py"
+            ],
+            "def generate_unique_id(route: \"APIRoute\") -> str:",
+            "def generate_unique_id(route: \"APIRoute\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x1070641a0>]"
+      },
+      "param": "updated-fastapi-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.608238082844764,
+        "max": 0.6209877498913556,
+        "mean": 0.6161882706917823,
+        "stddev": 0.005050387114827524,
+        "rounds": 10,
+        "median": 0.6182994790142402,
+        "iqr": 0.007776708109304309,
+        "q1": 0.612656292039901,
+        "q3": 0.6204330001492053,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.608238082844764,
+        "hd15iqr": 0.6209877498913556,
+        "ops": 1.6228806154932485,
+        "total": 6.161882706917822,
+        "data": [
+          0.6209877498913556,
+          0.6204330001492053,
+          0.6083016251213849,
+          0.6209400829393417,
+          0.6197188328951597,
+          0.6140080830082297,
+          0.6173214160371572,
+          0.6192775419913232,
+          0.612656292039901,
+          0.608238082844764
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-fastapi-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-fastapi-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

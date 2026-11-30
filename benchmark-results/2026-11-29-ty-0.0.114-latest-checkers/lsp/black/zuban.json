@@ -1,0 +1,184 @@
+{
+  "benchmarks": [
+    {
+      "group": "black",
+      "name": "test_fetch_diagnostics[updated-black-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-black-zuban]",
+      "params": {
+        "project_setup": [
+          "black",
+          "https://github.com/psf/black",
+          "55996d1fb8342725c8a19b6023cd9439c3c1d6f7",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "colorama",
+            "--extra",
+            "uvloop",
+            "--extra",
+            "d"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/black/nodes.py",
+            [
+              "src/black/linegen.py"
+            ],
+            "LN = Union[Leaf, Node]",
+            "LN = Union[Leaf, Node, int]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b7b81a0>]"
+      },
+      "param": "updated-black-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.06802095822058618,
+        "max": 0.0722957500256598,
+        "mean": 0.07028853320516645,
+        "stddev": 0.0013871138533359867,
+        "rounds": 10,
+        "median": 0.0700758749153465,
+        "iqr": 0.0014979159459471703,
+        "q1": 0.06990225007757545,
+        "q3": 0.07140016602352262,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.06802095822058618,
+        "hd15iqr": 0.0722957500256598,
+        "ops": 14.227071677268924,
+        "total": 0.7028853320516646,
+        "data": [
+          0.06837604194879532,
+          0.06802095822058618,
+          0.07194108283147216,
+          0.07140016602352262,
+          0.0707561660092324,
+          0.0722957500256598,
+          0.07004312495701015,
+          0.07004116708412766,
+          0.07010862487368286,
+          0.06990225007757545
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "black",
+      "name": "test_incremental_edit[updated-black-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-black-zuban]",
+      "params": {
+        "project_setup": [
+          "black",
+          "https://github.com/psf/black",
+          "55996d1fb8342725c8a19b6023cd9439c3c1d6f7",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "colorama",
+            "--extra",
+            "uvloop",
+            "--extra",
+            "d"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/black/nodes.py",
+            [
+              "src/black/linegen.py"
+            ],
+            "LN = Union[Leaf, Node]",
+            "LN = Union[Leaf, Node, int]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b7b81a0>]"
+      },
+      "param": "updated-black-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.018080292036756873,
+        "max": 0.018531583016738296,
+        "mean": 0.018303995789028703,
+        "stddev": 0.0001780951482416985,
+        "rounds": 10,
+        "median": 0.018317979061976075,
+        "iqr": 0.0003700407687574625,
+        "q1": 0.018102917121723294,
+        "q3": 0.018472957890480757,
+        "iqr_outliers": 0,
+        "stddev_outliers": 5,
+        "outliers": "5;0",
+        "ld15iqr": 0.018080292036756873,
+        "hd15iqr": 0.018531583016738296,
+        "ops": 54.63287970156732,
+        "total": 0.18303995789028704,
+        "data": [
+          0.018531583016738296,
+          0.01824433309957385,
+          0.018472957890480757,
+          0.01848474983125925,
+          0.018080292036756873,
+          0.018203624989837408,
+          0.018102917121723294,
+          0.0183916250243783,
+          0.018094457918778062,
+          0.01843341696076095
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-black-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-black-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

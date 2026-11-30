@@ -1,0 +1,184 @@
+{
+  "benchmarks": [
+    {
+      "group": "black",
+      "name": "test_fetch_diagnostics[updated-black-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-black-pyrefly]",
+      "params": {
+        "project_setup": [
+          "black",
+          "https://github.com/psf/black",
+          "55996d1fb8342725c8a19b6023cd9439c3c1d6f7",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "colorama",
+            "--extra",
+            "uvloop",
+            "--extra",
+            "d"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/black/nodes.py",
+            [
+              "src/black/linegen.py"
+            ],
+            "LN = Union[Leaf, Node]",
+            "LN = Union[Leaf, Node, int]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1091541a0>]"
+      },
+      "param": "updated-black-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.1366976669523865,
+        "max": 0.1400399578269571,
+        "mean": 0.13795788339339196,
+        "stddev": 0.0010213707567047858,
+        "rounds": 10,
+        "median": 0.1378436250379309,
+        "iqr": 0.0014432501047849655,
+        "q1": 0.13726249989122152,
+        "q3": 0.1387057499960065,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.1366976669523865,
+        "hd15iqr": 0.1400399578269571,
+        "ops": 7.248589028786875,
+        "total": 1.3795788339339197,
+        "data": [
+          0.1387110420037061,
+          0.1400399578269571,
+          0.13726249989122152,
+          0.1387057499960065,
+          0.13807324995286763,
+          0.13761400012299418,
+          0.1366976669523865,
+          0.1374077091459185,
+          0.13826183299534023,
+          0.13680512504652143
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "black",
+      "name": "test_incremental_edit[updated-black-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-black-pyrefly]",
+      "params": {
+        "project_setup": [
+          "black",
+          "https://github.com/psf/black",
+          "55996d1fb8342725c8a19b6023cd9439c3c1d6f7",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "colorama",
+            "--extra",
+            "uvloop",
+            "--extra",
+            "d"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/black/nodes.py",
+            [
+              "src/black/linegen.py"
+            ],
+            "LN = Union[Leaf, Node]",
+            "LN = Union[Leaf, Node, int]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1091541a0>]"
+      },
+      "param": "updated-black-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.0855619590729475,
+        "max": 0.08644037484191358,
+        "mean": 0.08594459171872586,
+        "stddev": 0.0003300482170241524,
+        "rounds": 10,
+        "median": 0.0858721670228988,
+        "iqr": 0.0006078742444515228,
+        "q1": 0.08566020894795656,
+        "q3": 0.08626808319240808,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.0855619590729475,
+        "hd15iqr": 0.08644037484191358,
+        "ops": 11.635403461717965,
+        "total": 0.8594459171872586,
+        "data": [
+          0.08584662503562868,
+          0.08644037484191358,
+          0.08626808319240808,
+          0.08589770901016891,
+          0.08566020894795656,
+          0.0855619590729475,
+          0.08629679097793996,
+          0.08570916601456702,
+          0.08620162517763674,
+          0.08556337491609156
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-black-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-black-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

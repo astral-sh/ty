@@ -1,0 +1,182 @@
+{
+  "benchmarks": [
+    {
+      "group": "prefect",
+      "name": "test_fetch_diagnostics[updated-prefect-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-prefect-pyrefly]",
+      "params": {
+        "project_setup": [
+          "prefect",
+          "https://github.com/PrefectHQ/prefect.git",
+          "a9452ac21852755311913cb27887b083b5007c03",
+          [
+            "-r",
+            "pyproject.toml",
+            "--group",
+            "dev"
+          ],
+          "3.11",
+          null,
+          [
+            "src/prefect/server/models",
+            "src/prefect/concurrency",
+            "src/prefect/events",
+            "src/prefect/input"
+          ],
+          [],
+          [
+            "src/prefect/server/models/events.py",
+            [
+              "src/prefect/server/models/deployments.py"
+            ],
+            "async def deployment_status_event(\n    session: AsyncSession,\n    deployment_id: UUID,\n    status: DeploymentStatus,\n    occurred: DateTime,\n) -> Event:",
+            "async def deployment_status_event(\n    session: AsyncSession,\n    deployment_id: UUID,\n    status: DeploymentStatus,\n    occurred: DateTime,\n) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1098681a0>]"
+      },
+      "param": "updated-prefect-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.41931841685436666,
+        "max": 0.4240007500629872,
+        "mean": 0.4215992458397523,
+        "stddev": 0.0014930642257304763,
+        "rounds": 10,
+        "median": 0.42165831255260855,
+        "iqr": 0.002272083191201091,
+        "q1": 0.42003787495195866,
+        "q3": 0.42230995814315975,
+        "iqr_outliers": 0,
+        "stddev_outliers": 5,
+        "outliers": "5;0",
+        "ld15iqr": 0.41931841685436666,
+        "hd15iqr": 0.4240007500629872,
+        "ops": 2.3719207514429352,
+        "total": 4.215992458397523,
+        "data": [
+          0.42002045805566013,
+          0.4240007500629872,
+          0.4214900420047343,
+          0.41931841685436666,
+          0.42220399994403124,
+          0.4218265831004828,
+          0.42338500008918345,
+          0.4213993751909584,
+          0.42003787495195866,
+          0.42230995814315975
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "prefect",
+      "name": "test_incremental_edit[updated-prefect-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-prefect-pyrefly]",
+      "params": {
+        "project_setup": [
+          "prefect",
+          "https://github.com/PrefectHQ/prefect.git",
+          "a9452ac21852755311913cb27887b083b5007c03",
+          [
+            "-r",
+            "pyproject.toml",
+            "--group",
+            "dev"
+          ],
+          "3.11",
+          null,
+          [
+            "src/prefect/server/models",
+            "src/prefect/concurrency",
+            "src/prefect/events",
+            "src/prefect/input"
+          ],
+          [],
+          [
+            "src/prefect/server/models/events.py",
+            [
+              "src/prefect/server/models/deployments.py"
+            ],
+            "async def deployment_status_event(\n    session: AsyncSession,\n    deployment_id: UUID,\n    status: DeploymentStatus,\n    occurred: DateTime,\n) -> Event:",
+            "async def deployment_status_event(\n    session: AsyncSession,\n    deployment_id: UUID,\n    status: DeploymentStatus,\n    occurred: DateTime,\n) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1098681a0>]"
+      },
+      "param": "updated-prefect-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.05086437496356666,
+        "max": 0.05772945820353925,
+        "mean": 0.05417340830899775,
+        "stddev": 0.002866980375040593,
+        "rounds": 10,
+        "median": 0.054858583374880254,
+        "iqr": 0.005530541995540261,
+        "q1": 0.05110620800405741,
+        "q3": 0.05663674999959767,
+        "iqr_outliers": 0,
+        "stddev_outliers": 5,
+        "outliers": "5;0",
+        "ld15iqr": 0.05086437496356666,
+        "hd15iqr": 0.05772945820353925,
+        "ops": 18.45924100429746,
+        "total": 0.5417340830899775,
+        "data": [
+          0.05086437496356666,
+          0.05135383293963969,
+          0.05559037486091256,
+          0.050865417113527656,
+          0.05412679188884795,
+          0.05663674999959767,
+          0.05110620800405741,
+          0.056050125043839216,
+          0.057410750072449446,
+          0.05772945820353925
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-prefect-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-prefect-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

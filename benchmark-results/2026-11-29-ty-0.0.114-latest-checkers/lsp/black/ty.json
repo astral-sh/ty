@@ -1,0 +1,184 @@
+{
+  "benchmarks": [
+    {
+      "group": "black",
+      "name": "test_fetch_diagnostics[updated-black-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-black-ty]",
+      "params": {
+        "project_setup": [
+          "black",
+          "https://github.com/psf/black",
+          "55996d1fb8342725c8a19b6023cd9439c3c1d6f7",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "colorama",
+            "--extra",
+            "uvloop",
+            "--extra",
+            "d"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/black/nodes.py",
+            [
+              "src/black/linegen.py"
+            ],
+            "LN = Union[Leaf, Node]",
+            "LN = Union[Leaf, Node, int]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b0581a0>]"
+      },
+      "param": "updated-black-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.04557141591794789,
+        "max": 0.04841104103252292,
+        "mean": 0.04622529142070562,
+        "stddev": 0.0009029945284358056,
+        "rounds": 10,
+        "median": 0.045786270522512496,
+        "iqr": 0.0006442079320549965,
+        "q1": 0.045670249965041876,
+        "q3": 0.04631445789709687,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.04557141591794789,
+        "hd15iqr": 0.04841104103252292,
+        "ops": 21.633178921443676,
+        "total": 0.46225291420705616,
+        "data": [
+          0.04575412510894239,
+          0.04631445789709687,
+          0.04578087502159178,
+          0.04579166602343321,
+          0.04841104103252292,
+          0.04557520803064108,
+          0.04711137502454221,
+          0.04557141591794789,
+          0.045670249965041876,
+          0.04627250018529594
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "black",
+      "name": "test_incremental_edit[updated-black-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-black-ty]",
+      "params": {
+        "project_setup": [
+          "black",
+          "https://github.com/psf/black",
+          "55996d1fb8342725c8a19b6023cd9439c3c1d6f7",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "colorama",
+            "--extra",
+            "uvloop",
+            "--extra",
+            "d"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/black/nodes.py",
+            [
+              "src/black/linegen.py"
+            ],
+            "LN = Union[Leaf, Node]",
+            "LN = Union[Leaf, Node, int]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b0581a0>]"
+      },
+      "param": "updated-black-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.010700499871745706,
+        "max": 0.011135999811813235,
+        "mean": 0.01085728737525642,
+        "stddev": 0.00013414906298123654,
+        "rounds": 10,
+        "median": 0.01083827088586986,
+        "iqr": 0.00016066711395978928,
+        "q1": 0.010744625004008412,
+        "q3": 0.010905292117968202,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.010700499871745706,
+        "hd15iqr": 0.011135999811813235,
+        "ops": 92.10403717221152,
+        "total": 0.10857287375256419,
+        "data": [
+          0.010905292117968202,
+          0.01080499985255301,
+          0.010740665951743722,
+          0.010890207951888442,
+          0.010744625004008412,
+          0.010700499871745706,
+          0.011135999811813235,
+          0.010871541919186711,
+          0.011001333128660917,
+          0.010777708142995834
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-black-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-black-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

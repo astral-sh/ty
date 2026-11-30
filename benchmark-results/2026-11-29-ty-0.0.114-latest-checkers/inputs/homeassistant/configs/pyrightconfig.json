@@ -1,0 +1,1 @@
+{"exclude": ["homeassistant/util/event_type.py", "homeassistant/util/hass_dict.py", "homeassistant/util/signal_type.py"], "venv": "venv", "venvPath": "/private/tmp/ty-whole-suite-0.0.113/checkouts/cli/homeassistant", "pythonVersion": "3.14", "extraPaths": []}

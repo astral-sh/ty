@@ -1,0 +1,176 @@
+{
+  "benchmarks": [
+    {
+      "group": "jinja",
+      "name": "test_fetch_diagnostics[updated-jinja-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-jinja-ty]",
+      "params": {
+        "project_setup": [
+          "jinja",
+          "https://github.com/pallets/jinja",
+          "5ef70112a1ff19c05324ff889dd30405b1002044",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/jinja2/nodes.py",
+            [
+              "src/jinja2/compiler.py",
+              "src/jinja2/idtracking.py",
+              "src/jinja2/visitor.py"
+            ],
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[\"Node\"]",
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[str]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x106d941a0>]"
+      },
+      "param": "updated-jinja-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.03191995806992054,
+        "max": 0.032303084153681993,
+        "mean": 0.03214539180044085,
+        "stddev": 0.00010747096722187129,
+        "rounds": 10,
+        "median": 0.03213299997150898,
+        "iqr": 0.00012250011786818504,
+        "q1": 0.03210216690786183,
+        "q3": 0.032224667025730014,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.03191995806992054,
+        "hd15iqr": 0.032303084153681993,
+        "ops": 31.108658006348698,
+        "total": 0.3214539180044085,
+        "data": [
+          0.0321327920537442,
+          0.032303084153681993,
+          0.03207066701725125,
+          0.03212837502360344,
+          0.032224667025730014,
+          0.032257874961942434,
+          0.03213320788927376,
+          0.03191995806992054,
+          0.032181124901399016,
+          0.03210216690786183
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "jinja",
+      "name": "test_incremental_edit[updated-jinja-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-jinja-ty]",
+      "params": {
+        "project_setup": [
+          "jinja",
+          "https://github.com/pallets/jinja",
+          "5ef70112a1ff19c05324ff889dd30405b1002044",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/jinja2/nodes.py",
+            [
+              "src/jinja2/compiler.py",
+              "src/jinja2/idtracking.py",
+              "src/jinja2/visitor.py"
+            ],
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[\"Node\"]",
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[str]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x106d941a0>]"
+      },
+      "param": "updated-jinja-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.007537666941061616,
+        "max": 0.007827749941498041,
+        "mean": 0.007664620899595321,
+        "stddev": 8.943355552340676e-05,
+        "rounds": 10,
+        "median": 0.007649666513316333,
+        "iqr": 0.0001130418386310339,
+        "q1": 0.007607500068843365,
+        "q3": 0.007720541907474399,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.007537666941061616,
+        "hd15iqr": 0.007827749941498041,
+        "ops": 130.46959700939655,
+        "total": 0.0766462089959532,
+        "data": [
+          0.007665249984711409,
+          0.00771158398129046,
+          0.007720541907474399,
+          0.007629500003531575,
+          0.007537666941061616,
+          0.007827749941498041,
+          0.007751957979053259,
+          0.007607500068843365,
+          0.007634083041921258,
+          0.0075603751465678215
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-jinja-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-jinja-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

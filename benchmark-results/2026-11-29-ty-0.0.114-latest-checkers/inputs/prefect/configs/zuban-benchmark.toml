@@ -1,0 +1,10 @@
+[tool.zuban]
+mode = "mypy"
+python_version = "3.11"
+python_executable = "/private/tmp/ty-whole-suite-0.0.113/checkouts/cli/prefect/venv/bin/python"
+mypy_path = ["/private/tmp/ty-whole-suite-0.0.113/checkouts/cli/prefect/src"]
+files = ["src/prefect/server/models", "src/prefect/concurrency", "src/prefect/events", "src/prefect/input"]
+exclude = []
+exclude_gitignore = false
+check_untyped_defs = true
+untyped_function_return_mode = "any"

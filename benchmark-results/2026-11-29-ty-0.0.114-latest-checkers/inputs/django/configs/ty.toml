@@ -1,0 +1,8 @@
+[src]
+include = ["django"]
+exclude = []
+
+[environment]
+python-version = "3.12"
+python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/cli/django/venv"
+extra-paths = []

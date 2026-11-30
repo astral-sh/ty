@@ -1,0 +1,36 @@
+{
+  "server_starts": 24,
+  "initializations": 24,
+  "documents_opened": 48,
+  "pull_diagnostics": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "pytest_exitstatus": 0,
+  "documents": [
+    "src/black/nodes.py",
+    "src/black/linegen.py"
+  ]
+}

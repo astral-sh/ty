@@ -1,0 +1,6 @@
+project-includes = ["numpy"]
+project-excludes = ["numpy/tests/**", "numpy/**/tests/**"]
+python-interpreter-path = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/numpy/venv/bin/python"
+python-version = "3.12"
+site-package-path = ["/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/numpy/venv"]
+untyped-def-behavior = "check-and-infer-return-any"

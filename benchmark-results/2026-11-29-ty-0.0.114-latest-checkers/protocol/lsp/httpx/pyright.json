@@ -1,0 +1,36 @@
+{
+  "server_starts": 24,
+  "initializations": 24,
+  "documents_opened": 48,
+  "pull_diagnostics": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "pytest_exitstatus": 0,
+  "documents": [
+    "httpx/_urls.py",
+    "httpx/_client.py"
+  ]
+}

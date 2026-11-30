@@ -1,0 +1,180 @@
+{
+  "benchmarks": [
+    {
+      "group": "sqlalchemy",
+      "name": "test_fetch_diagnostics[updated-sqlalchemy-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-sqlalchemy-ty]",
+      "params": {
+        "project_setup": [
+          "sqlalchemy",
+          "https://github.com/sqlalchemy/sqlalchemy",
+          "10f4d1e2d706a7722ca78e79ce05b00333a7aa5b",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "asyncio",
+            "types-greenlet",
+            "pytest"
+          ],
+          "3.11",
+          null,
+          [
+            "lib/sqlalchemy"
+          ],
+          [],
+          [
+            "lib/sqlalchemy/util/_collections.py",
+            [
+              "lib/sqlalchemy/orm/mapper.py"
+            ],
+            "def to_list(x: Any, default: Optional[List[Any]] = None) -> List[Any]:",
+            "def to_list(x: Any, default: Optional[List[Any]] = None) -> int:"
+          ],
+          [
+            "lib"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b3f01a0>]"
+      },
+      "param": "updated-sqlalchemy-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.14683400001376867,
+        "max": 0.1483843750320375,
+        "mean": 0.14737265408039094,
+        "stddev": 0.00043876388734734485,
+        "rounds": 10,
+        "median": 0.14735618699342012,
+        "iqr": 0.00045333290472626686,
+        "q1": 0.14704291708767414,
+        "q3": 0.1474962499924004,
+        "iqr_outliers": 1,
+        "stddev_outliers": 2,
+        "outliers": "2;1",
+        "ld15iqr": 0.14683400001376867,
+        "hd15iqr": 0.1483843750320375,
+        "ops": 6.785519377662194,
+        "total": 1.4737265408039093,
+        "data": [
+          0.1474962499924004,
+          0.14731329097412527,
+          0.1472458748612553,
+          0.14766595792025328,
+          0.14704291708767414,
+          0.14683400001376867,
+          0.1483843750320375,
+          0.14739908301271498,
+          0.1469396250322461,
+          0.14740516687743366
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "sqlalchemy",
+      "name": "test_incremental_edit[updated-sqlalchemy-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-sqlalchemy-ty]",
+      "params": {
+        "project_setup": [
+          "sqlalchemy",
+          "https://github.com/sqlalchemy/sqlalchemy",
+          "10f4d1e2d706a7722ca78e79ce05b00333a7aa5b",
+          [
+            "-r",
+            "pyproject.toml",
+            "--extra",
+            "asyncio",
+            "types-greenlet",
+            "pytest"
+          ],
+          "3.11",
+          null,
+          [
+            "lib/sqlalchemy"
+          ],
+          [],
+          [
+            "lib/sqlalchemy/util/_collections.py",
+            [
+              "lib/sqlalchemy/orm/mapper.py"
+            ],
+            "def to_list(x: Any, default: Optional[List[Any]] = None) -> List[Any]:",
+            "def to_list(x: Any, default: Optional[List[Any]] = None) -> int:"
+          ],
+          [
+            "lib"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x10b3f01a0>]"
+      },
+      "param": "updated-sqlalchemy-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.008183625061064959,
+        "max": 0.008435999974608421,
+        "mean": 0.008256920776329935,
+        "stddev": 9.831124237268848e-05,
+        "rounds": 10,
+        "median": 0.008212646003812551,
+        "iqr": 7.325084879994392e-05,
+        "q1": 0.008189165964722633,
+        "q3": 0.008262416813522577,
+        "iqr_outliers": 2,
+        "stddev_outliers": 2,
+        "outliers": "2;2",
+        "ld15iqr": 0.008183625061064959,
+        "hd15iqr": 0.008433791808784008,
+        "ops": 121.11052377621135,
+        "total": 0.08256920776329935,
+        "data": [
+          0.008226583944633603,
+          0.008262416813522577,
+          0.008187290979549289,
+          0.008433791808784008,
+          0.0081987080629915,
+          0.008435999974608421,
+          0.008261500159278512,
+          0.008189165964722633,
+          0.008183625061064959,
+          0.008190124994143844
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-sqlalchemy-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-sqlalchemy-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

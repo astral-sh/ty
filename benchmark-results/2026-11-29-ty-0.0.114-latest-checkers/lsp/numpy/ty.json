@@ -1,0 +1,174 @@
+{
+  "benchmarks": [
+    {
+      "group": "numpy",
+      "name": "test_fetch_diagnostics[updated-numpy-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-numpy-ty]",
+      "params": {
+        "project_setup": [
+          "numpy",
+          "https://github.com/numpy/numpy",
+          "f9f1772ce010001208475f751d19253469788410",
+          [
+            "typing-extensions",
+            "packaging"
+          ],
+          "3.12",
+          null,
+          [
+            "numpy"
+          ],
+          [
+            "numpy/tests/**",
+            "numpy/**/tests/**"
+          ],
+          [
+            "numpy/_core/multiarray.pyi",
+            [
+              "numpy/_core/numeric.py"
+            ],
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> int: ...",
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> str: ..."
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x1091341a0>]"
+      },
+      "param": "updated-numpy-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.12661979207769036,
+        "max": 0.12720749992877245,
+        "mean": 0.12694863337092102,
+        "stddev": 0.00019436630636972,
+        "rounds": 10,
+        "median": 0.12695768743287772,
+        "iqr": 0.00032791774719953537,
+        "q1": 0.1267860410735011,
+        "q3": 0.12711395882070065,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.12661979207769036,
+        "hd15iqr": 0.12720749992877245,
+        "ops": 7.877201774029188,
+        "total": 1.2694863337092102,
+        "data": [
+          0.12696679099462926,
+          0.12702904199250042,
+          0.12673650006763637,
+          0.1267860410735011,
+          0.12694858387112617,
+          0.12718558288179338,
+          0.12689254200085998,
+          0.12720749992877245,
+          0.12661979207769036,
+          0.12711395882070065
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "numpy",
+      "name": "test_incremental_edit[updated-numpy-ty]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-numpy-ty]",
+      "params": {
+        "project_setup": [
+          "numpy",
+          "https://github.com/numpy/numpy",
+          "f9f1772ce010001208475f751d19253469788410",
+          [
+            "typing-extensions",
+            "packaging"
+          ],
+          "3.12",
+          null,
+          [
+            "numpy"
+          ],
+          [
+            "numpy/tests/**",
+            "numpy/**/tests/**"
+          ],
+          [
+            "numpy/_core/multiarray.pyi",
+            [
+              "numpy/_core/numeric.py"
+            ],
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> int: ...",
+            "def normalize_axis_index(axis: int, ndim: int, msg_prefix: str | None = None) -> str: ..."
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Ty object at 0x1091341a0>]"
+      },
+      "param": "updated-numpy-ty",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.014665040886029601,
+        "max": 0.015243333065882325,
+        "mean": 0.014950416632927954,
+        "stddev": 0.000174420611672012,
+        "rounds": 10,
+        "median": 0.014918667147867382,
+        "iqr": 0.00023183366283774376,
+        "q1": 0.01485558319836855,
+        "q3": 0.015087416861206293,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.014665040886029601,
+        "hd15iqr": 0.015243333065882325,
+        "ops": 66.8877680503915,
+        "total": 0.14950416632927954,
+        "data": [
+          0.014776083873584867,
+          0.015087416861206293,
+          0.014907959150150418,
+          0.015243333065882325,
+          0.015146124875172973,
+          0.014665040886029601,
+          0.015009208116680384,
+          0.014884041156619787,
+          0.014929375145584345,
+          0.01485558319836855
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-numpy-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-numpy-ty]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

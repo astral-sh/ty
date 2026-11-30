@@ -1,0 +1,178 @@
+{
+  "benchmarks": [
+    {
+      "group": "openai",
+      "name": "test_fetch_diagnostics[updated-openai-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-openai-pyrefly]",
+      "params": {
+        "project_setup": [
+          "openai",
+          "https://github.com/openai/openai-python",
+          "f6e8480f9a5b2a4d02b17a1da54a1e57964bc312",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "src/openai"
+          ],
+          [
+            "src/openai/_vendor/**"
+          ],
+          [
+            "src/openai/_compat.py",
+            [
+              "src/openai/_models.py"
+            ],
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> dict[str, FieldInfo]:",
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1097781a0>]"
+      },
+      "param": "updated-openai-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.1053658330347389,
+        "max": 0.12711200001649559,
+        "mean": 0.11301579172722995,
+        "stddev": 0.009311832148999485,
+        "rounds": 10,
+        "median": 0.10636133351363242,
+        "iqr": 0.016948417061939836,
+        "q1": 0.10570133291184902,
+        "q3": 0.12264974997378886,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.1053658330347389,
+        "hd15iqr": 0.12711200001649559,
+        "ops": 8.84832097105117,
+        "total": 1.1301579172722995,
+        "data": [
+          0.12314100004732609,
+          0.12264974997378886,
+          0.1053658330347389,
+          0.12195804202929139,
+          0.10564520908519626,
+          0.12711200001649559,
+          0.1058620831463486,
+          0.10597133403643966,
+          0.10675133299082518,
+          0.10570133291184902
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "openai",
+      "name": "test_incremental_edit[updated-openai-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-openai-pyrefly]",
+      "params": {
+        "project_setup": [
+          "openai",
+          "https://github.com/openai/openai-python",
+          "f6e8480f9a5b2a4d02b17a1da54a1e57964bc312",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "src/openai"
+          ],
+          [
+            "src/openai/_vendor/**"
+          ],
+          [
+            "src/openai/_compat.py",
+            [
+              "src/openai/_models.py"
+            ],
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> dict[str, FieldInfo]:",
+            "def get_model_fields(model: type[pydantic.BaseModel]) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1097781a0>]"
+      },
+      "param": "updated-openai-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.035908125108107924,
+        "max": 0.04620162514038384,
+        "mean": 0.04289755423087627,
+        "stddev": 0.003495536120165133,
+        "rounds": 10,
+        "median": 0.043598521035164595,
+        "iqr": 0.004694291157647967,
+        "q1": 0.041220708983018994,
+        "q3": 0.04591500014066696,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.035908125108107924,
+        "hd15iqr": 0.04620162514038384,
+        "ops": 23.31135231202138,
+        "total": 0.42897554230876267,
+        "data": [
+          0.04591500014066696,
+          0.04505775007419288,
+          0.04213929199613631,
+          0.04171670787036419,
+          0.04620162514038384,
+          0.035908125108107924,
+          0.03912858315743506,
+          0.041220708983018994,
+          0.046044624876230955,
+          0.045643124962225556
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-openai-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-openai-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "benchmarks": [
+    {
+      "group": "isort",
+      "name": "test_fetch_diagnostics[updated-isort-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-isort-pyrefly]",
+      "params": {
+        "project_setup": [
+          "isort",
+          "https://github.com/pycqa/isort",
+          "a514c71ed86c2216d0040c7d60e302ed76a4f7ab",
+          [
+            "types-colorama",
+            "colorama"
+          ],
+          "3.11",
+          null,
+          [
+            "isort"
+          ],
+          [],
+          [
+            "isort/settings.py",
+            [
+              "isort/files.py"
+            ],
+            "def is_skipped(self, file_path: Path) -> bool:",
+            "def is_skipped(self, file_path: str) -> bool:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x108ff01a0>]"
+      },
+      "param": "updated-isort-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.09645295818336308,
+        "max": 0.11111179203726351,
+        "mean": 0.10005229581147432,
+        "stddev": 0.0054907613935636325,
+        "rounds": 10,
+        "median": 0.09741783293429762,
+        "iqr": 0.0025949589908123016,
+        "q1": 0.09694854100234807,
+        "q3": 0.09954349999316037,
+        "iqr_outliers": 2,
+        "stddev_outliers": 2,
+        "outliers": "2;2",
+        "ld15iqr": 0.09645295818336308,
+        "hd15iqr": 0.1095275420229882,
+        "ops": 9.994773152275,
+        "total": 1.0005229581147432,
+        "data": [
+          0.11111179203726351,
+          0.1095275420229882,
+          0.09710216708481312,
+          0.09752941597253084,
+          0.09811791684478521,
+          0.09954349999316037,
+          0.09688287507742643,
+          0.09694854100234807,
+          0.09645295818336308,
+          0.0973062498960644
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "isort",
+      "name": "test_incremental_edit[updated-isort-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-isort-pyrefly]",
+      "params": {
+        "project_setup": [
+          "isort",
+          "https://github.com/pycqa/isort",
+          "a514c71ed86c2216d0040c7d60e302ed76a4f7ab",
+          [
+            "types-colorama",
+            "colorama"
+          ],
+          "3.11",
+          null,
+          [
+            "isort"
+          ],
+          [],
+          [
+            "isort/settings.py",
+            [
+              "isort/files.py"
+            ],
+            "def is_skipped(self, file_path: Path) -> bool:",
+            "def is_skipped(self, file_path: str) -> bool:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x108ff01a0>]"
+      },
+      "param": "updated-isort-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.049301375169306993,
+        "max": 0.056687042117118835,
+        "mean": 0.05248012086376548,
+        "stddev": 0.0029388246573544404,
+        "rounds": 10,
+        "median": 0.051287479349412024,
+        "iqr": 0.005186417140066624,
+        "q1": 0.05007287487387657,
+        "q3": 0.055259292013943195,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.049301375169306993,
+        "hd15iqr": 0.056687042117118835,
+        "ops": 19.054834164653055,
+        "total": 0.5248012086376548,
+        "data": [
+          0.056687042117118835,
+          0.049301375169306993,
+          0.05115291685797274,
+          0.05007287487387657,
+          0.05467212502844632,
+          0.05029783281497657,
+          0.055259292013943195,
+          0.05142204184085131,
+          0.05639458307996392,
+          0.049541124841198325
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-isort-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-isort-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

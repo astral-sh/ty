@@ -1,0 +1,8 @@
+[src]
+include = ["torch", "caffe2"]
+exclude = ["torch/_inductor/codegen/triton.py", "tools/linter/adapters/test_device_bias_linter.py", "tools/code_analyzer/gen_operators_yaml.py", "torch/_inductor/runtime/triton_heuristics.py", "torch/_inductor/runtime/triton_helpers.py", "torch/_inductor/runtime/halide_helpers.py", "torch/utils/tensorboard/summary.py", "torch/distributed/flight_recorder/components/types.py", "torch/linalg/__init__.py", "torch/package/importer.py", "torch/package/_package_pickler.py", "torch/jit/annotations.py", "torch/utils/data/datapipes/_typing.py", "torch/nn/functional.py", "torch/_export/utils.py", "torch/fx/experimental/unification/multipledispatch/__init__.py", "torch/nn/modules/__init__.py", "torch/nn/modules/rnn.py", "torch/_inductor/codecache.py", "torch/distributed/elastic/metrics/__init__.py", "torch/_inductor/fx_passes/bucketing.py", "torch/onnx/_internal/exporter/_torchlib/ops/nn.py", "torch/include/**", "torch/csrc/**", "torch/distributed/elastic/agent/server/api.py", "torch/testing/_internal/**", "torch/distributed/fsdp/fully_sharded_data_parallel.py", "torch/ao/quantization/pt2e/_affine_quantization.py", "torch/nn/modules/pooling.py", "torch/nn/parallel/_functions.py", "torch/_appdirs.py", "torch/multiprocessing/pool.py", "torch/overrides.py", "*/__pycache__/**", "*/.*"]
+
+[environment]
+python-version = "3.11"
+python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/pytorch/venv"
+extra-paths = []

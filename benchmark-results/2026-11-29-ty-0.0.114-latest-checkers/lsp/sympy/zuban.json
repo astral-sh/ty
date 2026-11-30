@@ -1,0 +1,176 @@
+{
+  "benchmarks": [
+    {
+      "group": "sympy",
+      "name": "test_fetch_diagnostics[updated-sympy-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-sympy-zuban]",
+      "params": {
+        "project_setup": [
+          "sympy",
+          "https://github.com/sympy/sympy",
+          "85d3998a4517ffbc8a9709b8efa769bb417c174a",
+          [
+            "mpmath>=1.1.0,<1.4",
+            "typing-extensions"
+          ],
+          "3.11",
+          null,
+          [
+            "sympy"
+          ],
+          [
+            "sympy/**/tests/**",
+            "sympy/**/benchmarks/**",
+            "sympy/parsing/autolev/test-examples/**"
+          ],
+          [
+            "sympy/core/sorting.py",
+            [
+              "sympy/core/basic.py"
+            ],
+            "def ordered(seq, keys=None, default=True, warn=False):",
+            "def ordered(seq, keys=None, default=True, warn=False) -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10ac881a0>]"
+      },
+      "param": "updated-sympy-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.2538606671150774,
+        "max": 0.260107166133821,
+        "mean": 0.2563991457223892,
+        "stddev": 0.001865965785509259,
+        "rounds": 10,
+        "median": 0.25632533349562436,
+        "iqr": 0.002621167106553912,
+        "q1": 0.2549735829234123,
+        "q3": 0.25759475002996624,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.2538606671150774,
+        "hd15iqr": 0.260107166133821,
+        "ops": 3.9001690008855525,
+        "total": 2.563991457223892,
+        "data": [
+          0.260107166133821,
+          0.25807912508025765,
+          0.2562800419982523,
+          0.2549735829234123,
+          0.25637062499299645,
+          0.25759475002996624,
+          0.2564805408474058,
+          0.25423429091461003,
+          0.25601066718809307,
+          0.2538606671150774
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "sympy",
+      "name": "test_incremental_edit[updated-sympy-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-sympy-zuban]",
+      "params": {
+        "project_setup": [
+          "sympy",
+          "https://github.com/sympy/sympy",
+          "85d3998a4517ffbc8a9709b8efa769bb417c174a",
+          [
+            "mpmath>=1.1.0,<1.4",
+            "typing-extensions"
+          ],
+          "3.11",
+          null,
+          [
+            "sympy"
+          ],
+          [
+            "sympy/**/tests/**",
+            "sympy/**/benchmarks/**",
+            "sympy/parsing/autolev/test-examples/**"
+          ],
+          [
+            "sympy/core/sorting.py",
+            [
+              "sympy/core/basic.py"
+            ],
+            "def ordered(seq, keys=None, default=True, warn=False):",
+            "def ordered(seq, keys=None, default=True, warn=False) -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10ac881a0>]"
+      },
+      "param": "updated-sympy-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.05770395905710757,
+        "max": 0.05861233384348452,
+        "mean": 0.057905558473430575,
+        "stddev": 0.00026651205172184957,
+        "rounds": 10,
+        "median": 0.057855207938700914,
+        "iqr": 0.00018008193001151085,
+        "q1": 0.05775058385916054,
+        "q3": 0.05793066578917205,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.05770395905710757,
+        "hd15iqr": 0.05861233384348452,
+        "ops": 17.269499273698237,
+        "total": 0.5790555847343057,
+        "data": [
+          0.05775058385916054,
+          0.05783904087729752,
+          0.05787137500010431,
+          0.05861233384348452,
+          0.05793066578917205,
+          0.05770395905710757,
+          0.057886417023837566,
+          0.05771395820192993,
+          0.05799554195255041,
+          0.05775170912966132
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-sympy-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-sympy-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

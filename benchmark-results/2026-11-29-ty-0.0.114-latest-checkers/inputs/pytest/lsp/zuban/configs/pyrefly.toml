@@ -1,0 +1,7 @@
+project-includes = ["src", "testing"]
+project-excludes = ["testing/example_scripts/**"]
+python-interpreter-path = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/pytest/venv/bin/python"
+python-version = "3.11"
+site-package-path = ["/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/pytest/venv"]
+untyped-def-behavior = "check-and-infer-return-any"
+search-path = ["src", "."]

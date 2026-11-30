@@ -1,0 +1,172 @@
+{
+  "benchmarks": [
+    {
+      "group": "pandas",
+      "name": "test_fetch_diagnostics[updated-pandas-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-pandas-zuban]",
+      "params": {
+        "project_setup": [
+          "pandas",
+          "https://github.com/pandas-dev/pandas",
+          "a0225b65720018f4654390bb16d254daa6ee5e54",
+          [
+            "-r",
+            "requirements-dev.txt"
+          ],
+          "3.11",
+          null,
+          [
+            "pandas"
+          ],
+          [
+            "pandas/tests"
+          ],
+          [
+            "pandas/_typing.py",
+            [
+              "pandas/core/frame.py"
+            ],
+            "Axis: TypeAlias = AxisInt | Literal[\"index\", \"columns\", \"rows\"]",
+            "Axis: TypeAlias = Literal[\"index\", \"columns\", \"rows\"]"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b5e81a0>]"
+      },
+      "param": "updated-pandas-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.6555762498173863,
+        "max": 0.6615491670090705,
+        "mean": 0.6582094707991928,
+        "stddev": 0.0021585266551911266,
+        "rounds": 10,
+        "median": 0.6578448540531099,
+        "iqr": 0.004438916686922312,
+        "q1": 0.6562869581393898,
+        "q3": 0.6607258748263121,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.6555762498173863,
+        "hd15iqr": 0.6615491670090705,
+        "ops": 1.5192731863699984,
+        "total": 6.582094707991928,
+        "data": [
+          0.6607751250267029,
+          0.6577483331784606,
+          0.6562869581393898,
+          0.6555762498173863,
+          0.6587197079788893,
+          0.6562453750520945,
+          0.6579413749277592,
+          0.6565265420358628,
+          0.6615491670090705,
+          0.6607258748263121
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "pandas",
+      "name": "test_incremental_edit[updated-pandas-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-pandas-zuban]",
+      "params": {
+        "project_setup": [
+          "pandas",
+          "https://github.com/pandas-dev/pandas",
+          "a0225b65720018f4654390bb16d254daa6ee5e54",
+          [
+            "-r",
+            "requirements-dev.txt"
+          ],
+          "3.11",
+          null,
+          [
+            "pandas"
+          ],
+          [
+            "pandas/tests"
+          ],
+          [
+            "pandas/_typing.py",
+            [
+              "pandas/core/frame.py"
+            ],
+            "Axis: TypeAlias = AxisInt | Literal[\"index\", \"columns\", \"rows\"]",
+            "Axis: TypeAlias = Literal[\"index\", \"columns\", \"rows\"]"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x10b5e81a0>]"
+      },
+      "param": "updated-pandas-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.24905033316463232,
+        "max": 0.25228974991478026,
+        "mean": 0.24962708335369826,
+        "stddev": 0.0009798364554428692,
+        "rounds": 10,
+        "median": 0.24927627108991146,
+        "iqr": 0.0004997511859983206,
+        "q1": 0.24911195784807205,
+        "q3": 0.24961170903407037,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.24905033316463232,
+        "hd15iqr": 0.25228974991478026,
+        "ops": 4.005975579913713,
+        "total": 2.4962708335369825,
+        "data": [
+          0.24905254202894866,
+          0.24921854212880135,
+          0.24911195784807205,
+          0.24947045813314617,
+          0.25228974991478026,
+          0.24915483314543962,
+          0.24997670808807015,
+          0.24961170903407037,
+          0.24933400005102158,
+          0.24905033316463232
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-pandas-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-pandas-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

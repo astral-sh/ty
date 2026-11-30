@@ -1,0 +1,168 @@
+{
+  "benchmarks": [
+    {
+      "group": "django",
+      "name": "test_fetch_diagnostics[updated-django-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-django-pyrefly]",
+      "params": {
+        "project_setup": [
+          "django",
+          "https://github.com/django/django",
+          "b501b8493f31cf8cba31211d59b3b78642b8cb02",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.12",
+          null,
+          [
+            "django"
+          ],
+          [],
+          [
+            "django/utils/encoding.py",
+            [
+              "django/contrib/auth/hashers.py"
+            ],
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\"):",
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x10ac901a0>]"
+      },
+      "param": "updated-django-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.0550693750847131,
+        "max": 0.06129712495021522,
+        "mean": 0.05777688329108059,
+        "stddev": 0.002342303876008794,
+        "rounds": 10,
+        "median": 0.05659262463450432,
+        "iqr": 0.004070501076057553,
+        "q1": 0.05599770788103342,
+        "q3": 0.060068208957090974,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.0550693750847131,
+        "hd15iqr": 0.06129712495021522,
+        "ops": 17.30796026088823,
+        "total": 0.5777688329108059,
+        "data": [
+          0.05610774992965162,
+          0.06032579089514911,
+          0.06129712495021522,
+          0.060068208957090974,
+          0.056894333101809025,
+          0.05997491697780788,
+          0.05574270896613598,
+          0.0550693750847131,
+          0.05599770788103342,
+          0.05629091616719961
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "django",
+      "name": "test_incremental_edit[updated-django-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-django-pyrefly]",
+      "params": {
+        "project_setup": [
+          "django",
+          "https://github.com/django/django",
+          "b501b8493f31cf8cba31211d59b3b78642b8cb02",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.12",
+          null,
+          [
+            "django"
+          ],
+          [],
+          [
+            "django/utils/encoding.py",
+            [
+              "django/contrib/auth/hashers.py"
+            ],
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\"):",
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x10ac901a0>]"
+      },
+      "param": "updated-django-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.019893875112757087,
+        "max": 0.02432712516747415,
+        "mean": 0.022433100012131037,
+        "stddev": 0.0018040390843276962,
+        "rounds": 10,
+        "median": 0.02309495850931853,
+        "iqr": 0.0034262491390109062,
+        "q1": 0.02056783391162753,
+        "q3": 0.023994083050638437,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.019893875112757087,
+        "hd15iqr": 0.02432712516747415,
+        "ops": 44.5769866607484,
+        "total": 0.22433100012131035,
+        "data": [
+          0.02432712516747415,
+          0.024111124919727445,
+          0.02385779097676277,
+          0.021489041857421398,
+          0.019900208106264472,
+          0.02056783391162753,
+          0.019893875112757087,
+          0.02270016702823341,
+          0.023489749990403652,
+          0.023994083050638437
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-django-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-django-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

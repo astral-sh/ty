@@ -1,0 +1,8 @@
+[src]
+include = ["src"]
+exclude = []
+
+[environment]
+python-version = "3.11"
+python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/cli/jinja/venv"
+extra-paths = ["src"]

@@ -1,0 +1,170 @@
+{
+  "benchmarks": [
+    {
+      "group": "httpx",
+      "name": "test_fetch_diagnostics[updated-httpx-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-httpx-pyrefly]",
+      "params": {
+        "project_setup": [
+          "httpx",
+          "https://github.com/encode/httpx",
+          "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "httpx"
+          ],
+          [],
+          [
+            "httpx/_urls.py",
+            [
+              "httpx/_client.py"
+            ],
+            "def raw_path(self) -> bytes:",
+            "def raw_path(self) -> str:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1070e81a0>]"
+      },
+      "param": "updated-httpx-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.07889729086309671,
+        "max": 0.07997150020673871,
+        "mean": 0.07940476252697408,
+        "stddev": 0.0003425061219332001,
+        "rounds": 10,
+        "median": 0.07935416710097343,
+        "iqr": 0.0005790002178400755,
+        "q1": 0.0791662079282105,
+        "q3": 0.07974520814605057,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.07889729086309671,
+        "hd15iqr": 0.07997150020673871,
+        "ops": 12.593703049742091,
+        "total": 0.7940476252697408,
+        "data": [
+          0.07935054204426706,
+          0.07945175003260374,
+          0.07974520814605057,
+          0.07997150020673871,
+          0.0793577921576798,
+          0.0791662079282105,
+          0.07889729086309671,
+          0.07977633294649422,
+          0.0793144169729203,
+          0.07901658397167921
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "httpx",
+      "name": "test_incremental_edit[updated-httpx-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-httpx-pyrefly]",
+      "params": {
+        "project_setup": [
+          "httpx",
+          "https://github.com/encode/httpx",
+          "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "httpx"
+          ],
+          [],
+          [
+            "httpx/_urls.py",
+            [
+              "httpx/_client.py"
+            ],
+            "def raw_path(self) -> bytes:",
+            "def raw_path(self) -> str:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x1070e81a0>]"
+      },
+      "param": "updated-httpx-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.041715834056958556,
+        "max": 0.05101487482897937,
+        "mean": 0.04666070840321481,
+        "stddev": 0.0030003381576754044,
+        "rounds": 10,
+        "median": 0.04637416696641594,
+        "iqr": 0.0031042497139424086,
+        "q1": 0.0457956672180444,
+        "q3": 0.04889991693198681,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.041715834056958556,
+        "hd15iqr": 0.05101487482897937,
+        "ops": 21.431307715231824,
+        "total": 0.4666070840321481,
+        "data": [
+          0.05101487482897937,
+          0.041715834056958556,
+          0.04613433312624693,
+          0.04224062501452863,
+          0.048487958032637835,
+          0.046556917019188404,
+          0.049569540889933705,
+          0.04619141691364348,
+          0.0457956672180444,
+          0.04889991693198681
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-httpx-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-httpx-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

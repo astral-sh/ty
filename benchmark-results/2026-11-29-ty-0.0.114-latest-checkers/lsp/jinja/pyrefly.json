@@ -1,0 +1,176 @@
+{
+  "benchmarks": [
+    {
+      "group": "jinja",
+      "name": "test_fetch_diagnostics[updated-jinja-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-jinja-pyrefly]",
+      "params": {
+        "project_setup": [
+          "jinja",
+          "https://github.com/pallets/jinja",
+          "5ef70112a1ff19c05324ff889dd30405b1002044",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/jinja2/nodes.py",
+            [
+              "src/jinja2/compiler.py",
+              "src/jinja2/idtracking.py",
+              "src/jinja2/visitor.py"
+            ],
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[\"Node\"]",
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[str]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x10b6781a0>]"
+      },
+      "param": "updated-jinja-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.0903371658641845,
+        "max": 0.09265200002118945,
+        "mean": 0.09140269565396011,
+        "stddev": 0.0006616611987039439,
+        "rounds": 10,
+        "median": 0.09136366692837328,
+        "iqr": 0.0008661251049488783,
+        "q1": 0.0908831658307463,
+        "q3": 0.09174929093569517,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.0903371658641845,
+        "hd15iqr": 0.09265200002118945,
+        "ops": 10.94059636693739,
+        "total": 0.9140269565396011,
+        "data": [
+          0.09119470790028572,
+          0.09083854197524488,
+          0.0908831658307463,
+          0.09128633397631347,
+          0.0903371658641845,
+          0.09207258303649724,
+          0.09174929093569517,
+          0.09157216711901128,
+          0.09265200002118945,
+          0.09144099988043308
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "jinja",
+      "name": "test_incremental_edit[updated-jinja-pyrefly]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-jinja-pyrefly]",
+      "params": {
+        "project_setup": [
+          "jinja",
+          "https://github.com/pallets/jinja",
+          "5ef70112a1ff19c05324ff889dd30405b1002044",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.11",
+          null,
+          [
+            "src"
+          ],
+          [],
+          [
+            "src/jinja2/nodes.py",
+            [
+              "src/jinja2/compiler.py",
+              "src/jinja2/idtracking.py",
+              "src/jinja2/visitor.py"
+            ],
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[\"Node\"]",
+            "def iter_child_nodes(\n        self,\n        exclude: t.Container[str] | None = None,\n        only: t.Container[str] | None = None,\n    ) -> t.Iterator[str]"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyrefly object at 0x10b6781a0>]"
+      },
+      "param": "updated-jinja-pyrefly",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.05293283308856189,
+        "max": 0.0622344589792192,
+        "mean": 0.057471150113269684,
+        "stddev": 0.0029433909935093613,
+        "rounds": 10,
+        "median": 0.05844070855528116,
+        "iqr": 0.004714458016678691,
+        "q1": 0.054275000002235174,
+        "q3": 0.058989458018913865,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.05293283308856189,
+        "hd15iqr": 0.0622344589792192,
+        "ops": 17.40003459177524,
+        "total": 0.5747115011326969,
+        "data": [
+          0.05860720807686448,
+          0.058274209033697844,
+          0.054275000002235174,
+          0.05742045887745917,
+          0.0622344589792192,
+          0.05875216703861952,
+          0.05368766700848937,
+          0.05293283308856189,
+          0.059538041008636355,
+          0.058989458018913865
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-jinja-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-jinja-pyrefly]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

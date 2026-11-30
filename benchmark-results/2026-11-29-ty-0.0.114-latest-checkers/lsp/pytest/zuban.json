@@ -1,0 +1,180 @@
+{
+  "benchmarks": [
+    {
+      "group": "pytest",
+      "name": "test_fetch_diagnostics[updated-pytest-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-pytest-zuban]",
+      "params": {
+        "project_setup": [
+          "pytest",
+          "https://github.com/pytest-dev/pytest",
+          "8b005ed7f972987033ec34dc1e68b0635fb8142b",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "src",
+            "testing"
+          ],
+          [
+            "testing/example_scripts/**"
+          ],
+          [
+            "src/_pytest/pathlib.py",
+            [
+              "src/_pytest/config/__init__.py"
+            ],
+            "def absolutepath(path: str | os.PathLike[str]) -> Path:",
+            "def absolutepath(path: str | os.PathLike[str]) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x1072041a0>]"
+      },
+      "param": "updated-pytest-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.13128995918668807,
+        "max": 0.1352962499950081,
+        "mean": 0.13324935000855476,
+        "stddev": 0.001392372226657445,
+        "rounds": 10,
+        "median": 0.13317131204530597,
+        "iqr": 0.0025184170808643103,
+        "q1": 0.1319946248549968,
+        "q3": 0.1345130419358611,
+        "iqr_outliers": 0,
+        "stddev_outliers": 4,
+        "outliers": "4;0",
+        "ld15iqr": 0.13128995918668807,
+        "hd15iqr": 0.1352962499950081,
+        "ops": 7.504727039462473,
+        "total": 1.3324935000855476,
+        "data": [
+          0.13250191695988178,
+          0.13128995918668807,
+          0.13400579197332263,
+          0.1345130419358611,
+          0.13480708305723965,
+          0.1327202080283314,
+          0.13174220803193748,
+          0.1352962499950081,
+          0.1319946248549968,
+          0.13362241606228054
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "pytest",
+      "name": "test_incremental_edit[updated-pytest-zuban]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-pytest-zuban]",
+      "params": {
+        "project_setup": [
+          "pytest",
+          "https://github.com/pytest-dev/pytest",
+          "8b005ed7f972987033ec34dc1e68b0635fb8142b",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "src",
+            "testing"
+          ],
+          [
+            "testing/example_scripts/**"
+          ],
+          [
+            "src/_pytest/pathlib.py",
+            [
+              "src/_pytest/config/__init__.py"
+            ],
+            "def absolutepath(path: str | os.PathLike[str]) -> Path:",
+            "def absolutepath(path: str | os.PathLike[str]) -> int:"
+          ],
+          [
+            "src"
+          ]
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Zuban object at 0x1072041a0>]"
+      },
+      "param": "updated-pytest-zuban",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.025644500041380525,
+        "max": 0.028158542001619935,
+        "mean": 0.026094591827131808,
+        "stddev": 0.0007413167816064584,
+        "rounds": 10,
+        "median": 0.025855354499071836,
+        "iqr": 0.0002171248197555542,
+        "q1": 0.025836375076323748,
+        "q3": 0.026053499896079302,
+        "iqr_outliers": 1,
+        "stddev_outliers": 1,
+        "outliers": "1;1",
+        "ld15iqr": 0.025644500041380525,
+        "hd15iqr": 0.028158542001619935,
+        "ops": 38.322116959126056,
+        "total": 0.2609459182713181,
+        "data": [
+          0.025838791159912944,
+          0.025876292027533054,
+          0.026053499896079302,
+          0.026160249952226877,
+          0.02566695911809802,
+          0.025644500041380525,
+          0.028158542001619935,
+          0.0258691250346601,
+          0.025836375076323748,
+          0.025841583963483572
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-pytest-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-pytest-zuban]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

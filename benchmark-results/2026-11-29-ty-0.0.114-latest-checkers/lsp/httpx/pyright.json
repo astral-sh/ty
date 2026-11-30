@@ -1,0 +1,170 @@
+{
+  "benchmarks": [
+    {
+      "group": "httpx",
+      "name": "test_fetch_diagnostics[updated-httpx-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-httpx-pyright]",
+      "params": {
+        "project_setup": [
+          "httpx",
+          "https://github.com/encode/httpx",
+          "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "httpx"
+          ],
+          [],
+          [
+            "httpx/_urls.py",
+            [
+              "httpx/_client.py"
+            ],
+            "def raw_path(self) -> bytes:",
+            "def raw_path(self) -> str:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x1094fc1a0>]"
+      },
+      "param": "updated-httpx-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.22361900005489588,
+        "max": 0.2271040000487119,
+        "mean": 0.22471620431169867,
+        "stddev": 0.0010720238350852365,
+        "rounds": 10,
+        "median": 0.224383479449898,
+        "iqr": 0.0012619579210877419,
+        "q1": 0.22399066714569926,
+        "q3": 0.225252625066787,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.22361900005489588,
+        "hd15iqr": 0.2271040000487119,
+        "ops": 4.4500573648570665,
+        "total": 2.2471620431169868,
+        "data": [
+          0.22572349989786744,
+          0.22410966688767076,
+          0.22465649992227554,
+          0.22411045897752047,
+          0.225252625066787,
+          0.22361900005489588,
+          0.2271040000487119,
+          0.22399066714569926,
+          0.22378770890645683,
+          0.22480791620910168
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "httpx",
+      "name": "test_incremental_edit[updated-httpx-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-httpx-pyright]",
+      "params": {
+        "project_setup": [
+          "httpx",
+          "https://github.com/encode/httpx",
+          "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+          [
+            "-r",
+            "pyproject.toml",
+            "--all-extras"
+          ],
+          "3.11",
+          null,
+          [
+            "httpx"
+          ],
+          [],
+          [
+            "httpx/_urls.py",
+            [
+              "httpx/_client.py"
+            ],
+            "def raw_path(self) -> bytes:",
+            "def raw_path(self) -> str:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x1094fc1a0>]"
+      },
+      "param": "updated-httpx-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.4128685421310365,
+        "max": 0.4395425000693649,
+        "mean": 0.4255408043041825,
+        "stddev": 0.008075868441793385,
+        "rounds": 10,
+        "median": 0.4255613749846816,
+        "iqr": 0.013226000126451254,
+        "q1": 0.4191754169296473,
+        "q3": 0.4324014170560986,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.4128685421310365,
+        "hd15iqr": 0.4395425000693649,
+        "ops": 2.3499509092556634,
+        "total": 4.255408043041825,
+        "data": [
+          0.4191754169296473,
+          0.43325379211455584,
+          0.4128685421310365,
+          0.4324014170560986,
+          0.42571033304557204,
+          0.41856341692619026,
+          0.4202933330088854,
+          0.4281868748366833,
+          0.4395425000693649,
+          0.42541241692379117
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-httpx-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-httpx-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "expected_failure": true,
+  "timing_published": false,
+  "failure": {
+    "stage": "preflight",
+    "timeout_seconds": 600,
+    "kind": "timeout"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "benchmarks": [
+    {
+      "group": "django",
+      "name": "test_fetch_diagnostics[updated-django-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_fetch_diagnostics[updated-django-pyright]",
+      "params": {
+        "project_setup": [
+          "django",
+          "https://github.com/django/django",
+          "b501b8493f31cf8cba31211d59b3b78642b8cb02",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.12",
+          null,
+          [
+            "django"
+          ],
+          [],
+          [
+            "django/utils/encoding.py",
+            [
+              "django/contrib/auth/hashers.py"
+            ],
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\"):",
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x10912c1a0>]"
+      },
+      "param": "updated-django-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.585862334119156,
+        "max": 0.5987589999567717,
+        "mean": 0.5900158124743029,
+        "stddev": 0.0037390071904240527,
+        "rounds": 10,
+        "median": 0.5891459374688566,
+        "iqr": 0.0030687078833580017,
+        "q1": 0.5875539579428732,
+        "q3": 0.5906226658262312,
+        "iqr_outliers": 1,
+        "stddev_outliers": 2,
+        "outliers": "2;1",
+        "ld15iqr": 0.585862334119156,
+        "hd15iqr": 0.5987589999567717,
+        "ops": 1.694869830363323,
+        "total": 5.9001581247430295,
+        "data": [
+          0.588391249999404,
+          0.585862334119156,
+          0.5904133338481188,
+          0.5933719160966575,
+          0.5987589999567717,
+          0.5887191251385957,
+          0.5895727497991174,
+          0.5868917920161039,
+          0.5906226658262312,
+          0.5875539579428732
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "django",
+      "name": "test_incremental_edit[updated-django-pyright]",
+      "fullname": "src/benchmark/test_lsp_diagnostics.py::test_incremental_edit[updated-django-pyright]",
+      "params": {
+        "project_setup": [
+          "django",
+          "https://github.com/django/django",
+          "b501b8493f31cf8cba31211d59b3b78642b8cb02",
+          [
+            "-r",
+            "pyproject.toml"
+          ],
+          "3.12",
+          null,
+          [
+            "django"
+          ],
+          [],
+          [
+            "django/utils/encoding.py",
+            [
+              "django/contrib/auth/hashers.py"
+            ],
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\"):",
+            "def force_str(s, encoding=\"utf-8\", strings_only=False, errors=\"strict\") -> int:"
+          ],
+          []
+        ],
+        "tool": "UNSERIALIZABLE[<benchmark.tool.Pyright object at 0x10912c1a0>]"
+      },
+      "param": "updated-django-pyright",
+      "extra_info": {},
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.3358364999294281,
+        "max": 0.38086662511341274,
+        "mean": 0.35484355830121783,
+        "stddev": 0.019605159095760598,
+        "rounds": 10,
+        "median": 0.3450953959254548,
+        "iqr": 0.03821024997159839,
+        "q1": 0.33779900008812547,
+        "q3": 0.37600925005972385,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 0.3358364999294281,
+        "hd15iqr": 0.38086662511341274,
+        "ops": 2.818143310216512,
+        "total": 3.5484355830121785,
+        "data": [
+          0.33779900008812547,
+          0.3425501249730587,
+          0.3801244159694761,
+          0.37600925005972385,
+          0.3476406668778509,
+          0.3361939580645412,
+          0.3358364999294281,
+          0.38086662511341274,
+          0.3400413750205189,
+          0.37137366691604257
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "testcases": [
+    {
+      "name": "test_fetch_diagnostics[updated-django-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    },
+    {
+      "name": "test_incremental_edit[updated-django-pyright]",
+      "failure": false,
+      "error": false,
+      "skipped": false
+    }
+  ]
+}

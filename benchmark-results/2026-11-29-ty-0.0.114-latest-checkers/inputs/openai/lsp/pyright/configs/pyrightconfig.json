@@ -1,0 +1,1 @@
+{"exclude": ["src/openai/_vendor/**"], "venv": "venv", "venvPath": "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/openai", "pythonVersion": "3.11", "extraPaths": ["src"]}

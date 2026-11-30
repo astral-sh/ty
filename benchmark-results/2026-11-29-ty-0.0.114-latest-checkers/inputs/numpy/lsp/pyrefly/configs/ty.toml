@@ -1,0 +1,8 @@
+[src]
+include = ["numpy"]
+exclude = ["numpy/tests/**", "numpy/**/tests/**"]
+
+[environment]
+python-version = "3.12"
+python = "/private/tmp/ty-whole-suite-0.0.113/checkouts/lsp/numpy/venv"
+extra-paths = []
