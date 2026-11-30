@@ -104,7 +104,7 @@ it checks the value against the field's type.
 
 - String references alone do not give ty enough information to infer the target model of a
     foreign-key or one-to-one relationship. Rather, you must provide an explicit annotation to supply
-    the target type.
+    the target type:
 
     ```python
     class Review(models.Model):
