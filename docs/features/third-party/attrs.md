@@ -4,10 +4,12 @@ ty has built-in support for [attrs](https://www.attrs.org/).
 
 ## Field declarations and constructors
 
-ty infers the signature of the generated `__init__` method from the class's fields. In the following
-example, ty understands the following things: (1) The class is `@frozen`, so reassigning `server.port`
-leads to an error (2) The `_host` field is private, its constructor parameter is named `host`, (3)
-`port` has a default value and is keyword-only.
+ty infers the signature of an `attrs` class's generated `__init__` method from the class's fields. In the following
+example, ty understands the following things:
+
+1. The class is `@frozen`, so reassigning `server.port` leads to an error
+1. The `_host` field is private; its constructor parameter is therefore named `host`, without the leading underscore
+1. The `port` parameter has a default value and is keyword-only.
 
 ```python
 from attrs import field, frozen
@@ -19,7 +21,7 @@ class Server:
     port: int = field(default=443, kw_only=True)
 
 
-server = Server(host="example.com")
+server = Server(host="example.com")  # N.B. `host=` rather than `_host=`
 server.port = 8443  # error: class is frozen
 
 Server("example.com", port=8443)
@@ -29,7 +31,7 @@ Server("example.com", 8443)  # error: port is keyword-only
 
 ## Default values
 
-Default values can also be specified using `@<field>.default` decorators. The default value for the `port` field above could also be specified like this:
+Default values can also be specified using `@<field>.default` decorators. The default value for the `port` field above could therefore also be specified like this:
 
 ```python
 @frozen
@@ -71,7 +73,7 @@ Server("example.com", port=70000)  # passes type checking, raises ValueError at 
 
 ## Converters
 
-When a field uses a converter using `field(converter=...)`, or a `@<field>.converter` decorator, ty uses the converter's input type for the constructor parameter (and the field's annotation for the attribute's "read" type):
+When a field uses a converter using `field(converter=...)`, or a `@<field>.converter` decorator, ty uses the converter's input type for the type accepted by the constructor parameter. The field's annotation is used for the type inferred when reading the attribute from an instance of the class:
 
 ```python
 def parse_port(value: str | int) -> int:
@@ -84,9 +86,8 @@ class Server:
     port: int = field(default=443, kw_only=True, converter=parse_port)
 
 
-server = Server(
-    "example.com", port="8443"
-)  # okay: `parse_port` converts the string to an int
+# okay: `parse_port` converts the string to an int
+server = Server("example.com", port="8443")
 reveal_type(server.port)  # revealed: int
 ```
 
