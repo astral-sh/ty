@@ -158,7 +158,7 @@ The following tags are available:
 
 - `ghcr.io/astral-sh/ty:latest`
 - `ghcr.io/astral-sh/ty:{major}.{minor}.{patch}`, e.g., `ghcr.io/astral-sh/ty:1.0.0`
-- `ghcr.io/astral-sh/ty:{major}.{minor}`, e.g., `ghcr.io/astral-sh/ty:0.0` (the latest patch
+- `ghcr.io/astral-sh/ty:{major}.{minor}`, e.g., `ghcr.io/astral-sh/ty:1.0` (the latest patch
     version)
 
 ### Using ty with Bazel
