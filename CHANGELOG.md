@@ -6,22 +6,22 @@ Released on 2026-12-01.
 
 ### Bug fixes
 
-- Exclude nested global and nonlocal writes from class namespaces ([#31143](https://github.com/astral-sh/ruff/pull/31143))
-- Preserve literals outside a sequence when simplifying unions ([#30996](https://github.com/astral-sh/ruff/pull/30996))
-- Recheck the project after applying fixes or adding ignore comments ([#31145](https://github.com/astral-sh/ruff/pull/31145))
+- Report up-to-date diagnostic locations after `ty check --fix` or `ty check --add-ignore` edits files, including when a diagnostic in an unchanged file points to a location in an edited file. ([#31145](https://github.com/astral-sh/ruff/pull/31145))
+- Preserve string and bytes literals that fall outside a sequence type when simplifying unions, including when the sequence is part of an intersection. For example, `Literal["aa", "ab"] | Sequence[Literal["a"]]` now accepts `"ab"` regardless of the order of the union members. ([#30996](https://github.com/astral-sh/ruff/pull/30996))
+- Preserve inherited attribute types and access to slots when a method assigns to a `global` or `nonlocal` variable of the same name. Reads in the class body still account for those assignments. ([#31143](https://github.com/astral-sh/ruff/pull/31143))
 
 ### LSP server
 
-- Skip unrelated strings when finding references ([#30681](https://github.com/astral-sh/ruff/pull/30681))
+- Speed up finding references, renaming symbols, and highlighting references in the editor by skipping unrelated strings before checking whether they are type annotations. ([#30681](https://github.com/astral-sh/ruff/pull/30681))
 
 ### Performance improvements
 
-- Prepare fixes and ignore comments in parallel ([#31146](https://github.com/astral-sh/ruff/pull/31146))
+- Speed up `ty check --fix` and `ty check --add-ignore` when many files need edits by preparing those edits in parallel. ([#31146](https://github.com/astral-sh/ruff/pull/31146))
 
 ### Memory usage improvements
 
-- Allocate parser scratch buffers on demand for standalone expressions ([#31159](https://github.com/astral-sh/ruff/pull/31159))
-- Reserve space for known overloads when inferring call arguments ([#31164](https://github.com/astral-sh/ruff/pull/31164))
+- Reduce memory allocations when parsing standalone expressions such as quoted type annotations. ([#31159](https://github.com/astral-sh/ruff/pull/31159))
+- Reduce memory allocations when inferring argument types for calls whose candidate overloads are already known. ([#31164](https://github.com/astral-sh/ruff/pull/31164))
 
 ### Contributors
 
