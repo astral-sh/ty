@@ -4,26 +4,56 @@
 
 Released on 2026-12-01.
 
-### Bug fixes
+This is the first stable release of ty, our Python type checker and language server. We're now ready to recommend ty for production use to all users. See our [announcement](https://astral.sh/blog/ty-1.0) for benchmarks, examples, and an overview of the improvements since our beta-release announcement.
 
-- Report up-to-date diagnostic locations after `ty check --fix` or `ty check --add-ignore` edits files, including when a diagnostic in an unchanged file points to a location in an edited file. ([#31145](https://github.com/astral-sh/ruff/pull/31145))
-- Preserve string and bytes literals that fall outside a sequence type when simplifying unions, including when the sequence is part of an intersection. For example, `Literal["aa", "ab"] | Sequence[Literal["a"]]` now accepts `"ab"` regardless of the order of the union members. ([#30996](https://github.com/astral-sh/ruff/pull/30996))
-- Preserve inherited attribute types and access to slots when a method assigns to a `global` or `nonlocal` variable of the same name. Reads in the class body still account for those assignments. ([#31143](https://github.com/astral-sh/ruff/pull/31143))
+You can install ty with `uv tool install ty@latest` or use the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=astral-sh.ty).
 
-### LSP server
+### Highlights
 
-- Speed up finding references, renaming symbols, and highlighting references in the editor by skipping unrelated strings before checking whether they are type annotations. ([#30681](https://github.com/astral-sh/ruff/pull/30681))
+- ty is the fastest type checker on 16 of 18 [CLI benchmark projects](https://github.com/astral-sh/ty/blob/85ada5cae6c5f0233d7e33452bae8dcd7ddad25b/BENCHMARKS.md): 1.46× faster than Pyrefly and 3.56× faster than Zuban.
+- ty now passes 95% of test files in Python's [typing conformance suite](https://github.com/python/typing/tree/07c1001873e9a105a47a23cf6f0d0db1c7b42252/conformance), up from 29% at Beta, compared with 57% for mypy.
+- Improved type inference with a new generics solver, better bidirectional inference, and more precise inference for unannotated code.
+- Added built-in support for [Pydantic](https://docs.astral.sh/ty/features/third-party/pydantic/), [Django](https://docs.astral.sh/ty/features/third-party/django/), [attrs](https://docs.astral.sh/ty/features/third-party/attrs/), and [pytest](https://docs.astral.sh/ty/features/third-party/pytest/).
+- Introduced [return type inference](https://docs.astral.sh/ty/reference/configuration/#return-type-inference) for unannotated functions.
+- Simplified adoption with automatic fixes (`--fix`), suppression generation (`--add-ignore`), and [diagnostic baselines](https://docs.astral.sh/ty/reference/configuration/#baseline) (preview).
+- Added preview support for [PEP 723 scripts](https://docs.astral.sh/ty/scripts/), using uv to automatically install each script's dependencies in a separate environment.
+- New options for stricter type checking, including [strict generic narrowing](https://docs.astral.sh/ty/reference/configuration/#strict-generic-narrowing) and [strict equality semantics](https://docs.astral.sh/ty/reference/configuration/#strict-equality-semantics).
+- New rules for stricter type checking, including checks for [unsound returns](https://docs.astral.sh/ty/reference/rules/#unsound-return), [missing generic type arguments](https://docs.astral.sh/ty/reference/rules/#missing-type-argument), [disjoint casts](https://docs.astral.sh/ty/reference/rules/#disjoint-cast) and [redundant conditions](https://docs.astral.sh/ty/reference/rules/#redundant-condition).
+- Some of ty’s [advanced typing features](https://docs.astral.sh/ty/features/type-system/) like intersection types can now be used in type annotations through [ty-extensions](https://github.com/astral-sh/ty-extensions).
+- Added editor features including Go to Implementation, call and type hierarchies, and support for renaming files and packages.
 
-### Performance improvements
+Thank you to everyone who contributed!
 
-- Speed up `ty check --fix` and `ty check --add-ignore` when many files need edits by preparing those edits in parallel. ([#31146](https://github.com/astral-sh/ruff/pull/31146))
+Core team: [@AlexWaygood](https://github.com/AlexWaygood), [@BurntSushi](https://github.com/BurntSushi), [@Gankra](https://github.com/Gankra), [@carljm](https://github.com/carljm), [@sharkdp](https://github.com/sharkdp), [@dhruvmanila](https://github.com/dhruvmanila), [@dcreager](https://github.com/dcreager), [@ibraheemdev](https://github.com/ibraheemdev), [@oconnor663](https://github.com/oconnor663), [@lerebear](https://github.com/lerebear), [@MichaReiser](https://github.com/MichaReiser), [@mtshiba](https://github.com/mtshiba).
 
-### Memory usage improvements
+### Versioning policy
 
-- Reduce memory allocations when parsing standalone expressions such as quoted type annotations. ([#31159](https://github.com/astral-sh/ruff/pull/31159))
-- Reduce memory allocations when inferring argument types for calls whose candidate overloads are already known. ([#31164](https://github.com/astral-sh/ruff/pull/31164))
+As part of our commitment to stability, we're introducing a [versioning policy](https://docs.astral.sh/ty/reference/versioning/). Patch releases will be limited to bug fixes. Minor releases may include changes to type-checking behavior that introduce new type errors.
 
-### Contributors
+### Changes since 0.0.115
+
+The highlights above span several beta releases. The following changes are new in 1.0.0 compared to 0.0.115.
+
+#### Bug fixes
+
+- Fix a crash in `ty check --fix` when a diagnostic in an unchanged file points into an edited file. Both `--fix` and `--add-ignore` now recheck the project after edits so the remaining diagnostics point to the right locations. ([#31145](https://github.com/astral-sh/ruff/pull/31145))
+- Avoid treating assignments to `global` or `nonlocal` variables inside nested functions as class attributes. This fixes incorrect attribute types when a class inherits an attribute with the same name. ([#31143](https://github.com/astral-sh/ruff/pull/31143))
+- Preserve string and bytes literals that are not covered by a sequence type when simplifying a union. This fixes incorrect errors that depended on the order of the union members. ([#30996](https://github.com/astral-sh/ruff/pull/30996))
+
+#### LSP server
+
+- Avoid unnecessary type inference when finding references, renaming symbols, or highlighting references by skipping strings that cannot contain the requested name. ([#30681](https://github.com/astral-sh/ruff/pull/30681))
+
+#### Performance improvements
+
+- Prepare edits for `ty check --fix` and `ty check --add-ignore` in parallel when multiple files need changes. ([#31146](https://github.com/astral-sh/ruff/pull/31146))
+
+#### Memory usage improvements
+
+- Reduce allocations when parsing quoted annotations and other standalone expressions. ([#31159](https://github.com/astral-sh/ruff/pull/31159))
+- Reduce allocations when inferring arguments for calls to overloaded functions. ([#31164](https://github.com/astral-sh/ruff/pull/31164))
+
+#### Contributors since 0.0.115
 
 - [@charliermarsh](https://github.com/charliermarsh)
 - [@MichaReiser](https://github.com/MichaReiser)
