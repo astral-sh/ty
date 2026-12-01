@@ -20,7 +20,7 @@ You can install ty with `uv tool install ty@latest` or use the [VS Code extensio
 - New options for stricter type checking, including [strict generic narrowing](https://docs.astral.sh/ty/reference/configuration/#strict-generic-narrowing) and [strict equality semantics](https://docs.astral.sh/ty/reference/configuration/#strict-equality-semantics).
 - New rules for stricter type checking, including checks for [unsound returns](https://docs.astral.sh/ty/reference/rules/#unsound-return), [missing generic type arguments](https://docs.astral.sh/ty/reference/rules/#missing-type-argument), [disjoint casts](https://docs.astral.sh/ty/reference/rules/#disjoint-cast) and [redundant conditions](https://docs.astral.sh/ty/reference/rules/#redundant-condition).
 - Some of ty’s [advanced typing features](https://docs.astral.sh/ty/features/type-system/) like intersection types can now be used in type annotations through [ty-extensions](https://github.com/astral-sh/ty-extensions).
-- Added editor features including Go to Implementation, call and type hierarchies, and support for renaming files and packages.
+- Added editor features including [Go to Implementation](https://docs.astral.sh/ty/features/language-server/#diagnostics), call and type hierarchies, and support for [renaming files and packages](https://docs.astral.sh/ty/features/language-server/#code-actions-and-refactorings).
 
 Thank you to everyone who contributed!
 
