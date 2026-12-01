@@ -201,8 +201,9 @@ ignore-labels = [
     "release",
 ]
 changelog-ignore-authors = ["github-actions"]
-# Rooster defaults to a patch bump. Set the version explicitly for minor and major
-# releases following https://github.com/astral-sh/ty/blob/main/docs/reference/versioning.md
+# Using these settings, Rooster defaults to a patch bump. For minor and major releases,
+# set the version explicitly according to ty's versioning policy.
+# https://github.com/astral-sh/ty/blob/main/docs/reference/versioning.md
 major-labels = []
 minor-labels = []
 version-format = "cargo"
