@@ -10,12 +10,15 @@ that Django generates.
 We support the following features:
 
 - Type inference and assignment checking for model fields, including nullable fields declared with `null=True`.
-- Recognition of automatic `id` fields and the `pk` alias, whose type follows the model's primary key.
-- Inference of types for forward foreign-key relationships and their generated `<field>_id` attributes.
-    The ID type follows the related primary key or the field selected with `to_field`.
+- Recognition of automatic `id` fields on concrete models. When a model has a primary key,
+    the `pk` alias takes its type from that key.
+- Inference of types for forward foreign-key relationships, forward one-to-one relationships, and
+    their generated `<field>_id` attributes. The ID type follows the related primary key or the
+    field selected with `to_field`.
 - Inference of return types for `get_<field>_display()` methods generated for fields with choices.
 - Inference of return types for `get_next_by_<field>()` and `get_previous_by_<field>()` methods generated
     for non-nullable date and datetime fields.
+- Support for overriding a base model's `Meta` class.
 
 ### Fields and relationships
 
@@ -99,8 +102,9 @@ it checks the value against the field's type.
 
 - ty does not yet check field values or field names in model constructors, or field names in queries.
 
-- String references alone do not give ty enough information to infer a foreign key's target model.
-    Rather, you must provide an explicit annotation to supply the target type:
+- String references alone do not give ty enough information to infer the target model of a
+    foreign-key or one-to-one relationship. Rather, you must provide an explicit annotation to supply
+    the target type:
 
     ```python
     class Review(models.Model):

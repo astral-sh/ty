@@ -2,9 +2,9 @@
 
 ty has built-in type checking support for uses of the following libraries:
 
-- [Pydantic](pydantic.md)
-- [Django](django.md)
 - [attrs](attrs.md)
+- [Django](django.md)
+- [Pydantic](pydantic.md)
 
 Additionally, ty supports specialized language server behavior for the following libraries:
 
