@@ -53,11 +53,6 @@ The highlights above span several beta releases. The following changes are new i
 - Reduce allocations when parsing quoted annotations and other standalone expressions. ([#31159](https://github.com/astral-sh/ruff/pull/31159))
 - Reduce allocations when inferring arguments for calls to overloaded functions. ([#31164](https://github.com/astral-sh/ruff/pull/31164))
 
-#### Contributors since 0.0.115
-
-- [@charliermarsh](https://github.com/charliermarsh)
-- [@MichaReiser](https://github.com/MichaReiser)
-
 ## 0.0.115
 
 Released on 2026-11-30.
