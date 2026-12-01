@@ -113,10 +113,6 @@ example, if your project disables [`index-out-of-bounds`](./reference/rules.md#i
 ty skips that rule in `scripts/example.py`. An [`override`](./reference/configuration.md#overrides)
 for `scripts/*.py` can turn the rule back on for that file.
 
-One exception is [`environment.root`](./reference/configuration.md#root), the list of directories
-ty searches for first-party modules. ty treats scripts with inline metadata as standalone programs,
-so this list defaults to `[]` even if the project configures its own roots.
-
 ty also respects the script's Python version requirements. Changing `requires-python` to
 `">=3.13"` makes ty check `scripts/example.py` against Python 3.13, even if the project targets
 Python 3.12.
@@ -141,12 +137,3 @@ same syntax as in `pyproject.toml`.
 The inline table replaces the project settings and overrides for the script, even if it is empty.
 With this configuration, ty continues to use uv for the script, treats `index-out-of-bounds` as a
 warning, and uses its defaults for other settings.
-
-If `scripts/example.py` imports a sibling module, add the script's directory to `environment.root`
-in the inline metadata above. ty resolves `.` relative to the script's directory, so it finds
-`scripts/helper.py` when checking `import helper`.
-
-```python
-# [tool.ty.environment]
-# root = ["."]
-```

@@ -40,7 +40,7 @@ By default, ty excludes a [variety of commonly ignored directories](./reference/
     exclude = ["!**/dist/"]
     ```
 
-By default, ty ignores files listed in an `.ignore` file or, if the project is inside a git repository, a `.gitignore` file. To disable this functionality, set [`respect-ignore-files`](./reference/configuration.md#respect-ignore-files) to `false`.
+By default, ty ignores files listed in an `.ignore` or `.gitignore` file. To disable this functionality, set [`respect-ignore-files`](./reference/configuration.md#respect-ignore-files) to `false`.
 
 ## Explicit targets
 
@@ -74,7 +74,7 @@ The following syntax applies to both settings.
 
 !!! warning
 
-    An `include` pattern like `**/src` can slow down file discovery because ty has to search for matching directories at every depth.
+    A prefix `include` pattern like `**/src` can notably slow down file discovery.
 
 All fields accepting patterns use the reduced portable glob syntax from [PEP 639](https://peps.python.org/pep-0639/#add-license-FILES-key), with the addition that characters can be escaped with a backslash.
 
