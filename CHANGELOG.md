@@ -24,7 +24,7 @@ You can install ty with `uv tool install ty@latest` or use the [VS Code extensio
 
 Thank you to everyone who contributed!
 
-Core team: [@AlexWaygood](https://github.com/AlexWaygood), [@BurntSushi](https://github.com/BurntSushi), [@Gankra](https://github.com/Gankra), [@carljm](https://github.com/carljm), [@sharkdp](https://github.com/sharkdp), [@dhruvmanila](https://github.com/dhruvmanila), [@dcreager](https://github.com/dcreager), [@ibraheemdev](https://github.com/ibraheemdev), [@oconnor663](https://github.com/oconnor663), [@lerebear](https://github.com/lerebear), [@MichaReiser](https://github.com/MichaReiser), [@mtshiba](https://github.com/mtshiba).
+Core team: [@AlexWaygood](https://github.com/AlexWaygood), [@BurntSushi](https://github.com/BurntSushi), [@carljm](https://github.com/carljm), [@dcreager](https://github.com/dcreager), [@dhruvmanila](https://github.com/dhruvmanila), [@Gankra](https://github.com/Gankra), [@ibraheemdev](https://github.com/ibraheemdev), [@lerebear](https://github.com/lerebear), [@MichaReiser](https://github.com/MichaReiser), [@mtshiba](https://github.com/mtshiba), [@oconnor663](https://github.com/oconnor663), [@sharkdp](https://github.com/sharkdp).
 
 ### Versioning policy
 
