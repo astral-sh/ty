@@ -203,10 +203,11 @@ ignore-labels = [
 ]
 changelog-ignore-authors = ["github-actions"]
 # Rooster defaults to a minor bump. A patch bump requires the `bug` label on
-# every included pull request. Override the version as needed to follow
+# every included pull request. The `breaking` label takes precedence.
+# Override the version as needed to follow
 # https://github.com/astral-sh/ty/blob/main/docs/reference/versioning.md
 major-labels = []
-minor-labels = []
+minor-labels = ["breaking"]
 patch-labels = ["bug"]
 default-bump-type = "minor"
 version-format = "cargo"
