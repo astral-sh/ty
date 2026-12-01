@@ -32,6 +32,6 @@ body:
     attributes:
       label: Version
       description: What version of ty are you using? (see `ty version`)
-      placeholder: e.g., ty 0.0.1 (ff9000864 2025-05-06)
+      placeholder: e.g., ty 1.0.0
     validations:
       required: false
