@@ -55,7 +55,7 @@ By default, paths that are passed as positional arguments to `ty check` are incl
 
 ## Include and exclude syntax
 
-Both `include` and `exclude` support glob patterns. In a configuration file, ty resolves relative patterns from the project root. On the command line, it resolves them from the current working directory, even when you pass `--project`.
+Both `include` and `exclude` support glob patterns. In a configuration file, ty resolves relative patterns from the project root. On the command line, it resolves them from the current working directory.
 
 For example, `exclude = ["generated/"]` in `ty.toml` excludes the `generated` directory at the project root. If you run `ty check --exclude generated/` from the `tests` directory, the command-line pattern excludes `tests/generated/`. To exclude directories named `generated` at any depth in the project, use `exclude = ["**/generated/"]` in `ty.toml`.
 
