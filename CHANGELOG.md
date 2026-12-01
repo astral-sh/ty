@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.0.0
+
+Unreleased.
+
+This is the first stable release of ty, our Python type checker and language server. We're now ready to recommend ty for production use to all users. See our [announcement](https://astral.sh/blog/ty-1.0) for benchmarks, examples, and an overview of the improvements since Beta.
+
+You can install ty with `uv tool install ty@latest` or use the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=astral-sh.ty).
+
+As part of our commitment to stability, we're introducing a [versioning policy](https://docs.astral.sh/ty/reference/versioning/). Changes to type-checking behavior that can introduce new errors will be included in minor releases, while patch releases contain bug fixes.
+
+### Highlights since Beta
+
+- ty is now the fastest type checker on 16 of 18 [benchmark projects](https://github.com/astral-sh/ty/blob/85ada5cae6c5f0233d7e33452bae8dcd7ddad25b/BENCHMARKS.md) and the fastest language server on 14 of 17.
+- Increased the share of fully passing files in Python's [typing conformance suite](https://github.com/python/typing/blob/07c1001873e9a105a47a23cf6f0d0db1c7b42252/conformance/README.md) from 29% to 95%, compared with 57% for [mypy](https://github.com/python/typing/tree/07c1001873e9a105a47a23cf6f0d0db1c7b42252/conformance/results/mypy).
+- Added a new generic solver, better bidirectional inference, and more precise inference for unannotated code.
+- Added support for [Pydantic](https://docs.astral.sh/ty/features/third-party/pydantic/), [Django](https://docs.astral.sh/ty/features/third-party/django/) (with `django-types`), [attrs](https://docs.astral.sh/ty/features/third-party/attrs/), and [pytest](https://docs.astral.sh/ty/features/third-party/pytest/).
+- Added opt-in [return type inference](https://docs.astral.sh/ty/reference/configuration/#return-type-inference) with `analysis.return-type-inference = "always"`.
+- Added automatic fixes (`--fix`), suppression generation (`--add-ignore`), and preview [diagnostic baselines](https://docs.astral.sh/ty/reference/configuration/#baseline) for gradual adoption.
+- Added preview [PEP 723 script support](https://docs.astral.sh/ty/scripts/) through uv, enabled with `project-manager.script = "uv"`.
+- Relaxed generic narrowing by default, with an opt-in [strict mode](https://docs.astral.sh/ty/reference/configuration/#strict-generic-narrowing).
+
+These improvements were released throughout the beta. The changelog below covers changes since 0.0.115.
+
+### Bug fixes
+
+- Avoid treating assignments to `global` or `nonlocal` variables inside nested functions as class attributes. This fixes incorrect attribute types when a class inherits an attribute with the same name. ([#31143](https://github.com/astral-sh/ruff/pull/31143))
+- Preserve string and bytes literals that are not covered by a sequence type when simplifying a union. This fixes incorrect errors that depended on the order of the union members. ([#30996](https://github.com/astral-sh/ruff/pull/30996))
+
+### LSP server
+
+- Avoid unnecessary type inference when finding references, renaming symbols, or highlighting references by skipping strings that cannot contain the requested name. ([#30681](https://github.com/astral-sh/ruff/pull/30681))
+
+### Memory usage improvements
+
+- Reduce allocations when parsing quoted annotations and other standalone expressions. ([#31159](https://github.com/astral-sh/ruff/pull/31159))
+- Reduce allocations when inferring arguments for calls to overloaded functions. ([#31164](https://github.com/astral-sh/ruff/pull/31164))
+
+### Contributors
+
+- [@AlexWaygood](https://github.com/AlexWaygood)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@lerebear](https://github.com/lerebear)
+
 ## 0.0.115
 
 Released on 2026-11-30.
