@@ -1,7 +1,7 @@
 [workspace]
 members = ["cargo:./ruff"]
 packages = ["ty"]
-version = "0.0.115"
+version = "1.0.0"
 
 # Config for 'dist'
 [dist]

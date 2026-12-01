@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.0.0
+
+Released on 2026-12-01.
+
+### Bug fixes
+
+- Exclude nested global and nonlocal writes from class namespaces ([#31143](https://github.com/astral-sh/ruff/pull/31143))
+- Preserve literals outside a sequence when simplifying unions ([#30996](https://github.com/astral-sh/ruff/pull/30996))
+- Recheck the project after applying fixes or adding ignore comments ([#31145](https://github.com/astral-sh/ruff/pull/31145))
+
+### LSP server
+
+- Skip unrelated strings when finding references ([#30681](https://github.com/astral-sh/ruff/pull/30681))
+
+### Performance improvements
+
+- Prepare fixes and ignore comments in parallel ([#31146](https://github.com/astral-sh/ruff/pull/31146))
+
+### Memory usage improvements
+
+- Allocate parser scratch buffers on demand for standalone expressions ([#31159](https://github.com/astral-sh/ruff/pull/31159))
+- Reserve space for known overloads when inferring call arguments ([#31164](https://github.com/astral-sh/ruff/pull/31164))
+
+### Contributors
+
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@MichaReiser](https://github.com/MichaReiser)
+
 ## 0.0.115
 
 Released on 2026-11-30.
