@@ -42,7 +42,7 @@ build-backend = "maturin"
 
 [dependency-groups]
 dev = ["prek==0.5.7"]
-release = ["rooster"]
+release = ["rooster==0.2.0"]
 docs = [
     "mdformat>=0.7.17",
     "mdformat-admon>=2.0.2",
@@ -139,10 +139,11 @@ build-constraint-dependencies = [
 
 [tool.uv.exclude-newer-package]
 certifi = "2026-10-20T02:24:17Z"
+rooster = "2026-12-01T19:01:14Z"
 
 [tool.uv.dependency-groups]
 dev = {requires-python = ">=3.12"}
-release = {requires-python = ">=3.12"}
+release = {requires-python = ">=3.14"}
 docs = {requires-python = ">=3.12"}
 docker = {requires-python = ">=3.12"}
 
@@ -201,11 +202,12 @@ ignore-labels = [
     "release",
 ]
 changelog-ignore-authors = ["github-actions"]
-# Using these settings, Rooster defaults to a minor bump if any included PR has the
-# `breaking` label and a patch bump otherwise. Override the version as needed to follow
+# Override the version as needed to follow
 # https://github.com/astral-sh/ty/blob/main/docs/reference/versioning.md
 major-labels = []
 minor-labels = ["breaking"]
+patch-labels = ["bug"]
+default-bump-type = "minor"
 version-format = "cargo"
 trim-title-prefixes = ["[ty]"]
 

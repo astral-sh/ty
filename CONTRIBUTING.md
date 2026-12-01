@@ -141,10 +141,11 @@ Preparation for the release is automated.
 
 1. Run the [Prepare release workflow](https://github.com/astral-sh/ty/actions/workflows/release-prepare.yml)
 
-    If you leave `version` blank, Rooster bumps the minor version if any included pull request has
-    the `breaking` label. Otherwise, it bumps the patch version. Set `version` explicitly when the
+    If you leave `version` blank, Rooster defaults to a minor bump. It selects a patch bump only
+    when every included pull request has the `bug` label. A `breaking` label takes precedence and
+    selects a minor bump. Set `version` explicitly when the
     [versioning policy](./docs/reference/versioning.md) calls for a different bump, for example a
-    minor release for a typeshed update or a major release for a significant breaking change.
+    major release for a significant breaking change.
 
     The release script will:
 
