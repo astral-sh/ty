@@ -201,8 +201,11 @@ ignore-labels = [
     "release",
 ]
 changelog-ignore-authors = ["github-actions"]
-major-labels = [] # We do not use the major version number yet
-minor-labels = [] # We do not use the minor version number yet
+# Using these settings, Rooster defaults to a minor bump if any included PR has the
+# `breaking` label and a patch bump otherwise. Override the version as needed to follow
+# https://github.com/astral-sh/ty/blob/main/docs/reference/versioning.md
+major-labels = []
+minor-labels = ["breaking"]
 version-format = "cargo"
 trim-title-prefixes = ["[ty]"]
 
