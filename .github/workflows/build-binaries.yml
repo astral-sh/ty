@@ -533,6 +533,7 @@ jobs:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-build') }}
     runs-on: depot-ubuntu-24.04-4
     strategy:
+      fail-fast: false
       matrix:
         platform:
           - target: armv7-unknown-linux-gnueabihf
@@ -624,6 +625,7 @@ jobs:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-build') }}
     runs-on: depot-ubuntu-24.04-4
     strategy:
+      fail-fast: false
       matrix:
         target:
           - x86_64-unknown-linux-musl
