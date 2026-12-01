@@ -1492,7 +1492,7 @@ docs = [
     { name = "mkdocs-material", marker = "python_full_version >= '3.12'", specifier = ">=9.7.0" },
     { name = "mkdocs-redirects", marker = "python_full_version >= '3.12'", specifier = ">=1.2.2" },
 ]
-release = [{ name = "rooster", marker = "python_full_version >= '3.14'", specifier = "==0.2.0" }]
+release = [{ name = "rooster", marker = "python_full_version >= '3.14'" }]
 
 [[package]]
 name = "typer"
