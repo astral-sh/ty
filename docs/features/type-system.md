@@ -26,16 +26,19 @@ based on intersections. For example, notice how we can call `obj.serialize_json(
 `.version` property in the following function:
 
 ```py
+import json
+
+
 def output_as_json(obj: Serializable) -> str:
     if isinstance(obj, Versioned):
         reveal_type(obj)  # reveals: Serializable & Versioned
 
-        return str({"data": obj.serialize_json(), "version": obj.version})
+        return json.dumps({"data": obj.serialize_json(), "version": obj.version})
     else:
         return obj.serialize_json()
 ```
 
-(Full example in the [playground](https://play.ty.dev/39241435-5e78-4ce9-817f-ce65be73a6ed))
+(Full example in the [playground](https://play.ty.dev/e5a20bf2-ab27-4a39-a412-6aba989cd96d))
 
 Intersections can also be built using gradual types like `Any` or its implicit counterpart
 `Unknown`. For example, imagine you call into untyped (third party) code that returns an object of

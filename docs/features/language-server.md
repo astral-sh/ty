@@ -150,7 +150,7 @@ within a few milliseconds, even on large projects.
 | [`typeHierarchy/*`][typehierarchy]                    | ✅ Supported     |                                                               |
 | [`workspace/diagnostic`][workspacediagnostic]         | ✅ Supported     |                                                               |
 | [`workspace/symbol`][workspacesymbol]                 | ✅ Supported     |                                                               |
-| [`workspace/willRenameFiles`][willrenamefiles]        | ❌ Not supported | [#1560]                                                       |
+| [`workspace/willRenameFiles`][willrenamefiles]        | ✅ Supported     | Updates imports when you rename a module or package           |
 
 ## LSP extensions
 
@@ -181,7 +181,6 @@ interface Diagnostic {
 
 For diagnostics that support this extension, `rendered` and `diagnostic_id` are either both present or both absent. Clients may use `diagnostic_id` to preserve the original identifier if they replace `Diagnostic.code` with a link to the rendered output. Clients must preserve `Diagnostic.data` when returning a diagnostic in a `textDocument/codeAction` request so that code actions continue to work.
 
-[#1560]: https://github.com/astral-sh/ty/issues/1560
 [callhierarchy]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#callHierarchy_incomingCalls
 [codeaction]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_codeAction
 [codelens]: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_codeLens

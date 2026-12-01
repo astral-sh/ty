@@ -84,7 +84,7 @@ class RetryPolicy(BaseModel):
     attempts: int = 3
 
 
-RetryPolicy(attempt=5)  # error: [pydantic-discarded-extra-argument]
+RetryPolicy(attempt=5)  # warning: [pydantic-discarded-extra-argument]
 ```
 
 At runtime, Pydantic ignores `attempt` and initializes `attempts` with its default value of `3`.
