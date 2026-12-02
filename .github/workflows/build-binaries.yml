@@ -152,11 +152,11 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           architecture: arm64
       - name: "Install uv for PGO training"
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           # renovate: datasource=github-release-attachments depName=astral-sh/uv
-          version: "0.13.10"
-          checksum: "e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d"
+          version: "0.13.12"
+          checksum: "d905e1a64548255c3ed1235fc933e5f7d0d5b7351d2b458c715d47577fe1412c"
           enable-cache: false
       - name: "Install LLVM profiling tools"
         id: pgo-toolchain
@@ -240,11 +240,11 @@ jobs:
           architecture: ${{ matrix.platform.arch }}
       - name: "Install uv for PGO training"
         if: ${{ matrix.platform.target == 'x86_64-pc-windows-msvc' }}
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           # renovate: datasource=github-release-attachments depName=astral-sh/uv
-          version: "0.13.10"
-          checksum: "297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683"
+          version: "0.13.12"
+          checksum: "12c4aa5774d2924cbc8b9b7a6b351951f9dfc5d7f11995742ed558434114bd1d"
           enable-cache: false
       - name: "Install LLVM profiling tools"
         id: pgo-toolchain
@@ -342,11 +342,11 @@ jobs:
           architecture: x64
       - name: "Install uv for PGO training"
         if: ${{ matrix.target == 'x86_64-unknown-linux-gnu' }}
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           # renovate: datasource=github-release-attachments depName=astral-sh/uv
-          version: "0.13.10"
-          checksum: "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+          version: "0.13.12"
+          checksum: "0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee"
           enable-cache: false
       - name: "Install LLVM profiling tools"
         id: pgo-toolchain
@@ -458,11 +458,11 @@ jobs:
           cache: ""
           python-version: ${{ env.PYTHON_VERSION }}
       - name: "Install uv for PGO training"
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           # renovate: datasource=github-release-attachments depName=astral-sh/uv
-          version: "0.13.10"
-          checksum: "14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
+          version: "0.13.12"
+          checksum: "33566e9a9736a658745e843cae59e9d749c46b370ec1a96394a1bbae4cfc64bc"
           enable-cache: false
       - name: "Install LLVM profiling tools"
         id: pgo-toolchain
