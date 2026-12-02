@@ -1,6 +1,6 @@
 # Exit codes
 
-The ty command line interface uses the following exit codes:
+The `ty check` command uses the following exit codes:
 
 | Exit code | Description                                                |
 | :-------- | :--------------------------------------------------------- |
