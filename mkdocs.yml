@@ -74,7 +74,7 @@ plugins:
         ty includes both a CLI (`ty check`) and a language server (`ty server`) for editor integration.
 
         When fetching documentation, use explicit `index.md` paths for directories, e.g.,
-        `https://docs.astral.sh/ty/features/third-party/index.md`. This returns clean markdown instead
+        `https://docs.astral.sh/ty/features/type-system/index.md`. This returns clean markdown instead
         of rendered HTML with JS/CSS.
       sections:
         Guides:
