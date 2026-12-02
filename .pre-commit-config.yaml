@@ -9,7 +9,7 @@ exclude: |
 repos:
   # Priority 0: Read-only hooks; hooks that modify disjoint file types.
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: ff1cab3c9239da1d9baa5c733e6567ec3d86d536 # frozen: 0.13.11
+    rev: 0948b7db0bf782a0cf57e1f3ddf12a9a05ef6d40 # frozen: 0.13.12
     hooks:
       - id: uv-lock
         priority: 0
