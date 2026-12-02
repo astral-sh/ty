@@ -6,8 +6,9 @@ dependencies = []
 description = "An extremely fast Python type checker, written in Rust."
 readme = "README.md"
 authors = [
-    { name = "Astral Software Inc.", email = "hey@astral.sh" },
+    { name = "Astral Software Inc." },
     { name = "OpenAI" },
+    { email = "hey@astral.sh" },
 ]
 keywords = ["ty", "typing", "analysis", "check"]
 classifiers = [
