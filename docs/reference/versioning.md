@@ -18,9 +18,10 @@ Preview features are unstable and may change or be removed in any release, inclu
 The versioning policy above applies to the ty binary. The Rust interfaces of ty’s crates do not
 follow semantic versioning.
 
-Library crates published as part of ty releases provide **no stability guarantees**. Their Rust
-interfaces are considered internal and unstable. Consequently, they are versioned as `0.0.x`. The
-patch version is incremented on every ty release, regardless of changes to the crate.
+The ty library crates provide **no stability guarantees**. Their Rust interfaces are considered
+internal and unstable. Consequently, they are versioned as `0.0.x`. Since these crates are developed
+on the Ruff repository, their patch version is incremented on every Ruff release, regardless of whether
+they were changed or not.
 
 ## Minimum supported Rust version
 
