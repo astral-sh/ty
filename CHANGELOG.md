@@ -1,5 +1,80 @@
 # Changelog
 
+## 1.1.0
+
+Released on 2026-12-03.
+
+### Bug fixes
+
+- Check subscript assignments on negated types ([#30011](https://github.com/astral-sh/ruff/pull/30011))
+- Django: Follow the stored ID when `to_field` points to a relation ([#31268](https://github.com/astral-sh/ruff/pull/31268))
+- Model Django `pk` as a writable property ([#31269](https://github.com/astral-sh/ruff/pull/31269))
+- Preserve `Hashable` narrowing for `NewType`s based on `object` ([#31232](https://github.com/astral-sh/ruff/pull/31232))
+- Preserve `NewType` when solving `Self` through a protocol ([#31211](https://github.com/astral-sh/ruff/pull/31211))
+- Preserve base-class attribute types on `NewType` instances ([#31234](https://github.com/astral-sh/ruff/pull/31234))
+- Report IPython escape commands in type expressions instead of panicking ([#31238](https://github.com/astral-sh/ruff/pull/31238))
+- Report all classes in overlapping inheritance cycles ([#31298](https://github.com/astral-sh/ruff/pull/31298))
+- Restrict notebook document highlights and symbols to the requested cell ([#31243](https://github.com/astral-sh/ruff/pull/31243))
+- Skip lambda bodies when collecting loop bindings ([#31150](https://github.com/astral-sh/ruff/pull/31150))
+- Split unreachable-code hints at notebook cell boundaries ([#31248](https://github.com/astral-sh/ruff/pull/31248))
+
+### LSP server
+
+- Avoid resolving the document URI for each semantic token ([#30669](https://github.com/astral-sh/ruff/pull/30669))
+- Django: auto-completion for generated members ([#31272](https://github.com/astral-sh/ruff/pull/31272))
+- Fix selection expansion in notebook cells ([#31241](https://github.com/astral-sh/ruff/pull/31241))
+- Highlight escape sequences in string literals ([#31239](https://github.com/astral-sh/ruff/pull/31239))
+
+### CLI
+
+- Improve readability of progress bars ([#31200](https://github.com/astral-sh/ruff/pull/31200))
+- Show file progress while fixing and rechecking the project ([#31147](https://github.com/astral-sh/ruff/pull/31147))
+
+### Diagnostic improvements
+
+- Add autofixes for `mismatched-*-name` diagnostics ([#30628](https://github.com/astral-sh/ruff/pull/30628))
+
+### Performance improvements
+
+- Defer parameter unions when filtering overloads ([#31250](https://github.com/astral-sh/ruff/pull/31250))
+- Keep declared variance with each generic parameter ([#31173](https://github.com/astral-sh/ruff/pull/31173))
+- Reduce memory use when looking up inherited methods on large unions ([#31288](https://github.com/astral-sh/ruff/pull/31288))
+- Reuse the semantic index when opening and closing files ([#31252](https://github.com/astral-sh/ruff/pull/31252))
+- Skip `ParamSpec` bookkeeping when specializing types without signatures ([#31195](https://github.com/astral-sh/ruff/pull/31195))
+- Skip redundant merges at exception handlers ([#31260](https://github.com/astral-sh/ruff/pull/31260))
+
+### Memory usage improvements
+
+- Finish use-def maps when leaving independent scopes ([#31171](https://github.com/astral-sh/ruff/pull/31171))
+- Keep one live definition inline and use ThinVec for longer lists ([#31168](https://github.com/astral-sh/ruff/pull/31168))
+- Share parameter lists that survive type mapping unchanged ([#31161](https://github.com/astral-sh/ruff/pull/31161))
+- Share the operands of opposite redundancy checks ([#31182](https://github.com/astral-sh/ruff/pull/31182))
+
+### Core type checking
+
+- Group equivalent TypedDict.get keys ([#30897](https://github.com/astral-sh/ruff/pull/30897))
+- Handle incoming cycle-initial callable signatures ([#29818](https://github.com/astral-sh/ruff/pull/29818))
+- Infer the return type of `struct.unpack_from` from the format string ([#31230](https://github.com/astral-sh/ruff/pull/31230))
+- Recognize `from pkgutil import extend_path` in legacy namespace packages ([#31274](https://github.com/astral-sh/ruff/pull/31274))
+
+### Other changes
+
+- Explain third-party type stubs in the migration guide ([#5207](https://github.com/astral-sh/ty/pull/5207))
+- Update Rooster to configure desired `bug` label patch release behavior ([#5173](https://github.com/astral-sh/ty/pull/5173))
+
+### Contributors
+
+- [@AlexWaygood](https://github.com/AlexWaygood)
+- [@ambujone](https://github.com/ambujone)
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@dcreager](https://github.com/dcreager)
+- [@MichaReiser](https://github.com/MichaReiser)
+- [@sharkdp](https://github.com/sharkdp)
+- [@tamird](https://github.com/tamird)
+- [@Viicos](https://github.com/Viicos)
+- [@zaniebot](https://github.com/zaniebot)
+
 ## 1.0.0
 
 Released on 2026-12-01.
