@@ -156,10 +156,10 @@ COPY --from=ghcr.io/astral-sh/ty:latest /ty /bin/
 
 The following tags are available:
 
-- `ghcr.io/astral-sh/ty:latest`
-- `ghcr.io/astral-sh/ty:{major}.{minor}.{patch}`, e.g., `ghcr.io/astral-sh/ty:1.1.0`
-- `ghcr.io/astral-sh/ty:{major}.{minor}`, e.g., `ghcr.io/astral-sh/ty:1.0` (the latest patch
-    version)
+- `ghcr.io/astral-sh/ty:latest` for the latest release
+- `ghcr.io/astral-sh/ty:{major}.{minor}.{patch}` for a specific release, e.g.,
+    `ghcr.io/astral-sh/ty:1.1.0`
+- `ghcr.io/astral-sh/ty:{major}.{minor}` for the latest patch release in that minor series
 
 ### Using ty with Bazel
 
