@@ -1,5 +1,77 @@
 # Changelog
 
+## 1.2.0
+
+Released on 2026-12-05.
+
+### Bug fixes
+
+- Account for the candidate limit when estimating solver visits ([#31296](https://github.com/astral-sh/ruff/pull/31296))
+- Fix a panic and a hang when inferring recursive function decorators ([#31517](https://github.com/astral-sh/ruff/pull/31517))
+- Fix a panic when inferring recursive enum member values ([#31514](https://github.com/astral-sh/ruff/pull/31514))
+- Fix stack overflow when comparing recursive generic protocols ([#29919](https://github.com/astral-sh/ruff/pull/29919))
+- Infer ParamSpecs from whole unions ([#31209](https://github.com/astral-sh/ruff/pull/31209))
+- Narrow tagged unions through nested type aliases ([#31210](https://github.com/astral-sh/ruff/pull/31210))
+- Preserve `NewType` when binding `Self` in callbacks ([#31231](https://github.com/astral-sh/ruff/pull/31231))
+- Resolve `auto()` in tuple-valued enum members ([#31417](https://github.com/astral-sh/ruff/pull/31417))
+- Widen growing recursive types based on their structure ([#30240](https://github.com/astral-sh/ruff/pull/30240))
+
+### LSP server
+
+- Avoid quadratic scans when computing folding ranges on long lines ([#31525](https://github.com/astral-sh/ruff/pull/31525))
+- Resolve only names that can conflict with an inlay hint import ([#30694](https://github.com/astral-sh/ruff/pull/30694))
+- Reuse reachable class lists across implementation searches ([#30712](https://github.com/astral-sh/ruff/pull/30712))
+
+### Performance improvements
+
+- Avoid a temporary allocation when specializing generics with one argument ([#31206](https://github.com/astral-sh/ruff/pull/31206))
+- Avoid exponential narrowing after mapping class patterns ([#31279](https://github.com/astral-sh/ruff/pull/31279))
+- Cache which type variables receive each candidate bound ([#31401](https://github.com/astral-sh/ruff/pull/31401))
+- Check each lower bound for type variables once per walk ([#31400](https://github.com/astral-sh/ruff/pull/31400))
+- Choose a better variable order when checking upper bounds during a solve ([#31367](https://github.com/astral-sh/ruff/pull/31367))
+- Defer source order lookups for symbolic lower bounds ([#31404](https://github.com/astral-sh/ruff/pull/31404))
+- Only shrink token buffers we cache ([#31441](https://github.com/astral-sh/ruff/pull/31441))
+- Parallelize scope inference ([#31329](https://github.com/astral-sh/ruff/pull/31329))
+- Read dense constraint paths in source order ([#31406](https://github.com/astral-sh/ruff/pull/31406))
+- Reject a lower bound when the first upper bound rules it out ([#31402](https://github.com/astral-sh/ruff/pull/31402))
+- Reuse narrowing constraints across short-circuit branches ([#31463](https://github.com/astral-sh/ruff/pull/31463))
+- Reuse normalized prefixes when extending unions ([#29304](https://github.com/astral-sh/ruff/pull/29304))
+- Reuse source positions when encoding semantic tokens ([#31506](https://github.com/astral-sh/ruff/pull/31506))
+- Reuse the builder state when extending wide intersections ([#30769](https://github.com/astral-sh/ruff/pull/30769))
+- Share variance equations for recursive unions ([#31365](https://github.com/astral-sh/ruff/pull/31365))
+- Short-circuit comparisons of identical type variables ([#31403](https://github.com/astral-sh/ruff/pull/31403))
+- Skip collecting diagnostic evidence when no type variable needs it ([#31405](https://github.com/astral-sh/ruff/pull/31405))
+- Skip redundant comparisons when building wide unions ([#31259](https://github.com/astral-sh/ruff/pull/31259))
+- Speed up `TypedDict` copies with keyword overrides ([#31456](https://github.com/astral-sh/ruff/pull/31456))
+- Speed up membership tests on large literal unions ([#31447](https://github.com/astral-sh/ruff/pull/31447))
+- Stop evaluating literal operations once the result is known ([#31448](https://github.com/astral-sh/ruff/pull/31448))
+
+### Memory usage improvements
+
+- Avoid quadratic memory use when comparing enums with possible aliases ([#31290](https://github.com/astral-sh/ruff/pull/31290))
+- Defer parameter definitions for unused stub functions ([#31185](https://github.com/astral-sh/ruff/pull/31185))
+- Defer tokens for installed packages and bundled stubs ([#31175](https://github.com/astral-sh/ruff/pull/31175))
+- Discard unreachable branch exits in `if` and `match` ([#31445](https://github.com/astral-sh/ruff/pull/31445))
+- Keep tuple inference off the stack for other expressions ([#31427](https://github.com/astral-sh/ruff/pull/31427))
+- Reduce memory use for long chains of literal comparisons ([#31418](https://github.com/astral-sh/ruff/pull/31418))
+- Reduce stack usage when inferring expressions without a cache ([#31426](https://github.com/astral-sh/ruff/pull/31426))
+- Share literal exclusions after simplifying intersections ([#31458](https://github.com/astral-sh/ruff/pull/31458))
+- Skip import resolution when following local assignments ([#31254](https://github.com/astral-sh/ruff/pull/31254))
+- Skip rebuilding intersections in `isinstance` when nothing needs expanding ([#31471](https://github.com/astral-sh/ruff/pull/31471))
+
+### Core type checking
+
+- Ignore constraint provenance when detecting contradictions ([#31286](https://github.com/astral-sh/ruff/pull/31286))
+
+### Contributors
+
+- [@AlexWaygood](https://github.com/AlexWaygood)
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@dcreager](https://github.com/dcreager)
+- [@ibraheemdev](https://github.com/ibraheemdev)
+- [@MichaReiser](https://github.com/MichaReiser)
+
 ## 1.1.0
 
 Released on 2026-12-03.
