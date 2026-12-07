@@ -2,7 +2,10 @@
 
 ## Reporting a vulnerability
 
-If you have found a possible vulnerability, please email `security at astral dot sh`.
+If you have found a possible vulnerability in ty, please use GitHub's
+[Private Vulnerability Reporting](https://github.com/astral-sh/ty/security/advisories/new) feature.
+
+See also [Astral's security policy](https://github.com/astral-sh/.github/blob/main/SECURITY.md).
 
 ## Bug bounties
 
