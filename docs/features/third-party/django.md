@@ -1,6 +1,6 @@
 # Django
 
-ty has built-in support for type inference of Django models when the `django-types` stub package is installed.
+ty has built-in support for type inference of Django models when the `django-stubs` stub package is installed.
 
 ## Features
 
@@ -47,7 +47,7 @@ reveal_type(review.book_id)  # revealed: str
 reveal_type(review.id)  # revealed: int
 reveal_type(review.pk)  # revealed: int
 
-book.title = 3  # error: [invalid-assignment]
+book.title = b"invalid"  # error: [invalid-assignment]
 ```
 
 ### Generated methods
@@ -70,16 +70,12 @@ def show_generated_methods(article: Article) -> None:
 
 ## Setup
 
-Install [`django-types`](https://github.com/sbdchd/django-types) in the
+Install [`django-stubs`](https://github.com/typeddjango/django-stubs) version 6.1.3 or later in the
 [Python environment ty uses for your project](../../modules.md#python-environment):
 
 ```shell
-uv add --dev django-types
+uv add --dev django-stubs
 ```
-
-!!! note
-
-    Support for the alternative `django-stubs` package is planned, but for now you must use `django-types` exclusively to avoid conflicting stub files.
 
 ## Differences from runtime behavior
 
@@ -89,14 +85,16 @@ Django's runtime behavior. The following sections describe notable instances of 
 ### Automatic primary keys
 
 If you create an instance without supplying its automatic primary key, Django leaves `id` and
-`pk` as `None` until the first save. ty gives these attributes type `int` throughout. For more
-details, see [Django's guide to automatic primary keys](https://docs.djangoproject.com/en/5.2/ref/models/instances/#auto-incrementing-primary-keys).
+`pk` as `None` until the first save. You can also assign `None` to either attribute to clear the
+key before saving a copy of the instance. ty accepts these assignments but always infers `int`
+when you read either attribute. For more details, see
+[Django's guide to automatic primary keys](https://docs.djangoproject.com/en/5.2/ref/models/instances/#auto-incrementing-primary-keys).
 
 ### Assignments
 
 Django accepts `book.title = 3` and converts the value to a string when saving it to the database.
-The attribute on the instance remains an integer. ty reports an incompatible assignment because
-it checks the value against the field's type.
+The attribute on the instance remains an integer until you reload it from the database. ty accepts
+the assignment and infers `str` for `book.title` throughout.
 
 ## Known limitations
 
