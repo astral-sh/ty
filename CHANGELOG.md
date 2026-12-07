@@ -6,43 +6,44 @@ Released on 2026-12-07.
 
 ### Breaking changes
 
-- Switch Django support to django-stubs ([#29731](https://github.com/astral-sh/ruff/pull/29731))
+- Built-in Django model inference now uses `django-stubs`. Replace `django-types` with `django-stubs` 6.1.3 or later in the Python environment ty uses for your project. With the new stubs, ty accepts ISO-formatted strings for date fields and lets you clear an automatic primary key by assigning `None` to `id` or `pk`. Reads of either attribute still infer `int`. ([#29731](https://github.com/astral-sh/ruff/pull/29731))
 
 ### Bug fixes
 
-- Fix a panic when looking up bindings for missing expressions ([#31563](https://github.com/astral-sh/ruff/pull/31563))
-- Fix pytest fixture navigation with custom import roots ([#31387](https://github.com/astral-sh/ruff/pull/31387))
-- Infer argument context from individual `TypeVarTuple` elements ([#31518](https://github.com/astral-sh/ruff/pull/31518))
-- Preserve `Never` arguments and parameters during overload filtering ([#30930](https://github.com/astral-sh/ruff/pull/30930))
-- Resolve overloads for type variables with union bounds ([#31531](https://github.com/astral-sh/ruff/pull/31531))
+- Fix crashes when checking incomplete Python code, including missing tuple elements in enum member values, missing field names in `attrs` default decorators, and missing comparison operands when the opt-in `redundant-condition-strict` rule suggests an `assert_never` call. ([#31563](https://github.com/astral-sh/ruff/pull/31563))
+- Fix Go to Definition and Find References for pytest fixtures when `environment.root` excludes the project root. ty now searches for `conftest.py` files up to the project root, including fixtures registered through `pytest_plugins` in those files. ([#31387](https://github.com/astral-sh/ruff/pull/31387))
+- Avoid false `no-matching-overload` errors when an argument's type variable has a union bound. When ty needs to split the bound, it combines the matching return types if every alternative still possible after narrowing matches an overload. ([#31531](https://github.com/astral-sh/ruff/pull/31531))
+- Use the corresponding `TypeVarTuple` element as the expected type for each argument whose position is known. This prevents extra tuple nesting in nested generic calls and avoids false `no-matching-overload` errors. ([#31518](https://github.com/astral-sh/ruff/pull/31518))
+- Resolve overloaded calls more accurately when arguments or parameters have type `Never`, including aliases of `Never` and unpacked tuple elements. Keeping each argument matched to its parameter lets ty select an overload when it can and preserve genuine ambiguities. ([#30930](https://github.com/astral-sh/ruff/pull/30930))
 
 ### LSP server
 
-- Recognize fixtures declared with `@pytest_asyncio.fixture` ([#31532](https://github.com/astral-sh/ruff/pull/31532))
+- Support Go to Definition and Find References for fixtures declared with `@pytest_asyncio.fixture`, including when one fixture requests another. ([#31532](https://github.com/astral-sh/ruff/pull/31532))
 
 ### Performance improvements
 
-- Avoid expanding narrowed enums into unions for member comparisons ([#31574](https://github.com/astral-sh/ruff/pull/31574))
-- Avoid pairwise comparisons between a scalar enum and its values ([#31549](https://github.com/astral-sh/ruff/pull/31549))
-- Cache file and program IDs on `SemanticIndex` ([#31593](https://github.com/astral-sh/ruff/pull/31593))
-- Check for conflicting `TypedDict` tags before comparing recursive fields ([#31577](https://github.com/astral-sh/ruff/pull/31577))
-- Flatten nominal instance and subclass storage to simplify type equality ([#31578](https://github.com/astral-sh/ruff/pull/31578))
-- Reduce the cost of building and awaiting wide coroutine unions ([#31553](https://github.com/astral-sh/ruff/pull/31553))
-- Reuse method variance checks across edits and share union variance terms ([#31198](https://github.com/astral-sh/ruff/pull/31198))
-- Reuse narrowing across repeated guarded calls ([#31552](https://github.com/astral-sh/ruff/pull/31552))
-- Skip redundancy checks between class methods on unrelated receivers ([#31551](https://github.com/astral-sh/ruff/pull/31551))
-- Skip unrelated instance types when adding class objects to a union ([#31507](https://github.com/astral-sh/ruff/pull/31507))
-- Stop building constraints at the first counterexample to subtyping ([#31261](https://github.com/astral-sh/ruff/pull/31261))
-- Subtract literal exclusions directly from unions ([#31548](https://github.com/astral-sh/ruff/pull/31548))
+- Speed up `==` and `!=` comparisons such as `x == y.value` for large `StrEnum` or `IntEnum` types with distinct values and built-in comparison methods. ([#31549](https://github.com/astral-sh/ruff/pull/31549))
+- Speed up checking large registries that store class objects when the annotation lists instance types, as when checking a class registry annotated with `dict[str, A | B]`. ([#31507](https://github.com/astral-sh/ruff/pull/31507))
+- Speed up checking calls to inherited class methods on large unions of unrelated classes, such as `model_validate` on a class selected from a Pydantic model registry. ([#31551](https://github.com/astral-sh/ruff/pull/31551))
+- Speed up checking async calls and `await` expressions that can involve many coroutine types with unrelated return types, such as fetching an event from a Stripe webhook. ([#31553](https://github.com/astral-sh/ruff/pull/31553))
+- Compare recursive `TypedDict` variants faster when they require different string literals for the same key, as with the `type` tag in Pydantic schemas. ([#31577](https://github.com/astral-sh/ruff/pull/31577))
+- Speed up long sequences of `if` statements that test the same variable before calling a function, such as dispatch code with successive string comparisons. ([#31552](https://github.com/astral-sh/ruff/pull/31552))
+- Speed up narrowing in `match` statements that rule out many literal values, such as sequence patterns with many alternatives matched against a union of tuple types. ([#31548](https://github.com/astral-sh/ruff/pull/31548))
+- Speed up `==` and `!=` checks against enum members after earlier branches have ruled out some members. This applies when the comparison uses a built-in method and ty knows distinct members compare unequal. ([#31574](https://github.com/astral-sh/ruff/pull/31574))
+- Refresh editor diagnostics faster when an edit changes the inferred variance of an imported generic type and the importing methods still satisfy their declared variance. ([#31198](https://github.com/astral-sh/ruff/pull/31198))
+- Infer the variance of type parameters faster when multiple fields refer back to the same recursive union. ([#31198](https://github.com/astral-sh/ruff/pull/31198))
+- Speed up checks that ask whether a subtype relationship holds for every specialization of a generic type. ty can stop as soon as a source union member or a target callable overload rules it out. ([#31261](https://github.com/astral-sh/ruff/pull/31261))
+- Speed up type comparisons involving class instances and types such as `type[C]`, including when checking a return value against its annotation. ([#31578](https://github.com/astral-sh/ruff/pull/31578))
+- Reduce the cost of inferring types for definitions by reusing file information across definitions in the same file. ([#31593](https://github.com/astral-sh/ruff/pull/31593))
 
 ### Memory usage improvements
 
-- Reduce memory usage for inherited `TypedDict` fields ([#31529](https://github.com/astral-sh/ruff/pull/31529))
-- Skip redundant comparisons when building unions of intersections ([#31444](https://github.com/astral-sh/ruff/pull/31444))
+- Use less memory when guarded `match` cases or nested `isinstance` checks leave many combinations of types possible. ([#31444](https://github.com/astral-sh/ruff/pull/31444))
+- Use less memory when checking `TypedDict` classes with many inherited fields, including calls to `get()` on those fields. ([#31529](https://github.com/astral-sh/ruff/pull/31529))
 
 ### Core type checking
 
-- Sync vendored typeshed stubs ([#30443](https://github.com/astral-sh/ruff/pull/30443)). [Typeshed diff](https://github.com/python/typeshed/compare/2e4d4dcf657f82305709bbe3e86bca4d27d4dd46...b58c757d72b22ec66223429669a91a86fd18ec7d)
+- Update the bundled Typeshed stubs, including annotations for `datetime` time zones and `memoryview` element types ([#30443](https://github.com/astral-sh/ruff/pull/30443)). [Typeshed diff](https://github.com/python/typeshed/compare/2e4d4dcf657f82305709bbe3e86bca4d27d4dd46...b58c757d72b22ec66223429669a91a86fd18ec7d)
 
 ### Contributors
 
