@@ -71,7 +71,7 @@ ty includes a standalone installer.
     Request a specific version by including it in the URL:
 
     ```console
-    $ curl -LsSf https://astral.sh/ty/1.2.0/install.sh | sh
+    $ curl -LsSf https://astral.sh/ty/1.3.0/install.sh | sh
     ```
 
 === "Windows"
@@ -87,7 +87,7 @@ ty includes a standalone installer.
     Request a specific version by including it in the URL:
 
     ```pwsh-session
-    PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/ty/1.2.0/install.ps1 | iex"
+    PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/ty/1.3.0/install.ps1 | iex"
     ```
 
 !!! tip
@@ -158,7 +158,7 @@ The following tags are available:
 
 - `ghcr.io/astral-sh/ty:latest` for the latest release
 - `ghcr.io/astral-sh/ty:{major}.{minor}.{patch}` for a specific release, e.g.,
-    `ghcr.io/astral-sh/ty:1.2.0`
+    `ghcr.io/astral-sh/ty:1.3.0`
 - `ghcr.io/astral-sh/ty:{major}.{minor}` for the latest patch release in that minor series
 
 ### Using ty with Bazel
