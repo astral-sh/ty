@@ -6,7 +6,7 @@ Released on 2026-12-07.
 
 ### Breaking changes
 
-- Built-in Django model inference now uses `django-stubs`. Replace `django-types` with `django-stubs` 6.1.3 or later in the Python environment ty uses for your project. With the new stubs, ty accepts ISO-formatted strings for date fields and lets you clear an automatic primary key by assigning `None` to `id` or `pk`. Reads of either attribute still infer `int`. ([#29731](https://github.com/astral-sh/ruff/pull/29731))
+- Built-in Django model inference now uses `django-stubs`. Replace `django-types` with `django-stubs` 6.1.3 or later in the Python environment ty uses for your project. Check out the [documentation](https://docs.astral.sh/ty/features/third-party/django/) for details. ([#29731](https://github.com/astral-sh/ruff/pull/29731))
 
 ### Bug fixes
 
