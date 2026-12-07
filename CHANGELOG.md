@@ -1,5 +1,57 @@
 # Changelog
 
+## 1.3.0
+
+Released on 2026-12-07.
+
+### Breaking changes
+
+- Switch Django support to django-stubs ([#29731](https://github.com/astral-sh/ruff/pull/29731))
+
+### Bug fixes
+
+- Fix a panic when looking up bindings for missing expressions ([#31563](https://github.com/astral-sh/ruff/pull/31563))
+- Fix pytest fixture navigation with custom import roots ([#31387](https://github.com/astral-sh/ruff/pull/31387))
+- Infer argument context from individual `TypeVarTuple` elements ([#31518](https://github.com/astral-sh/ruff/pull/31518))
+- Preserve `Never` arguments and parameters during overload filtering ([#30930](https://github.com/astral-sh/ruff/pull/30930))
+- Resolve overloads for type variables with union bounds ([#31531](https://github.com/astral-sh/ruff/pull/31531))
+
+### LSP server
+
+- Recognize fixtures declared with `@pytest_asyncio.fixture` ([#31532](https://github.com/astral-sh/ruff/pull/31532))
+
+### Performance improvements
+
+- Avoid expanding narrowed enums into unions for member comparisons ([#31574](https://github.com/astral-sh/ruff/pull/31574))
+- Avoid pairwise comparisons between a scalar enum and its values ([#31549](https://github.com/astral-sh/ruff/pull/31549))
+- Cache file and program IDs on `SemanticIndex` ([#31593](https://github.com/astral-sh/ruff/pull/31593))
+- Check for conflicting `TypedDict` tags before comparing recursive fields ([#31577](https://github.com/astral-sh/ruff/pull/31577))
+- Flatten nominal instance and subclass storage to simplify type equality ([#31578](https://github.com/astral-sh/ruff/pull/31578))
+- Reduce the cost of building and awaiting wide coroutine unions ([#31553](https://github.com/astral-sh/ruff/pull/31553))
+- Reuse method variance checks across edits and share union variance terms ([#31198](https://github.com/astral-sh/ruff/pull/31198))
+- Reuse narrowing across repeated guarded calls ([#31552](https://github.com/astral-sh/ruff/pull/31552))
+- Skip redundancy checks between class methods on unrelated receivers ([#31551](https://github.com/astral-sh/ruff/pull/31551))
+- Skip unrelated instance types when adding class objects to a union ([#31507](https://github.com/astral-sh/ruff/pull/31507))
+- Stop building constraints at the first counterexample to subtyping ([#31261](https://github.com/astral-sh/ruff/pull/31261))
+- Subtract literal exclusions directly from unions ([#31548](https://github.com/astral-sh/ruff/pull/31548))
+
+### Memory usage improvements
+
+- Reduce memory usage for inherited `TypedDict` fields ([#31529](https://github.com/astral-sh/ruff/pull/31529))
+- Skip redundant comparisons when building unions of intersections ([#31444](https://github.com/astral-sh/ruff/pull/31444))
+
+### Core type checking
+
+- Sync vendored typeshed stubs ([#30443](https://github.com/astral-sh/ruff/pull/30443)). [Typeshed diff](https://github.com/python/typeshed/compare/2e4d4dcf657f82305709bbe3e86bca4d27d4dd46...b58c757d72b22ec66223429669a91a86fd18ec7d)
+
+### Contributors
+
+- [@astral-automations-bot](https://github.com/astral-automations-bot)
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@lerebear](https://github.com/lerebear)
+- [@sharkdp](https://github.com/sharkdp)
+
 ## 1.2.0
 
 Released on 2026-12-05.
