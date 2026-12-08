@@ -175,11 +175,10 @@ jobs:
           persist-credentials: false
           submodules: recursive
       - name: "Install uv"
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # renovate: datasource=github-release-attachments depName=astral-sh/uv
-          version: "0.13.12"
-          checksum: "0bc2e0afabc7791518b20545e54bc5dec8c401b4063ce4b5060133a73210f8ee"
+          version: latest-known
+          require-checksums: true
           enable-cache: false
       - name: Install cached dist
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
