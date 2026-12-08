@@ -76,7 +76,12 @@ The following syntax applies to both settings.
 
     A prefix `include` pattern like `**/src` can notably slow down file discovery.
 
-All fields accepting patterns use the reduced portable glob syntax from [PEP 639](https://peps.python.org/pep-0639/#add-license-files-key), extended with backslash escapes and absolute paths starting with `/`.
+All fields accepting patterns use the reduced portable glob syntax from [PEP 639](https://peps.python.org/pep-0639/#add-license-files-key) with the following extensions.
+
+- A backslash can escape a special character. For example, `\*` matches a literal `*`.
+- Patterns starting with `/` are absolute. For example, if your project root is `/work/app`,
+    `generated/` in `ty.toml` matches `/work/app/generated/`, whereas `/generated/` matches
+    a directory at the filesystem root.
 
 ## Excluding files from virtual environments
 
