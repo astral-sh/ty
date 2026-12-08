@@ -76,7 +76,7 @@ The following syntax applies to both settings.
 
     A prefix `include` pattern like `**/src` can notably slow down file discovery.
 
-[PEP 639](https://peps.python.org/pep-0639/#add-license-files-key) requires relative paths. ty extends the glob syntax to support backslash escapes and absolute paths starting with `/`. On Unix, `/generated/` matches the `generated` directory at the filesystem root. In a `.gitignore` file, the same pattern matches a `generated` directory next to that file.
+All fields accepting patterns use the reduced portable glob syntax from [PEP 639](https://peps.python.org/pep-0639/#add-license-files-key), extended with backslash escapes and absolute paths starting with `/`.
 
 ## Excluding files from virtual environments
 
