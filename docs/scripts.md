@@ -9,7 +9,7 @@ versions or use different versions of the same package.
 !!! note "Preview"
 
     The uv integration for scripts is in preview and currently **off by default**. The minimum
-    supported versions are uv 0.12.3 and ty 0.0.76.
+    supported versions are uv 0.13.2 and ty 0.0.76.
 
 ## On the command line
 
