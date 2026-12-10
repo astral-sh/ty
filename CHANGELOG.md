@@ -1,5 +1,82 @@
 # Changelog
 
+## 1.4.0
+
+Released on 2026-12-10.
+
+### Breaking changes
+
+- Require uv 0.13.2 or newer when uv integration is enabled for a project or a PEP 723 script. Upgrade uv to continue using the integration. ([#31675](https://github.com/astral-sh/ruff/pull/31675))
+- Rename `unused-awaitable` to `unused-coroutine`. The old name still works with a warning, and `ty check --fix` updates affected suppression comments. ([#31644](https://github.com/astral-sh/ruff/pull/31644))
+
+### Bug fixes
+
+- Preserve `datetime` subclasses when calling inherited constructors and factory methods such as `now()`. The bundled Typeshed stubs again use one `datetime` type for both naive and aware values, so type checking no longer distinguishes them in comparisons or subtraction. ([#31728](https://github.com/astral-sh/ruff/pull/31728)). We recommend using a modern library such as [`whenever`](https://github.com/ariebovenberg/whenever) if you want to distinguish between naive and timezone-aware datetimes in your type annotations.
+- Report the opt-in `missing-direct-dependency` diagnostic for imports from packages that are still installed after you remove them from a project's `pyproject.toml` or a PEP 723 script's dependency list. ([#29673](https://github.com/astral-sh/ruff/pull/29673))
+- Avoid false `missing-direct-dependency` diagnostics when packages share a namespace. For example, importing a module from an editable install no longer triggers a request to declare an unrelated wheel that contributes to the same namespace. ([#31672](https://github.com/astral-sh/ruff/pull/31672))
+- Prevent duplicate or stale configuration diagnostics in editors that pull diagnostics with `diagnosticMode` set to `workspace`. Editors that rely on pushed diagnostics receive updates when configuration errors are fixed, and `off` suppresses configuration diagnostics from startup. ([#31685](https://github.com/astral-sh/ruff/pull/31685))
+- Fix a crash when an invalid `:=` target appears in an unpacking assignment. ty reports `invalid-syntax` and preserves existing bindings for names inside the invalid target. ([#31638](https://github.com/astral-sh/ruff/pull/31638))
+- Honor `src.exclude-scripts = true` for PEP 723 scripts passed explicitly to `ty check --force-exclude`. ([#30655](https://github.com/astral-sh/ruff/pull/30655))
+- Let absolute exclude patterns starting with `!` re-include files or directories matched by an earlier exclude pattern. ([#31619](https://github.com/astral-sh/ruff/pull/31619))
+- Avoid false `abstract-class-instantiation` and `abstract-method-call` errors when a method's only statement raises an expression of type `Never` or `NoReturn`. ([#31566](https://github.com/astral-sh/ruff/pull/31566))
+- Infer `repr()` of an ASCII string literal using Python's quoting and escaping rules. For non-ASCII string literals, infer `LiteralString` because the exact representation can depend on the Python version. ([#31603](https://github.com/astral-sh/ruff/pull/31603))
+- Merge duplicate `LiteralString` union members and narrow them consistently. For example, after concatenating literal strings in a loop, a falsy result narrows to `Literal[""]`. ([#31455](https://github.com/astral-sh/ruff/pull/31455))
+
+### LSP server
+
+- Suggest string literals from the overloads that remain viable after checking earlier positional literal arguments. When those arguments rule out every overload, suggest all the alternatives. ([#31680](https://github.com/astral-sh/ruff/pull/31680))
+- Return auto-import completions faster in files with many existing imports, such as generated package files with long blocks of relative imports. ([#31512](https://github.com/astral-sh/ruff/pull/31512))
+- Speed up quick fixes that search for both an import and a qualified name for an unresolved reference. ([#31512](https://github.com/astral-sh/ruff/pull/31512))
+- Speed up workspace symbol searches and auto-import completions when the query and symbol name are both ASCII. ([#30683](https://github.com/astral-sh/ruff/pull/30683))
+- Speed up Find References and reference highlighting for functions with many overloads. ([#31505](https://github.com/astral-sh/ruff/pull/31505))
+
+### Diagnostic improvements
+
+- Report `pydantic-discarded-extra-argument` for extra keyword arguments that SQLModel constructors silently discard when `extra="ignore"` applies, including misspelled field or relationship names. ([#31582](https://github.com/astral-sh/ruff/pull/31582))
+
+### Performance improvements
+
+- Speed up and reduce peak memory for calls such as `model_validate()` on a class selected from a large union of Pydantic models, especially when the expected return type is itself a large union. ([#31600](https://github.com/astral-sh/ruff/pull/31600), [#31601](https://github.com/astral-sh/ruff/pull/31601))
+- Speed up narrowing after repeated `hasattr()` checks that can leave many combinations of attributes possible. ([#31576](https://github.com/astral-sh/ruff/pull/31576))
+- Speed up checking nested generic type aliases when multiple branches of an alias refer to the same specialized type. ([#31555](https://github.com/astral-sh/ruff/pull/31555))
+- Resolve overloaded calls faster when an earlier positional literal rules out some overloads, avoiding unnecessary inference for later arguments such as the default in a `TypedDict.get()` call. ([#31591](https://github.com/astral-sh/ruff/pull/31591))
+- Speed up inference for nested calls that repeatedly narrow the same expected union, such as nested calls to overloaded NumPy constructors. ([#31706](https://github.com/astral-sh/ruff/pull/31706))
+- Compare overloaded callables faster when specializing a `ParamSpec` changes only some of the captured signatures. ([#31639](https://github.com/astral-sh/ruff/pull/31639))
+- Speed up type inference when ty encounters cycles among many interdependent expressions or definitions. ([#31719](https://github.com/astral-sh/ruff/pull/31719))
+- Analyze `try` blocks with many assignments faster when successive operations leave most of the values that could reach an `except` handler unchanged. ([#31541](https://github.com/astral-sh/ruff/pull/31541))
+- Infer generic types faster when only lower bounds constrain the result and any type variables in those bounds are independent of it, as when inferring the element type of a list of generic and non-generic functions. ([#31663](https://github.com/astral-sh/ruff/pull/31663))
+- Skip checking base classes for ordered dataclasses when `subclass-of-dataclass-with-order` is disabled. ([#31679](https://github.com/astral-sh/ruff/pull/31679))
+- Resolve names from outer scopes faster when there is no local binding, such as when a function reads a module global. ([#31615](https://github.com/astral-sh/ruff/pull/31615))
+
+### Memory usage improvements
+
+- Use less memory to track which values can reach an `except` handler when a `try` block contains many assignments, such as writes to distinct dictionary keys. ([#31470](https://github.com/astral-sh/ruff/pull/31470))
+- Reuse types already ruled out by earlier checks when narrowing through chains of `isinstance()` calls or through literal comparisons against `Any` or `Unknown`. ([#31515](https://github.com/astral-sh/ruff/pull/31515))
+
+### Core type checking
+
+- Infer the type of `await` expressions for calls to unannotated `async def` functions when `analysis.return-type-inference = "always"` is enabled. Return-type inlay hints show the inferred awaited type. ([#31718](https://github.com/astral-sh/ruff/pull/31718))
+- Infer the module returned by `pytest.importorskip()` when its name is a resolvable string literal, including dotted names. This enables checks such as `missing-attribute` on the returned module. ([#31617](https://github.com/astral-sh/ruff/pull/31617))
+- Accept coercible inputs for more Pydantic collection fields in lax mode, including `AbstractSet`, `MutableSet`, `MutableSequence`, `Generator`, `MutableMapping`, `OrderedDict`, and `defaultdict`. For example, an `AbstractSet[int]` field accepts `["1"]` and reports `invalid-argument-type` for `[None]`. ([#31715](https://github.com/astral-sh/ruff/pull/31715))
+- Check assignments to Django `ForeignKey` and `OneToOneField` IDs against the target field's accepted input types. For example, an ID pointing to an automatic integer primary key accepts a numeric string or an `F()` expression. Only nullable relations accept `None`. ([#31632](https://github.com/astral-sh/ruff/pull/31632))
+- Allow Django `ModelForm` subclasses to replace an inherited nested `Meta` class, as models already can. For both models and model forms, other `Meta` overrides follow the usual `incompatible-attribute-override` checks. ([#31612](https://github.com/astral-sh/ruff/pull/31612), [#31614](https://github.com/astral-sh/ruff/pull/31614))
+- Infer type arguments when a generic callback's return type can match several members of a union and another argument determines which match applies. ([#31289](https://github.com/astral-sh/ruff/pull/31289))
+- Restore public access to `all_members` and to the `name` and `ty` fields it returns so consumers of the `ty_python_semantic` Rust crate can inspect the members of an arbitrary type. ([#31667](https://github.com/astral-sh/ruff/pull/31667))
+
+### Contributors
+
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@dcreager](https://github.com/dcreager)
+- [@fitzss](https://github.com/fitzss)
+- [@lerebear](https://github.com/lerebear)
+- [@MichaReiser](https://github.com/MichaReiser)
+- [@sharkdp](https://github.com/sharkdp)
+- [@thomas-serre-sonarsource](https://github.com/thomas-serre-sonarsource)
+- [@umi008](https://github.com/umi008)
+- [@woodruffw](https://github.com/woodruffw)
+- [@zsol](https://github.com/zsol)
+
 ## 1.3.0
 
 Released on 2026-12-07.
