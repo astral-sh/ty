@@ -7,11 +7,11 @@ Released on 2026-12-10.
 ### Breaking changes
 
 - Require uv 0.13.2 or newer when uv integration is enabled for a project or a PEP 723 script. Upgrade uv to continue using the integration. ([#31675](https://github.com/astral-sh/ruff/pull/31675))
-- Rename `unused-awaitable` to `unused-coroutine`. The rule flags discarded coroutine results, such as a call to an `async def` function used as a standalone statement. Update the name in rule settings and `ty: ignore` comments. The old name still works with a warning, and `ty check --fix` updates affected comments. ([#31644](https://github.com/astral-sh/ruff/pull/31644))
+- Rename `unused-awaitable` to `unused-coroutine`. The old name still works with a warning, and `ty check --fix` updates affected suppression comments. ([#31644](https://github.com/astral-sh/ruff/pull/31644))
 
 ### Bug fixes
 
-- Preserve `datetime` subclasses when calling inherited constructors and factory methods such as `now()`. The bundled Typeshed stubs again use one `datetime` type for both naive and aware values, so type checking no longer distinguishes them in comparisons or subtraction. ([#31728](https://github.com/astral-sh/ruff/pull/31728))
+- Preserve `datetime` subclasses when calling inherited constructors and factory methods such as `now()`. The bundled Typeshed stubs again use one `datetime` type for both naive and aware values, so type checking no longer distinguishes them in comparisons or subtraction. ([#31728](https://github.com/astral-sh/ruff/pull/31728)). We recommend using a modern library such as [`whenever`](https://github.com/ariebovenberg/whenever) if you want to distinguish between naive and timezone-aware datetimes in your type annotations.
 - Report the opt-in `missing-direct-dependency` diagnostic for imports from packages that are still installed after you remove them from a project's `pyproject.toml` or a PEP 723 script's dependency list. ([#29673](https://github.com/astral-sh/ruff/pull/29673))
 - Avoid false `missing-direct-dependency` diagnostics when packages share a namespace. For example, importing a module from an editable install no longer triggers a request to declare an unrelated wheel that contributes to the same namespace. ([#31672](https://github.com/astral-sh/ruff/pull/31672))
 - Prevent duplicate or stale configuration diagnostics in editors that pull diagnostics with `diagnosticMode` set to `workspace`. Editors that rely on pushed diagnostics receive updates when configuration errors are fixed, and `off` suppresses configuration diagnostics from startup. ([#31685](https://github.com/astral-sh/ruff/pull/31685))
@@ -62,10 +62,6 @@ Released on 2026-12-10.
 - Allow Django `ModelForm` subclasses to replace an inherited nested `Meta` class, as models already can. For both models and model forms, other `Meta` overrides follow the usual `incompatible-attribute-override` checks. ([#31612](https://github.com/astral-sh/ruff/pull/31612), [#31614](https://github.com/astral-sh/ruff/pull/31614))
 - Infer type arguments when a generic callback's return type can match several members of a union and another argument determines which match applies. ([#31289](https://github.com/astral-sh/ruff/pull/31289))
 - Restore public access to `all_members` and to the `name` and `ty` fields it returns so consumers of the `ty_python_semantic` Rust crate can inspect the members of an arbitrary type. ([#31667](https://github.com/astral-sh/ruff/pull/31667))
-
-### Other changes
-
-- Use GitHub's Private Vulnerability Reporting form to report potential vulnerabilities in ty. ([#5248](https://github.com/astral-sh/ty/pull/5248))
 
 ### Contributors
 
