@@ -1,5 +1,87 @@
 # Changelog
 
+## 1.4.0
+
+Released on 2026-12-10.
+
+### Breaking changes
+
+- Raise the minimum supported uv version to 0.13.2 ([#31675](https://github.com/astral-sh/ruff/pull/31675))
+- Rename `unused-awaitable` to `unused-coroutine` ([#31644](https://github.com/astral-sh/ruff/pull/31644))
+
+### Bug fixes
+
+- Apply `src.exclude-scripts` to positional files with `--force-exclude` ([#30655](https://github.com/astral-sh/ruff/pull/30655))
+- Attribute dependency imports to installed packages ([#29673](https://github.com/astral-sh/ruff/pull/29673))
+- Avoid attributing imports to unrelated packages in shared namespaces ([#31672](https://github.com/astral-sh/ruff/pull/31672))
+- Deduplicate `LiteralString` in unions ([#31455](https://github.com/astral-sh/ruff/pull/31455))
+- Fix `repr()` of string literals ([#31603](https://github.com/astral-sh/ruff/pull/31603))
+- Fix a panic on invalid walrus targets in unpacking assignments ([#31638](https://github.com/astral-sh/ruff/pull/31638))
+- Preserve `datetime` subclasses when calling constructors and factory methods ([#31728](https://github.com/astral-sh/ruff/pull/31728))
+- Preserve negation in absolute exclude patterns ([#31619](https://github.com/astral-sh/ruff/pull/31619))
+- Recognize method implementations that raise an expression of type `Never`/`NoReturn` ([#31566](https://github.com/astral-sh/ruff/pull/31566))
+- Respect `diagnosticMode` when publishing configuration diagnostics at startup ([#31685](https://github.com/astral-sh/ruff/pull/31685))
+
+### LSP server
+
+- Index existing imports once per completion request ([#31512](https://github.com/astral-sh/ruff/pull/31512))
+- Match ASCII symbol names before building search results ([#30683](https://github.com/astral-sh/ruff/pull/30683))
+- Narrow string completions when an earlier literal rules out an overload ([#31680](https://github.com/astral-sh/ruff/pull/31680))
+- Reuse preceding overloads when finding references ([#31505](https://github.com/astral-sh/ruff/pull/31505))
+
+### Diagnostic improvements
+
+- Warn about extra arguments discarded by SQLModel ([#31582](https://github.com/astral-sh/ruff/pull/31582))
+
+### Performance improvements
+
+- Avoid repeated searches through shared type aliases ([#31555](https://github.com/astral-sh/ruff/pull/31555))
+- Defer argument inference for overloads ruled out by a literal ([#31591](https://github.com/astral-sh/ruff/pull/31591))
+- Index attribute exclusions when simplifying wide unions ([#31576](https://github.com/astral-sh/ruff/pull/31576))
+- Reuse filtered unions during type inference ([#31706](https://github.com/astral-sh/ruff/pull/31706))
+- Share parameter specializations across expected return types ([#31600](https://github.com/astral-sh/ruff/pull/31600))
+- Short-circuit place resolution for unbound bindings ([#31615](https://github.com/astral-sh/ruff/pull/31615))
+- Skip redundant type normalization during cycle recovery ([#31719](https://github.com/astral-sh/ruff/pull/31719))
+- Skip the ordered dataclass check when the rule is disabled ([#31679](https://github.com/astral-sh/ruff/pull/31679))
+- Skip unchanged places when merging exception checkpoints ([#31541](https://github.com/astral-sh/ruff/pull/31541))
+- Solve independent lower bounds with external type variables directly ([#31663](https://github.com/astral-sh/ruff/pull/31663))
+- Stop checking a narrowing target when one callable rules it out ([#31601](https://github.com/astral-sh/ruff/pull/31601))
+- Try unchanged signatures first when comparing captured overloads ([#31639](https://github.com/astral-sh/ruff/pull/31639))
+
+### Memory usage improvements
+
+- Reuse exclusions when extending an intersection ([#31515](https://github.com/astral-sh/ruff/pull/31515))
+- Store changed places between exception checkpoints ([#31470](https://github.com/astral-sh/ruff/pull/31470))
+
+### Core type checking
+
+- Allow arbitrary constraint sets as sequent conclusions ([#31289](https://github.com/astral-sh/ruff/pull/31289))
+- Check more collection arguments in Pydantic lax mode ([#31715](https://github.com/astral-sh/ruff/pull/31715))
+- Django: Limit the `Meta` override exception to nested classes ([#31614](https://github.com/astral-sh/ruff/pull/31614))
+- Django: allow overriding `Meta` in model forms ([#31612](https://github.com/astral-sh/ruff/pull/31612))
+- Fix false positives when assigning to Django foreign key IDs ([#31632](https://github.com/astral-sh/ruff/pull/31632))
+- Infer return types for async functions ([#31718](https://github.com/astral-sh/ruff/pull/31718))
+- Infer the module returned by `pytest.importorskip` ([#31617](https://github.com/astral-sh/ruff/pull/31617))
+- Make `all_members` public again ([#31667](https://github.com/astral-sh/ruff/pull/31667))
+
+### Other changes
+
+- Direct vulnerability reports to GitHub in SECURITY.md ([#5248](https://github.com/astral-sh/ty/pull/5248))
+
+### Contributors
+
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@dcreager](https://github.com/dcreager)
+- [@fitzss](https://github.com/fitzss)
+- [@lerebear](https://github.com/lerebear)
+- [@MichaReiser](https://github.com/MichaReiser)
+- [@sharkdp](https://github.com/sharkdp)
+- [@thomas-serre-sonarsource](https://github.com/thomas-serre-sonarsource)
+- [@umi008](https://github.com/umi008)
+- [@woodruffw](https://github.com/woodruffw)
+- [@zsol](https://github.com/zsol)
+
 ## 1.3.0
 
 Released on 2026-12-07.
