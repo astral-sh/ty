@@ -10,16 +10,83 @@ permissions: {}
 jobs:
   check:
     if: github.repository == 'astral-sh/ty' && github.head_ref == 'konsti/check-macos-trust'
-    name: "Check macOS trust (demudhra ${{ matrix.demudhra }})"
+    name: "${{ matrix.runner }} / ${{ matrix.mode }}"
     strategy:
       fail-fast: false
       matrix:
-        demudhra: [false, true]
-    runs-on: namespace-profile-macos-15
+        include:
+          - runner: macos-15
+            mode: baseline
+          - runner: namespace-profile-macos-15
+            mode: baseline
+          - runner: namespace-profile-macos-15
+            mode: keychain-only
+          - runner: namespace-profile-macos-15
+            mode: demudhra
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 5
     steps:
-      - if: matrix.demudhra
+      - name: Record image and client versions
+        shell: bash
+        run: |
+          sw_vers
+          db=/private/var/protected/trustd/valid.sqlite3
+          sudo -n /usr/bin/stat -f 'trustd DB modified %Sm' -t '%Y-%m-%d %H:%M:%S %z' "$db" || true
+          sudo -n /usr/bin/sqlite3 -readonly -header -column "$db" \
+            "SELECT key, ival FROM admin WHERE key IN ('generation', 'version');" || true
+          HOMEBREW_NO_AUTO_UPDATE=1 brew list --versions ca-certificates curl git openssl@3 || true
+          for client in /usr/bin/curl /opt/homebrew/opt/curl/bin/curl; do
+            if [[ -x "$client" ]]; then "$client" -V | head -1; fi
+          done
+          for client in /usr/bin/git /opt/homebrew/bin/git; do
+            if [[ -x "$client" ]]; then
+              echo "$client"
+              otool -L "$("$client" --exec-path)/git-remote-https" | grep libcurl || true
+            fi
+          done
+
+      - name: Fetch and verify the two public test chains
+        shell: bash
+        run: |
+          base=https://raw.githubusercontent.com/galadran/we-have-a-problem.com/60bbfc8882b15a83756fe4e70538ef12175562d4/chains/regular
+          /usr/bin/curl -qfsSL --max-time 20 "$base/dv-g3b-aaa-emudhra.we-have-a-problem.com.pem" -o aaa.pem
+          /usr/bin/curl -qfsSL --max-time 20 "$base/dv-g3b-emudhra.we-have-a-problem.com.pem" -o emsign.pem
+          shasum -a 256 -c <<'EOF'
+          3641ff8e872e4c90d5691edb09894914121b267e6a50455347c5f28708fa1af2  aaa.pem
+          ab6483de0cb01d53d59275baf74d2766f3599e57a48d3319e4a5536c268ac696  emsign.pem
+          EOF
+          for chain in aaa emsign; do
+            awk -v prefix="$chain" '/^-----BEGIN CERTIFICATE-----$/{++n} n>1 {print > (prefix n ".pem")}' "$chain.pem"
+          done
+
+      - name: Deny only the two test intermediates in the system keychain
+        if: matrix.mode == 'keychain-only'
+        shell: bash
+        run: |
+          for cert in aaa2.pem emsign2.pem; do
+            sudo -n /usr/bin/security add-trusted-cert -d -r deny -k /Library/Keychains/System.keychain "$cert"
+          done
+
+      - if: matrix.mode == 'demudhra'
         uses: astral-sh/github-actions/demudhra@67dc9ee1ddc113eccd8116e7b949fb6cdcd89889 # 2026.11.16.0
+
+      - name: Compare native and file-based trust offline
+        shell: bash
+        run: |
+          /usr/bin/security verify-cert -L -p basic -l -c aaa2.pem || echo "AAA native verification failed ($?)"
+          /usr/bin/security verify-cert -L -p basic -l -c emsign2.pem -c emsign3.pem || echo "emSign native verification failed ($?)"
+          for bundle in /etc/ssl/cert.pem "$(brew --prefix)/etc/ca-certificates/cert.pem"; do
+            echo "$bundle"
+            /usr/bin/ruby -ropenssl -e '
+              store = OpenSSL::X509::Store.new
+              store.add_file(ARGV.shift)
+              ARGV.each do |file|
+                chain = File.read(file).scan(/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/m).drop(1)
+                cert, *issuers = chain.map { |pem| OpenSSL::X509::Certificate.new(pem) }
+                puts "#{file}: #{store.verify(cert, issuers)} (#{store.error_string})"
+              end
+            ' "$bundle" aaa.pem emsign.pem
+          done
 
       - name: Check system and Homebrew bundles
         shell: bash
@@ -55,6 +122,17 @@ jobs:
             done
           done
           exit "$failed"
+
+      - name: Check Cargo registry TLS without downloading any crates
+        if: always()
+        shell: bash
+        run: |
+          export CARGO_HOME="$(mktemp -d)" CARGO_NET_RETRY=0 CARGO_HTTP_TIMEOUT=15
+          cargo -Vv
+          cargo search --limit 1 --index sparse+https://index.crates.io/ cargo-auditable
+          for url in https://dv-g3b-{aaa-,}emudhra.we-have-a-problem.com/; do
+            cargo search --limit 1 --index "sparse+$url" cargo-auditable || echo "Cargo exit code: $?"
+          done
 
       - name: Check Git accepts GitHub and rejects the test chain
         if: always()
