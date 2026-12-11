@@ -52,6 +52,10 @@ To add the ty language server to your editor, see the [editor integration](./edi
 ty has an [online playground](https://play.ty.dev) you can use to try it out on snippets or small
 projects.
 
+Use the `ty.json` tab to configure the playground project, for example to set
+[`environment.python-version`](./reference/configuration.md#python-version). If a saved playground
+session does not show the default files, click **Reset** to restore them.
+
 !!! tip
 
     The playground is a great way to share snippets with other people, e.g., when sharing a bug
