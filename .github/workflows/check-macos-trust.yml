@@ -1,0 +1,62 @@
+name: Check macOS certificate trust
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/check-macos-trust.yml
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.repository == 'astral-sh/ty' && github.head_ref == 'konsti/check-macos-trust'
+    runs-on: namespace-profile-macos-15
+    timeout-minutes: 5
+    steps:
+      - name: Check system and Homebrew bundles
+        shell: bash
+        run: |
+          sw_vers -productVersion
+          for bundle in /etc/ssl/cert.pem "$(brew --prefix)/etc/ca-certificates/cert.pem"; do
+            echo "$bundle"
+            /usr/bin/ruby -ropenssl -e '
+              certs = File.read(ARGV.fetch(0)).scan(/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/m)
+              abort "Empty CA bundle" if certs.empty?
+              subjects = certs.map { |pem| OpenSSL::X509::Certificate.new(pem).subject.to_s }
+              puts "#{subjects.size} certificates"
+              puts subjects.grep(/emSign|AAA Certificate Services/)
+            ' "$bundle"
+          done
+
+      - name: Check curl accepts GitHub and rejects both test chains
+        if: always()
+        shell: bash
+        run: |
+          for client in /usr/bin/curl "$(command -v curl)"; do
+            echo "$client"
+            "$client" -qfsSI --max-time 20 https://github.com/ -o /dev/null
+            for url in https://dv-g3b-{aaa,emudhra}.we-have-a-problem.com/; do
+              echo "$url"
+              status=0
+              "$client" -qsSI --max-time 20 "$url" -o /dev/null || status=$?
+              test "$status" = 60
+            done
+          done
+
+      - name: Check Git accepts GitHub and rejects the test chain
+        if: always()
+        shell: bash
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          LC_ALL: C
+        run: |
+          for client in /usr/bin/git "$(command -v git)"; do
+            echo "$client"
+            "$client" -c credential.helper= ls-remote --exit-code https://github.com/astral-sh/github-actions.git HEAD
+            if output=$("$client" -c credential.helper= ls-remote https://git-emudhra.we-have-a-problem.com/check.git 2>&1); then
+              echo "::error::Git accepted the test certificate"
+              exit 1
+            fi
+            printf '%s\n' "$output"
+            grep -qiE 'SSL certificate problem|certificate verify failed|certificate verification failed' <<< "$output"
+          done
