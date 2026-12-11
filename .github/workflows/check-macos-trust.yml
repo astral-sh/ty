@@ -32,16 +32,21 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for client in /usr/bin/curl "$(command -v curl)"; do
+          failed=0
+          echo "Default curl: $(command -v curl)"
+          for client in /usr/bin/curl /opt/homebrew/opt/curl/bin/curl; do
+            [[ -x "$client" ]] || continue
             echo "$client"
             "$client" -qfsSI --max-time 20 https://github.com/ -o /dev/null
-            for url in https://dv-g3b-{aaa,emudhra}.we-have-a-problem.com/; do
+            for url in https://dv-g3b-{aaa-,}emudhra.we-have-a-problem.com/; do
               echo "$url"
               status=0
               "$client" -qsSI --max-time 20 "$url" -o /dev/null || status=$?
-              test "$status" = 60
+              echo "curl exit code: $status"
+              test "$status" = 60 || failed=1
             done
           done
+          exit "$failed"
 
       - name: Check Git accepts GitHub and rejects the test chain
         if: always()
@@ -50,13 +55,19 @@ jobs:
           GIT_TERMINAL_PROMPT: "0"
           LC_ALL: C
         run: |
-          for client in /usr/bin/git "$(command -v git)"; do
+          failed=0
+          echo "Default Git: $(command -v git)"
+          for client in /usr/bin/git /opt/homebrew/bin/git; do
+            [[ -x "$client" ]] || continue
             echo "$client"
+            "$client" version
             "$client" -c credential.helper= ls-remote --exit-code https://github.com/astral-sh/github-actions.git HEAD
             if output=$("$client" -c credential.helper= ls-remote https://git-emudhra.we-have-a-problem.com/check.git 2>&1); then
               echo "::error::Git accepted the test certificate"
-              exit 1
+              failed=1
+              continue
             fi
             printf '%s\n' "$output"
-            grep -qiE 'SSL certificate problem|certificate verify failed|certificate verification failed' <<< "$output"
+            grep -qiE 'SSL certificate problem|certificate verify failed|certificate verification failed' <<< "$output" || failed=1
           done
+          exit "$failed"
