@@ -10,9 +10,17 @@ permissions: {}
 jobs:
   check:
     if: github.repository == 'astral-sh/ty' && github.head_ref == 'konsti/check-macos-trust'
+    name: "Check macOS trust (demudhra ${{ matrix.demudhra }})"
+    strategy:
+      fail-fast: false
+      matrix:
+        demudhra: [false, true]
     runs-on: namespace-profile-macos-15
     timeout-minutes: 5
     steps:
+      - if: matrix.demudhra
+        uses: astral-sh/github-actions/demudhra@67dc9ee1ddc113eccd8116e7b949fb6cdcd89889 # 2026.11.16.0
+
       - name: Check system and Homebrew bundles
         shell: bash
         run: |
