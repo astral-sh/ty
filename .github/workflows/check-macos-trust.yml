@@ -45,6 +45,25 @@ jobs:
             fi
           done
 
+      - name: Check native root trust before any changes
+        if: matrix.mode == 'baseline'
+        shell: bash
+        run: |
+          /usr/bin/security dump-trust-settings -d 2>&1 | awk '
+            /^Cert [0-9]+:/ { show = /emSign|AAA Certificate Services/ }
+            show && (/^Cert [0-9]+:/ || /Result Type/) { print }
+          ' || true
+          roots=/System/Library/Keychains/SystemRootCertificates.keychain
+          for name in "AAA Certificate Services" "emSign ECC Root CA - G3" "DigiCert Global Root G2"; do
+            echo "$name"
+            if /usr/bin/security find-certificate -c "$name" -p "$roots" > root.pem; then
+              /usr/bin/openssl x509 -in root.pem -noout -subject -fingerprint -sha256
+              /usr/bin/security verify-cert -L -p basic -l -c root.pem || echo "Root verification failed ($?)"
+            else
+              echo "Root not found in $roots"
+            fi
+          done
+
       - name: Fetch and verify the two public test chains
         shell: bash
         run: |
