@@ -74,7 +74,7 @@ jobs:
           git switch -c "release/$version"
           git commit -am "Bump version to $version"
 
-      - uses: astral-sh/github-actions/rewrite-changelog@8c3cdbd26db5b9ed8c75193802db22040888af8c # 2026.11.19.1
+      - uses: astral-sh/github-actions/rewrite-changelog@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
         with:
           prompt-file: agents/prompts/editorialize-changelog.md
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
@@ -135,7 +135,7 @@ jobs:
 
       - name: "Get ty token"
         id: token
-        uses: astral-sh/github-actions/simple-token-service@8c3cdbd26db5b9ed8c75193802db22040888af8c # 2026.11.19.1
+        uses: astral-sh/github-actions/simple-token-service@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
         with:
           exchange-url: ${{ secrets.STS_API_URL }}/exchange
           audience: ${{ secrets.STS_API_URL }}
