@@ -2,7 +2,9 @@
 on:
   workflow_call:
     secrets:
-      OPENAI_API_KEY:
+      OPENAI_IDENTITY_PROVIDER_ID:
+        required: true
+      OPENAI_SERVICE_ACCOUNT_ID:
         required: true
     inputs:
       version:
@@ -27,6 +29,7 @@ jobs:
       deployment: false
     permissions:
       contents: read
+      id-token: write # Authenticate Codex to OpenAI via OIDC.
       pull-requests: read
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -78,10 +81,11 @@ jobs:
           git switch -c "release/$version"
           git commit -am "Bump version to $version"
 
-      - uses: astral-sh/github-actions/rewrite-changelog@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
+      - uses: astral-sh/github-actions/rewrite-changelog@e0b6483e3e169207f761c1c7392c24bc23ab5d0b
         with:
           prompt-file: agents/prompts/editorialize-changelog.md
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          identity-provider-id: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
+          service-account-id: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
 
       - name: "Bundle release commits"
         id: bundle

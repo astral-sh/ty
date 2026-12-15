@@ -16,10 +16,12 @@ jobs:
     if: github.repository == 'astral-sh/ty' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
+      id-token: write # Authenticate Codex to OpenAI via OIDC.
       pull-requests: read
     uses: $/.github/workflows/codex-release-prepare.yml
     secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
+      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
     with:
       version: ${{ inputs.version }}
 
