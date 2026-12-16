@@ -16,7 +16,8 @@ self-hosted-runner:
     - github-windows-2025-x86_64-16
 
 paths:
-  .github/workflows/release.yml:
+  .github/workflows/release-prepare.yml: &self-repository
     ignore:
       # `actionlint` does not yet recognize GitHub's `$/` syntax.
       - '^reusable workflow call "\$/\.github/workflows/[^"/]+\.yml" at "uses" is not following the format '
+  .github/workflows/release.yml: *self-repository
