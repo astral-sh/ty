@@ -1448,7 +1448,7 @@ wheels = [
 
 [[package]]
 name = "ty"
-version = "1.4.0"
+version = "1.4.999"
 source = { editable = "." }
 
 [package.dev-dependencies]
