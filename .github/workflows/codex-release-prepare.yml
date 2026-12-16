@@ -81,7 +81,7 @@ jobs:
           git switch -c "release/$version"
           git commit -am "Bump version to $version"
 
-      - uses: astral-sh/github-actions/rewrite-changelog@e0b6483e3e169207f761c1c7392c24bc23ab5d0b
+      - uses: astral-sh/github-actions/rewrite-changelog@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
         with:
           prompt-file: agents/prompts/editorialize-changelog.md
           identity-provider-id: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
