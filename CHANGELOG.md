@@ -1,5 +1,98 @@
 # Changelog
 
+## 1.5.0
+
+Released on 2026-12-17.
+
+### Bug fixes
+
+- Keep the language server responsive when a directory is deleted while diagnostics are running. ([#31811](https://github.com/astral-sh/ruff/pull/31811))
+- Keep trailing `# ty: ignore` and `# type: ignore` comments in PEP 723 metadata from silencing diagnostics across the script. Each suppression applies only to its metadata line. ([#31823](https://github.com/astral-sh/ruff/pull/31823))
+- Preserve the types of imported names when successful module initialization would require a call to return. An unconditional `sys.exit()`, for example, no longer makes earlier exports appear as `Never` to importers. ([#31712](https://github.com/astral-sh/ruff/pull/31712))
+- Resolve overloads consistently when the same unpacked tuple parameter starts at different argument positions. This prevents both false and missed `no-matching-overload` errors when overloads are reordered. ([#31800](https://github.com/astral-sh/ruff/pull/31800))
+- Infer the value type of `{**data}` from the declared fields of a closed `TypedDict`, including optional fields. Typed extra items also contribute their declared type, and implicitly open `TypedDict`s contribute `object` to account for undeclared keys. ([#31904](https://github.com/astral-sh/ruff/pull/31904))
+- Treat Pydantic models as unhashable by default, catching `invalid-argument-type` errors when a mutable model is passed where `Hashable` is required. Frozen models can generate a hash, and subclasses can define their own `__hash__`. ([#31821](https://github.com/astral-sh/ruff/pull/31821))
+- Use explicit Django foreign key ID declarations, including inherited annotations such as a mixin's `author_id: int`, when checking reads and assignments. ([#31846](https://github.com/astral-sh/ruff/pull/31846))
+- Restore signature help and keyword argument completions for the innermost call when the cursor is just before a newline or comment. ([#31618](https://github.com/astral-sh/ruff/pull/31618))
+- Preserve argument types by position when unpacking a type alias for a union of tuples into a call. For example, unpacking `tuple[int] | tuple[int, str]` through an alias still supplies an `int` first and an optional `str` second. ([#31733](https://github.com/astral-sh/ruff/pull/31733))
+- Recognize fixed-length tuples containing gradual types such as `Any` as subtypes of `Sized`, so sequence patterns can narrow them correctly in `match` statements. ([#31848](https://github.com/astral-sh/ruff/pull/31848))
+- Preserve `tuple[Never, ...]` and `Bottom[tuple[Any, ...]]` as distinct types. With `analysis.strict-generic-narrowing` enabled, this rejects calls to a variadic generic method when the argument count cannot be verified after an `isinstance()` check. ([#31732](https://github.com/astral-sh/ruff/pull/31732))
+- Use the type checker's fallback for annotations that refer to invalid `TypeAlias` declarations. For example, a call that returns a class at runtime still triggers `invalid-type-form` in the alias declaration, and an annotation using that alias gets type `Unknown`. ([#31414](https://github.com/astral-sh/ruff/pull/31414))
+- Show enum members with names that cannot be used as identifiers in subscript form, such as `Color["not-green"]`, and withhold the inlay hint action that would insert an invalid `Literal` annotation. ([#31736](https://github.com/astral-sh/ruff/pull/31736))
+- Omit `__pycache__` directories from top-level and dotted import completions. ([#31940](https://github.com/astral-sh/ruff/pull/31940))
+
+### LSP server
+
+- Suggest attributes from the correct object when completing an existing name in a chain such as `foo.bar.baz` with the cursor inside `baz`. ([#30015](https://github.com/astral-sh/ruff/pull/30015))
+- Return auto-import completions faster when a short query matches many symbols, especially in packages with many re-exports. ([#31969](https://github.com/astral-sh/ruff/pull/31969), [#31970](https://github.com/astral-sh/ruff/pull/31970))
+- Rank the module import first when a module and a member it exports tie in auto-import suggestions. ([#31970](https://github.com/astral-sh/ruff/pull/31970))
+- Return import statement completions faster by looking up documentation only for modules that match what you've typed. ([#31956](https://github.com/astral-sh/ruff/pull/31956))
+- Speed up Go to Definition and Find References for calls, especially for functions with many overloads, by reading definitions directly from their signatures. ([#31929](https://github.com/astral-sh/ruff/pull/31929))
+- Speed up Find References in projects with docstrings that mention the searched name by skipping standalone strings that cannot contain references. ([#31967](https://github.com/astral-sh/ruff/pull/31967))
+- Show hover documentation for calls faster, especially for functions with a single signature and many arguments. ([#31952](https://github.com/astral-sh/ruff/pull/31952))
+- Speed up repeated attribute lookups for editor navigation and reference highlighting in classes with large inheritance hierarchies. ([#31973](https://github.com/astral-sh/ruff/pull/31973))
+- Return semantic highlighting faster when the editor requests part of a file. Assignments outside that range can be skipped while their docstrings are still highlighted if they fall inside it. ([#31955](https://github.com/astral-sh/ruff/pull/31955))
+- Compute code folds faster for multiline expressions that contain single-line calls, attribute accesses, or subscripts. ([#31945](https://github.com/astral-sh/ruff/pull/31945))
+
+### Diagnostic improvements
+
+- Explain in `invalid-super-argument` that `super()` lookup with a first argument of type `type[object]`, including bare `type`, fails because `object` has no base class. ([#31900](https://github.com/astral-sh/ruff/pull/31900))
+
+### Performance improvements
+
+- Check imports faster and use less memory when dependencies use wildcard imports with a literal `__all__`. ty can read the export list without parsing the entire dependency module, which helps with packages such as Transformers. ([#31779](https://github.com/astral-sh/ruff/pull/31779))
+- Check repeated writes to instance attributes faster when the class has no member of that name that could affect the value read back. ([#31787](https://github.com/astral-sh/ruff/pull/31787))
+- Check nested calls to overloaded functions faster when the expected parameter type cannot affect how an argument is inferred, such as when the argument is a variable with an already known type. ([#31678](https://github.com/astral-sh/ruff/pull/31678))
+- Resolve overloaded calls faster when an unpacking operation supplies an unknown number of arguments and an overload with `*args` or `**kwargs` can accept them. ([#31788](https://github.com/astral-sh/ruff/pull/31788))
+- Check calls such as `schema.copy()` on large unions of tagged `TypedDict`s faster when a conflicting literal tag rules out a candidate return type. ([#31802](https://github.com/astral-sh/ruff/pull/31802))
+- Report invalid subscripts on unions faster when several members reject the same assignment or deletion, or when several `TypedDict` variants reject the same key on a read. ([#31778](https://github.com/astral-sh/ruff/pull/31778), [#31812](https://github.com/astral-sh/ruff/pull/31812))
+- Infer list, set, and dictionary literal types faster when elements have the same inferred type or separate literals would infer the same type arguments. ([#31808](https://github.com/astral-sh/ruff/pull/31808), [#31947](https://github.com/astral-sh/ruff/pull/31947))
+- Check large collections of literals faster, such as lists of floats passed to overloaded NumPy functions. ([#31946](https://github.com/astral-sh/ruff/pull/31946))
+- Infer constrained type variables faster when the inferred bounds already rule out some of their declared choices. ([#31799](https://github.com/astral-sh/ruff/pull/31799))
+- Infer generic types faster when two lower bounds are instances of the same generic class with disjoint literal type arguments, such as when building a `frozenset` from many distinct enum values. ([#31934](https://github.com/astral-sh/ruff/pull/31934))
+- Reuse inferred type arguments across calls to the same generic function when the only differing arguments cannot affect inference or error recovery, such as calls that pass the same list and different integer indices. ([#31628](https://github.com/astral-sh/ruff/pull/31628))
+- Check generic calls faster when the argument constraints are already unsatisfiable, and recover a concrete type in some cases where checking the expected return type would have exhausted the inference budget. ([#31783](https://github.com/astral-sh/ruff/pull/31783))
+- Check classes with multiple bases faster by identifying shared attribute names without inferring the types of straightforward declarations. ([#31921](https://github.com/astral-sh/ruff/pull/31921))
+- Check files with many functions that reuse the same local names faster, such as Python generated by Js2Py. ([#31781](https://github.com/astral-sh/ruff/pull/31781))
+- Compute code folding ranges faster when a large collection fits on one line, such as a long dictionary used as a default argument. ([#31901](https://github.com/astral-sh/ruff/pull/31901))
+- Reduce the cost of type comparisons involving class instances and class object types such as `Dog` and `type[Dog]`. ([#31898](https://github.com/astral-sh/ruff/pull/31898))
+- Look up cached type-checking results faster by updating to Salsa 0.29.0, which also fixes a race in incremental analysis. ([#31774](https://github.com/astral-sh/ruff/pull/31774))
+
+### Memory usage improvements
+
+- Use less memory when checking intersections of a few types, such as `A & B & ~C`. ([#31806](https://github.com/astral-sh/ruff/pull/31806))
+- Use less memory when looking up attributes whose names are absent from the default metaclass `type` and its base classes. ([#31649](https://github.com/astral-sh/ruff/pull/31649))
+
+### Core type checking
+
+- Add the opt-in `non-exhaustive-match` rule for `match` statements that can leave values unhandled. Enable it with `ty check --error non-exhaustive-match`. The diagnostic lists missing literals or enum members when possible and offers an unsafe editor quick fix that adds branches with `NotImplementedError` placeholders. ([#29053](https://github.com/astral-sh/ruff/pull/29053))
+- Infer the values yielded by unannotated sync and async generator functions, including values from `yield from`, when `analysis.return-type-inference = "always"` is enabled. For sync generators, ty also infers the final return value. Return-type inlay hints show the inferred generator type. ([#31721](https://github.com/astral-sh/ruff/pull/31721), [#31766](https://github.com/astral-sh/ruff/pull/31766))
+- Report `unused-coroutine` when a discarded result is typed as `types.CoroutineType`, `collections.abc.Coroutine`, or `typing.Coroutine`, including through type aliases or explicit inheritance. This catches discarded requests such as `aiohttp.ClientSession.post()` calls. ([#31645](https://github.com/astral-sh/ruff/pull/31645))
+- Prevent a stack overflow when a `match` statement has many preceding cases and a later case captures the remaining value, as in `case rest:`. ([#31745](https://github.com/astral-sh/ruff/pull/31745))
+- Use an expected collection type such as `Sequence[list[Any]]` or `Iterable[list[Any]]` to infer the types of tuple elements. For example, `([1],)` in either context is inferred as `tuple[list[Any]]`. ([#31330](https://github.com/astral-sh/ruff/pull/31330))
+- Prefer the declared type when it and the fallback result of generic inference are mutually assignable. For example, assigning a generic call to a variable annotated `list[Any | None]` can now preserve that type. ([#30662](https://github.com/astral-sh/ruff/pull/30662))
+- Insert enum class names without parentheses even when `completions.completeFunctionParentheses` is enabled, so you can continue typing a member access such as `Color.RED`. ([#30441](https://github.com/astral-sh/ruff/pull/30441))
+- Speed up pytest fixture lookup by skipping the search of default plugins for names that do not match known built-in fixtures. ([#31520](https://github.com/astral-sh/ruff/pull/31520))
+- Let consumers of the `ty_python_semantic` Rust crate inspect type arguments of known generic classes, such as `int` in `list[int]`, through the public `Type::known_specialization` and `Specialization::types` methods. ([#31971](https://github.com/astral-sh/ruff/pull/31971))
+- Update the bundled Typeshed stubs, including support for path-like arguments to `runpy.run_path()` on Python 3.12 and later ([#31847](https://github.com/astral-sh/ruff/pull/31847)). [Typeshed diff](https://github.com/python/typeshed/compare/b58c757d72b22ec66223429669a91a86fd18ec7d...54c96ec15136dc19668ed9983a4517e4cf214129)
+
+### Contributors
+
+- [@aaron-ang](https://github.com/aaron-ang)
+- [@AlexWaygood](https://github.com/AlexWaygood)
+- [@anchauha](https://github.com/anchauha)
+- [@astral-automations-bot](https://github.com/astral-automations-bot)
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@ewdurbin](https://github.com/ewdurbin)
+- [@ibraheemdev](https://github.com/ibraheemdev)
+- [@lerebear](https://github.com/lerebear)
+- [@MichaReiser](https://github.com/MichaReiser)
+- [@s-cork](https://github.com/s-cork)
+- [@sharkdp](https://github.com/sharkdp)
+- [@trim21](https://github.com/trim21)
+- [@zsol](https://github.com/zsol)
+
 ## 1.4.0
 
 Released on 2026-12-10.
