@@ -1,5 +1,105 @@
 # Changelog
 
+## 1.5.0
+
+Released on 2026-12-17.
+
+### Bug fixes
+
+- Assume module initialization succeeded when resolving imports ([#31712](https://github.com/astral-sh/ruff/pull/31712))
+- Fix a language server deadlock when deleting a directory ([#31811](https://github.com/astral-sh/ruff/pull/31811))
+- Fix order-dependent overload resolution for unpacked tuple parameters ([#31800](https://github.com/astral-sh/ruff/pull/31800))
+- Fix signature help before a newline or comment ([#31618](https://github.com/astral-sh/ruff/pull/31618))
+- Fix the display of enum members whose names aren't valid identifiers ([#31736](https://github.com/astral-sh/ruff/pull/31736))
+- Fixed-length `tuple[Any, .., Any]` tuples are subtypes of `Sized` ([#31848](https://github.com/astral-sh/ruff/pull/31848))
+- Omit `__pycache__` from import completions ([#31940](https://github.com/astral-sh/ruff/pull/31940))
+- Preserve `tuple[Never, ...]` and `Bottom[tuple[Any, ...]]` ([#31732](https://github.com/astral-sh/ruff/pull/31732))
+- Preserve positional types when unpacking aliased tuple unions ([#31733](https://github.com/astral-sh/ruff/pull/31733))
+- Preserve the fallback type for invalid PEP 613 aliases ([#31414](https://github.com/astral-sh/ruff/pull/31414))
+- Preserve value types when unpacking a closed `TypedDict` into a `dict` ([#31904](https://github.com/astral-sh/ruff/pull/31904))
+- Respect inherited annotations for Django foreign key IDs ([#31846](https://github.com/astral-sh/ruff/pull/31846))
+- Scope trailing ignore comments to PEP 723 metadata lines ([#31823](https://github.com/astral-sh/ruff/pull/31823))
+- Treat Pydantic models as unhashable by default ([#31821](https://github.com/astral-sh/ruff/pull/31821))
+
+### LSP server
+
+- Avoid formatting signatures to look up docstrings on hover ([#31952](https://github.com/astral-sh/ruff/pull/31952))
+- Avoid sorting auto-import candidates twice ([#31970](https://github.com/astral-sh/ruff/pull/31970))
+- Filter import completions before looking up documentation ([#31956](https://github.com/astral-sh/ruff/pull/31956))
+- Fix attribute completion inside existing names ([#30015](https://github.com/astral-sh/ruff/pull/30015))
+- Look up callable definitions without building signature help ([#31929](https://github.com/astral-sh/ruff/pull/31929))
+- Reuse qualified names when sorting auto-imports ([#31969](https://github.com/astral-sh/ruff/pull/31969))
+- Reuse the receiver attribute index when looking up definitions ([#31973](https://github.com/astral-sh/ruff/pull/31973))
+- Skip AST subtrees that cannot produce folding ranges ([#31945](https://github.com/astral-sh/ruff/pull/31945))
+- Skip assignments outside the semantic token range ([#31955](https://github.com/astral-sh/ruff/pull/31955))
+- Skip standalone string literals when finding references ([#31967](https://github.com/astral-sh/ruff/pull/31967))
+
+### Diagnostic improvements
+
+- Explain why `super()` lookup fails for `type[object]` ([#31900](https://github.com/astral-sh/ruff/pull/31900))
+
+### Performance improvements
+
+- Avoid unnecessary type inference when collecting inherited names ([#31921](https://github.com/astral-sh/ruff/pull/31921))
+- Cache literal types without creating a speculative builder ([#31946](https://github.com/astral-sh/ruff/pull/31946))
+- Format the full receiver type once per subscript assignment or deletion ([#31778](https://github.com/astral-sh/ruff/pull/31778))
+- Format the full type once when reporting invalid TypedDict keys ([#31812](https://github.com/astral-sh/ruff/pull/31812))
+- Hash nominal instance and subclass types directly ([#31898](https://github.com/astral-sh/ruff/pull/31898))
+- Read literal `__all__` without parsing the entire dependency ([#31779](https://github.com/astral-sh/ruff/pull/31779))
+- Reuse generic call solutions when only a fixed operand varies ([#31628](https://github.com/astral-sh/ruff/pull/31628))
+- Reuse specializations for collection literals with the same bounds ([#31808](https://github.com/astral-sh/ruff/pull/31808))
+- Skip children of single-line nodes when computing folding ranges ([#31901](https://github.com/astral-sh/ruff/pull/31901))
+- Skip comparing bounds with disjoint literal type arguments ([#31934](https://github.com/astral-sh/ruff/pull/31934))
+- Skip instance attribute inference when ruling out a descriptor ([#31787](https://github.com/astral-sh/ruff/pull/31787))
+- Skip overloads ruled out by a variadic match ([#31788](https://github.com/astral-sh/ruff/pull/31788))
+- Skip redundant promotions when inferring collection literals ([#31947](https://github.com/astral-sh/ruff/pull/31947))
+- Skip return constraints when argument constraints are unsatisfiable ([#31783](https://github.com/astral-sh/ruff/pull/31783))
+- Skip specializing parameter types that can't affect argument inference ([#31678](https://github.com/astral-sh/ruff/pull/31678))
+- Skip speculative calls ruled out by a TypedDict tag ([#31802](https://github.com/astral-sh/ruff/pull/31802))
+- Skip type variable constraints ruled out by the inferred bounds ([#31799](https://github.com/astral-sh/ruff/pull/31799))
+- Skip unrelated scopes when updating lazy snapshots ([#31781](https://github.com/astral-sh/ruff/pull/31781))
+- Upgrade to Salsa 0.29.0 ([#31774](https://github.com/astral-sh/ruff/pull/31774))
+
+### Memory usage improvements
+
+- Reduce memory use for small intersections ([#31806](https://github.com/astral-sh/ruff/pull/31806))
+- Skip metaclass lookups for names missing from `type` ([#31649](https://github.com/astral-sh/ruff/pull/31649))
+
+### Core type checking
+
+- Add an opt-in non-exhaustive-match rule ([#29053](https://github.com/astral-sh/ruff/pull/29053))
+- Apply declared-type preference to the default solver solution ([#30662](https://github.com/astral-sh/ruff/pull/30662))
+- Avoid a stack overflow for a capture after many match cases ([#31745](https://github.com/astral-sh/ruff/pull/31745))
+- Detect unused coroutines returned through aliases and `Coroutine` annotations ([#31645](https://github.com/astral-sh/ruff/pull/31645))
+- Filter built-in pytest fixture lookup by name ([#31520](https://github.com/astral-sh/ruff/pull/31520))
+- Infer yield types for generator functions ([#31766](https://github.com/astral-sh/ruff/pull/31766))
+- Make `Type::known_specialization` and `Specialization::types` public ([#31971](https://github.com/astral-sh/ruff/pull/31971))
+- Return-type inference for (async) generator functions ([#31721](https://github.com/astral-sh/ruff/pull/31721))
+- Support collection type context for tuple expressions ([#31330](https://github.com/astral-sh/ruff/pull/31330))
+- Suppress parenthesis completions for enum classes ([#30441](https://github.com/astral-sh/ruff/pull/30441))
+- Sync vendored typeshed stubs ([#31847](https://github.com/astral-sh/ruff/pull/31847)). [Typeshed diff](https://github.com/python/typeshed/compare/b58c757d72b22ec66223429669a91a86fd18ec7d...54c96ec15136dc19668ed9983a4517e4cf214129)
+
+### Other changes
+
+- Use OpenAI OIDC for release preparation ([#5320](https://github.com/astral-sh/ty/pull/5320))
+
+### Contributors
+
+- [@aaron-ang](https://github.com/aaron-ang)
+- [@AlexWaygood](https://github.com/AlexWaygood)
+- [@anchauha](https://github.com/anchauha)
+- [@astral-automations-bot](https://github.com/astral-automations-bot)
+- [@carljm](https://github.com/carljm)
+- [@charliermarsh](https://github.com/charliermarsh)
+- [@ewdurbin](https://github.com/ewdurbin)
+- [@ibraheemdev](https://github.com/ibraheemdev)
+- [@lerebear](https://github.com/lerebear)
+- [@MichaReiser](https://github.com/MichaReiser)
+- [@s-cork](https://github.com/s-cork)
+- [@sharkdp](https://github.com/sharkdp)
+- [@trim21](https://github.com/trim21)
+- [@zsol](https://github.com/zsol)
+
 ## 1.4.0
 
 Released on 2026-12-10.
