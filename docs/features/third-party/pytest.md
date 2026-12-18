@@ -1,38 +1,58 @@
 # pytest
 
-pytest uses the name of a parameter to a test function to determine which fixture supplies its value. In your editor,
-ty lets you jump from that parameter to its fixture definition, and it also lets you find the tests and other fixtures that use a given fixture.
+pytest uses parameter names to determine which fixtures supply values to tests and other fixtures.
+ty infers the types of unannotated fixture parameters and lets you navigate between fixtures and
+the tests that use them.
 
-## Navigating between fixtures and tests
+## Inferring fixture parameter types
 
-Suppose `tests/conftest.py` defines a fixture named `database_path`. It uses pytest's built-in
-[`tmp_path` fixture](https://docs.pytest.org/en/stable/how-to/tmp_path.html), which provides a unique
-temporary directory for each test as a `pathlib.Path`.
+Suppose `tests/conftest.py` defines a fixture named `database_path` that returns the path to a
+database file. It uses pytest's built-in
+[`tmp_path_factory` fixture](https://docs.pytest.org/en/stable/how-to/tmp_path.html#the-tmp-path-factory-fixture)
+to create a temporary directory for the file.
 
 ```python title="tests/conftest.py"
 from pathlib import Path
+from typing import reveal_type
 
 import pytest
 
 
 @pytest.fixture
-def database_path(tmp_path: Path) -> Path:
-    return tmp_path / "test.db"
+def database_path(tmp_path_factory) -> Path:
+    reveal_type(tmp_path_factory)  # revealed: TempPathFactory
+    return tmp_path_factory.mktemp("db") / "test.db"
 ```
 
 A test in `tests/test_database.py` requests the fixture by declaring a parameter with the same
 name.
 
 ```python title="tests/test_database.py"
-from pathlib import Path
+from typing import reveal_type
 
 
-def test_create_database_file(database_path: Path) -> None:
+def test_create_database_file(database_path):
+    reveal_type(database_path)  # revealed: Path
     database_path.touch()
     assert database_path.is_file()
 ```
 
-To help navigate between those definitions, ty supports the following functionality:
+ty infers `TempPathFactory` for `tmp_path_factory` from pytest's built-in fixture. In the test,
+ty infers `Path` for `database_path` from the fixture's `-> Path` annotation.
+
+For generator fixtures, ty infers the type of the yielded value. ty also supports async fixtures,
+assuming that a plugin handles their execution.
+
+!!! tip
+
+    By default, ty relies on the fixture's return type annotation. If you omit the annotation,
+    ty will generally infer `Unknown` for parameters requesting that fixture. You can enable
+    [return type inference](../../reference/configuration.md#return-type-inference) to let ty
+    infer the return type from the fixture's body.
+
+## Navigating between fixtures and tests
+
+In the example above, you can navigate between the test and the fixture in your editor.
 
 - **Go to Definition** (`textDocument/definition`) on the test's `database_path` parameter jumps
     to the fixture function in `conftest.py`.
@@ -40,12 +60,12 @@ To help navigate between those definitions, ty supports the following functional
     ```text
      --> tests/test_database.py:4:31
       |
-    4 | def test_create_database_file(database_path: Path) -> None:
+    4 | def test_create_database_file(database_path):
       |                               ^^^^^^^^^^^^^ Selected parameter
 
-     --> tests/conftest.py:7:5
+     --> tests/conftest.py:8:5
       |
-    7 | def database_path(tmp_path: Path) -> Path:
+    8 | def database_path(tmp_path_factory) -> Path:
       |     ------------- Fixture definition
     ```
 
@@ -55,11 +75,13 @@ To help navigate between those definitions, ty supports the following functional
     ```text
      --> tests/test_database.py:4:31
       |
-    4 | def test_create_database_file(database_path: Path) -> None:
+    4 | def test_create_database_file(database_path):
       |                               -------------
-    5 |     database_path.touch()
+    5 |     reveal_type(database_path)  # revealed: Path
+      |                 -------------
+    6 |     database_path.touch()
       |     -------------
-    6 |     assert database_path.is_file()
+    7 |     assert database_path.is_file()
       |            -------------
     ```
 
@@ -68,7 +90,8 @@ To help navigate between those definitions, ty supports the following functional
 
 ## Where ty looks for fixtures
 
-For a test parameter, ty searches for fixture definitions at the following locations (in order):
+For both type inference and navigation, ty searches for the fixture that supplies a test
+parameter's value in the following order.
 
 1. The test class and its base classes, if the test is a method.
 1. The test module.
@@ -80,6 +103,7 @@ For a test parameter, ty searches for fixture definitions at the following locat
 
 ## Known limitations
 
+- ty does not infer parameter types from the values supplied to `@pytest.mark.parametrize`.
 - When one fixture requests another, ty searches from the requesting fixture's definition. As a result, it can
     miss an override of the fixture that is visible only from the test from which the fixture is requested.
 - ty does not discover fixtures from plugins loaded only through `pytest11` entry points, the `-p` flag,
