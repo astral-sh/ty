@@ -383,6 +383,67 @@ Whether to show the types of variables as inline hints.
     }
     ```
 
+### `parameterTypes`
+
+Whether to enable inlay hints for parameter types. Currently, ty only shows these hints for
+unannotated parameters supplied by [pytest fixtures](../features/third-party/pytest.md).
+
+**Default value**: `true`
+
+**Type**: `boolean`
+
+**Example usage**:
+
+=== "VS Code"
+
+    ```json
+    {
+      "ty.inlayHints.parameterTypes": false
+    }
+    ```
+
+=== "Neovim"
+
+    ```lua
+    -- Neovim >=0.11:
+    vim.lsp.config('ty', {
+      settings = {
+        ty = {
+          inlayHints = {
+            parameterTypes = false,
+          },
+        },
+      },
+    })
+
+    -- Neovim <0.11:
+    require('lspconfig').ty.setup({
+      settings = {
+        ty = {
+          inlayHints = {
+            parameterTypes = false,
+          },
+        },
+      },
+    })
+    ```
+
+=== "Zed"
+
+    ```json
+    {
+      "lsp": {
+        "ty": {
+          "settings": {
+            "inlayHints": {
+              "parameterTypes": false
+            }
+          }
+        }
+      }
+    }
+    ```
+
 ### `callArgumentNames`
 
 Whether to show argument names in call expressions as inline hints.
