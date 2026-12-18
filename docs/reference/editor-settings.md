@@ -445,7 +445,7 @@ Whether to show argument names in call expressions as inline hints.
 
 ### `returnTypes`
 
-Show inferred return types for functions without a return type annotation.
+Whether to enable inlay hints for return types.
 
 To see these hints, set [`analysis.return-type-inference`](./configuration.md#return-type-inference)
 to `"always"`. You can turn off the hints without disabling return type inference.
