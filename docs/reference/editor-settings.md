@@ -443,6 +443,69 @@ Whether to show argument names in call expressions as inline hints.
     }
     ```
 
+### `returnTypes`
+
+Whether to enable inlay hints for return types.
+
+To see these hints, set [`analysis.return-type-inference`](./configuration.md#return-type-inference)
+to `"always"`. You can turn off these hints without disabling return type inference.
+
+**Default value**: `true`
+
+**Type**: `boolean`
+
+**Example usage**:
+
+=== "VS Code"
+
+    ```json
+    {
+      "ty.inlayHints.returnTypes": false
+    }
+    ```
+
+=== "Neovim"
+
+    ```lua
+    -- Neovim >=0.11:
+    vim.lsp.config('ty', {
+      settings = {
+        ty = {
+          inlayHints = {
+            returnTypes = false,
+          },
+        },
+      },
+    })
+
+    -- Neovim <0.11:
+    require('lspconfig').ty.setup({
+      settings = {
+        ty = {
+          inlayHints = {
+            returnTypes = false,
+          },
+        },
+      },
+    })
+    ```
+
+=== "Zed"
+
+    ```json
+    {
+      "lsp": {
+        "ty": {
+          "settings": {
+            "inlayHints": {
+              "returnTypes": false
+            }
+          }
+        }
+      }
+    }
+    ```
+
 ______________________________________________________________________
 
 ## `completions`
